@@ -1,0 +1,166 @@
+package ca.ucalgary.rebeccaglover.groupprojectui2;
+
+import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
+import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
+
+import java.util.*;
+
+public class Data {
+
+
+    public   List<CompletedBook> completedBooks = new ArrayList<>();
+    public   List<TBRBook> TBRBooks = new ArrayList<>();
+
+
+    // HashMaps for sorting and recommendations
+    public  HashMap<String, Integer> completedRatings;
+    public  HashMap<String, Integer> TBRRatings;
+    public  final HashMap<String, Integer> completedNumPages;
+    public  final HashMap<String, Integer> TBRNumPages;
+
+
+    /**
+     * @author Aanya
+     * This is the constructor for Data
+     */
+    public Data(){
+        completedBooks = new ArrayList<>();
+        TBRBooks = new ArrayList<>();
+        // HashMaps for sorting and recommendations
+        completedRatings = new HashMap<>();
+        TBRRatings = new HashMap<>();
+        completedNumPages = new HashMap<>();
+        TBRNumPages = new HashMap<>();
+    }
+
+    public  boolean storeNewCompletedBook(CompletedBook book) {
+        for (CompletedBook completedBook : completedBooks) {
+            if (completedBook.equals(book)) {
+                return false;
+            }
+        }
+
+        completedBooks.add(book);
+        completedRatings.put(book.getTitle(), book.getPersonalRating());
+        completedNumPages.put(book.getTitle(), book.getNumberOfPages());
+        return true;
+    }
+
+    public  boolean storeNewTBRBook(TBRBook book) {
+        for (TBRBook tbrBook : TBRBooks) {
+            if (tbrBook.equals(book)) {
+                return false;
+            }
+        }
+
+        TBRBooks.add(book);
+        TBRNumPages.put(book.getTitle(), book.getNumberOfPages());
+        TBRRatings.put(book.getTitle(), book.getGoodReadsRating());
+        return true;
+    }
+
+
+    /**
+     * Author: Rebecca
+     *
+     * This function retrieves the book with the lowest page count from the user's TBR list.
+     *
+     * Step by step:
+     *  - Check if the TBR list is empty and returns "null" is it is
+     *  - iterates through the TBR list and finds the book with the smallest number of pages.
+     *  - We compare the page count of each book to track the one with the lowest number of pages.
+     *  - We return the book with the lowest page count.
+     *
+     * @return the book with the lowest page count in the TBR list pr null if the TBR list is empty.
+     */
+    public  TBRBook getBookWithLowestPageCount() {
+        if (TBRBooks.isEmpty())
+            return null;
+
+        TBRBook shortestTBRBook = TBRBooks.get(0);
+
+        for (ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook TBRBook : TBRBooks) {
+            if (TBRBook.getNumberOfPages() < shortestTBRBook.getNumberOfPages()) {
+                shortestTBRBook = TBRBook;
+            }
+        }
+        return shortestTBRBook;
+    }
+
+    /**
+     * Author: Rebecca
+     *
+     * This function retrieves the book with the highest GoodReads rating from the user's TBR list..
+     *
+     * Step by step:
+     *  - Check if the TBR list is empty and returns "null" is it is
+     *  - iterates through the TBR list and finds the book with the highest GoodReads rating.
+     *  - We compare the rating of each book to track the one with the highest rating.
+     *  - We return the book with the highest rating.
+     *
+     * @return the book with the highest rating or return "null" if the TBR list is empty.
+     */
+    public  TBRBook getBookWithHighestGoodReadsRating() {
+        if (TBRBooks.isEmpty())
+            return null; //If no books have been added to TBR the return value is "null"
+
+        TBRBook highestRatedBook = TBRBooks.get(0);
+
+        for (TBRBook TBRBook : TBRBooks) { //Iterate through the TBR list
+            if (TBRBook.getGoodReadsRating() > highestRatedBook.getGoodReadsRating()) { //compare the ratings of the books to find the highest rated book
+                highestRatedBook = TBRBook; //define a variable for the highest rated book
+            }
+        }
+        return highestRatedBook; //return the highest rated book
+    }
+
+    /**
+     *
+     * @param option
+     * @return String that displays the genres and the percentages of the total list that they take up
+     */
+    public String getGenreAnalytics(int option) {
+        String display = ""; //Initialize string variable
+        if (option == 1) {
+            //Initialize a variable that stores the total number of books in the list
+            double totalCompletedCount = completedBooks.size();
+            //Then create a HashMap that stores unique genres and the number of books stored under each genre
+            HashMap<String, Integer> genreCount = new HashMap<>();
+            //Loop through the entire CompletedBook list
+            for (CompletedBook completedBook : completedBooks) {
+                //If the HashMap of genres does not yet contain a genre found, then add the new genre to the Hashmap
+                //The value will then be 1 as the count for this genre starts at 1
+                if (!genreCount.containsKey(completedBook.getGenre())) {
+                    genreCount.put(completedBook.getGenre(), 1);
+                    //Otherwise, add the genre into the Hashmap (which replaces the old value) and ensure
+                    //that 1 is added to the value that corresponds to that genre (key)
+                } else {
+                    genreCount.put(completedBook.getGenre(), genreCount.get(completedBook.getGenre()) + 1);
+                }
+            }
+            //Once the entire list has been looped through, display the percentages that correspond to each genre
+            display += String.format("%-20s%s\n-----------------------------------\n", "GENRE", "% OF TOTAL");
+            for (String genre : genreCount.keySet()) {
+                double genreCountOfTotal = genreCount.get(genre);
+                display += String.format("%-20s%.2f%%\n", genre, genreCountOfTotal / totalCompletedCount * 100);
+            }
+            //The process is the same for TBRBooks
+        } else {
+            double totalTBRCount = TBRBooks.size();
+            HashMap<String, Integer> genreCount = new HashMap<>();
+            for (TBRBook tbrBook : TBRBooks) {
+                if (!genreCount.containsKey(tbrBook.getGenre())) {
+                    genreCount.put(tbrBook.getGenre(), 1);
+                } else {
+                    genreCount.put(tbrBook.getGenre(), genreCount.get(tbrBook.getGenre()) + 1);
+                }
+            }
+            display += String.format("%-20s%s\n-----------------------------------\n", "GENRE", "% OF TOTAL");
+            for (String genre : genreCount.keySet()) {
+                double genreCountOfTotal = genreCount.get(genre);
+                display += String.format("%-20s%.2f%%\n", genre, genreCountOfTotal / totalTBRCount * 100);
+            }
+        }
+        return display;
+    }
+}
