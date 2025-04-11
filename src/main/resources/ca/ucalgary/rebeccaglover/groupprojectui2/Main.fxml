@@ -115,7 +115,7 @@
                   <TextField fx:id="TBRRating" alignment="CENTER" layoutX="152.0" layoutY="392.0" prefHeight="25.0" prefWidth="157.0" />
                   <RadioButton fx:id="addCompletedBook" layoutX="190.0" layoutY="15.0" mnemonicParsing="false" />
                   <RadioButton fx:id="addTBRBook" layoutX="150.0" layoutY="245.0" mnemonicParsing="false" />
-                  <Button layoutX="101.0" layoutY="477.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="124.0" text="Add New Book" />
+                  <Button layoutX="101.0" layoutY="477.0" mnemonicParsing="false" onAction="#addNewBookButtonSelected" prefHeight="25.0" prefWidth="124.0" text="Add New Book" />
                   <Text layoutX="15.0" layoutY="380.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Series">
                      <font>
                         <Font size="13.0" />
@@ -168,7 +168,11 @@
       </SplitPane>
       <HBox prefHeight="23.0" prefWidth="900.0">
          <children>
-            <Pane prefHeight="33.0" prefWidth="900.0" />
+            <Pane prefHeight="33.0" prefWidth="900.0">
+               <children>
+                  <Label fx:id="successMessageLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="123.0" layoutY="2.0" prefHeight="17.0" prefWidth="655.0" />
+                  <Label fx:id="errorMessageLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="123.0" layoutY="2.0" prefHeight="17.0" prefWidth="655.0" textFill="RED" />
+               </children></Pane>
          </children>
       </HBox>
    </children>
