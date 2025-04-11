@@ -34,11 +34,11 @@ public class Menu {
      */
     private static final ArrayList<String> options = new ArrayList<>();
     static { //Adding all the menu options
-        options.add("Exit");
-        options.add("Record a completed book.");
-        options.add("Add a book to TBR.");
-        options.add("View list of completed books");
-        options.add("View TBR");
+        options.add("Exit"); //DONE
+        options.add("Record a completed book."); //DONE
+        options.add("Add a book to TBR."); //DONE
+        options.add("View list of completed books"); //DONE
+        options.add("View TBR");  //DONE
         options.add("Move a book from TBR to Completed. (you must add your own rating) ");
         options.add("Change rating of a completed book");
         options.add("Arrange completed books in order of rating");
