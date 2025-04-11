@@ -1,6 +1,7 @@
 package ca.ucalgary.rebeccaglover.groupprojectui2;
 
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
+import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
@@ -13,7 +14,79 @@ import java.util.Optional;
 public class MainController {
 
     private List<CompletedBook> completedBooks = new ArrayList<>();
+    private List<TBRBook> TBRBooks = new ArrayList<>();
 
+
+    private void addTBRBook() {
+        try {
+            String title = TBRTitle.getText().trim();
+            String author = TBRAuthor.getText().trim();
+            String genre = TBRGenre.getText().trim();
+            String series = TBRSeries.getText().trim();
+
+            String stringRating = TBRRating.getText();
+            String stringPages = TBRNumberOfPages.getText();
+            int rating = Integer.parseInt(TBRRating.getText().trim());
+            int pages = Integer.parseInt(TBRNumberOfPages.getText().trim());
+
+            if (title.isEmpty()) {
+                errorMessageLabel.setText("Enter a title for your book!");
+                successMessageLabel.setText("");
+                return;
+            }
+
+            if (author.isEmpty()) {
+                errorMessageLabel.setText("Enter an author for your book!");
+                successMessageLabel.setText("");
+                return;
+            }
+
+            if (genre.isEmpty()) {
+                errorMessageLabel.setText("Enter a genre for your book!");
+                successMessageLabel.setText("");
+                return;
+            }
+
+            if (stringRating.isEmpty()) {
+                errorMessageLabel.setText("Enter a rating for your book!");
+                successMessageLabel.setText("");
+                return;
+            }
+
+            if (stringPages.isEmpty()) {
+                errorMessageLabel.setText("Enter number of pages for your book!");
+                successMessageLabel.setText("");
+                return;
+            }
+
+            if (rating < 1 || rating > 5) {
+                errorMessageLabel.setText("Rating must be between 1 and 5 stars!");
+                successMessageLabel.setText("");
+                return;
+            }
+
+            TBRBook newTBRBook = new TBRBook(title, author, genre, series, pages, rating);
+
+            if (TBRBooks.contains(newTBRBook)) {
+                errorMessageLabel.setText("This book already exists in your completed list!");
+                successMessageLabel.setText("");
+                return;
+            }
+
+            TBRBooks.add(newTBRBook);
+
+            updateTBRBooksView();
+
+            clearTBRFields();
+
+            successMessageLabel.setText("Book added successfully!");
+            errorMessageLabel.setText("");
+
+        } catch (NumberFormatException e) {
+            errorMessageLabel.setText("Please enter valid integers for rating and pages.");
+            successMessageLabel.setText("");
+        }
+    }
     private void addCompletedBook() {
         try {
             String title = completedTitle.getText().trim();
@@ -78,6 +151,7 @@ public class MainController {
 
             successMessageLabel.setText("Book added successfully!");
             errorMessageLabel.setText("");
+
         } catch (NumberFormatException e) {
             errorMessageLabel.setText("Please enter valid integers for rating and pages.");
             successMessageLabel.setText("");
@@ -93,6 +167,26 @@ public class MainController {
                     .append("\n");
         }
         completedListMenuView.setText(sb.toString());
+    }
+
+    private void updateTBRBooksView() {
+        StringBuilder sb = new StringBuilder();
+        for (TBRBook book : TBRBooks) {
+            sb.append(book.getTitle())
+                    .append(" by ")
+                    .append(book.getAuthor())
+                    .append("\n");
+        }
+        TBRListMenuView.setText(sb.toString());
+    }
+
+    private void clearTBRFields() {
+        TBRTitle.clear();
+        TBRAuthor.clear();
+        TBRGenre.clear();
+        TBRSeries.clear();
+        TBRRating.clear();
+        TBRNumberOfPages.clear();
     }
 
     private void clearCompletedFields() {
@@ -160,11 +254,14 @@ public class MainController {
 
     @FXML
     void addNewBookButtonSelected() {
-        if (addCompletedBook.isSelected()) {
+        if (addCompletedBook.isSelected() && !addTBRBook.isSelected()) {
             addCompletedBook();
         }
-        else if (addTBRBook.isSelected()) {
-            errorMessageLabel.setText("TBR book addition not implemented yet");
+        else if (addTBRBook.isSelected() && !addCompletedBook.isSelected()) {
+            addTBRBook();
+        }
+        else if (addTBRBook.isSelected() && addCompletedBook.isSelected()) {
+            errorMessageLabel.setText("You can't add 2 books at once! Select only one book type!");
             successMessageLabel.setText("");
         }
         else {
