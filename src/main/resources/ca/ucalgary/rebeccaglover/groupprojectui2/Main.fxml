@@ -27,13 +27,13 @@
               <MenuItem mnemonicParsing="false" text="Close" />
                   <MenuItem mnemonicParsing="false" text="Close" />
                   <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" text="Quit" />
+                  <MenuItem mnemonicParsing="false" onAction="#quitButtonSelected" text="Quit" />
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Help">
             <items>
-              <MenuItem mnemonicParsing="false" text="About" />
-                  <MenuItem mnemonicParsing="false" text="Tutorial" />
+              <MenuItem mnemonicParsing="false" onAction="#informationMenuOptionSelected" text="About" />
+                  <MenuItem mnemonicParsing="false" onAction="#tutorialMenuOptionSelected" text="Tutorial" />
             </items>
           </Menu>
         </menus>
@@ -115,7 +115,7 @@
                   <TextField fx:id="TBRRating" alignment="CENTER" layoutX="152.0" layoutY="392.0" prefHeight="25.0" prefWidth="157.0" />
                   <RadioButton fx:id="addCompletedBook" layoutX="190.0" layoutY="15.0" mnemonicParsing="false" />
                   <RadioButton fx:id="addTBRBook" layoutX="150.0" layoutY="245.0" mnemonicParsing="false" />
-                  <Button layoutX="101.0" layoutY="461.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="124.0" text="Add New Book" />
+                  <Button layoutX="101.0" layoutY="477.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="124.0" text="Add New Book" />
                   <Text layoutX="15.0" layoutY="380.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Series">
                      <font>
                         <Font size="13.0" />
