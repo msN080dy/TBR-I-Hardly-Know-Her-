@@ -61,7 +61,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                ca.ucalgary.rebeccaglover.groupprojectui2/ca.ucalgary.rebeccaglover.groupprojectui2.HelloApplication
+                                ca.ucalgary.rebeccaglover.groupprojectui2/ca.ucalgary.rebeccaglover.groupprojectui2.MainGui
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
