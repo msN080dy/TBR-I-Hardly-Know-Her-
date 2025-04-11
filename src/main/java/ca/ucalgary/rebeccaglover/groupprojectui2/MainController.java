@@ -259,16 +259,23 @@ public class MainController {
     @FXML
     private void ViewFullCollectionsButton() throws IOException {
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("FullListView.fxml"));
-        Parent root = loader.load();
+        if (completedBooks.isEmpty() && TBRBooks.isEmpty()) {
+            errorMessageLabel.setText("TBR and Completed are both empty! Add books before viewing lists.");
+            successMessageLabel.setText("");
+            return;
+        }
+        else {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("FullListView.fxml"));
+            Parent root = loader.load();
 
-        FullListViewController controller = loader.getController();
-        controller.setBookLists(completedBooks, TBRBooks);
+            FullListViewController controller = loader.getController();
+            controller.setBookLists(completedBooks, TBRBooks);
 
-        Stage stage = new Stage();
-        stage.setTitle("Full Book Collections");
-        stage.setScene(new Scene(root));
-        stage.show();
+            Stage stage = new Stage();
+            stage.setTitle("Full Book Collections");
+            stage.setScene(new Scene(root));
+            stage.show();
+        }
     }
     
 
