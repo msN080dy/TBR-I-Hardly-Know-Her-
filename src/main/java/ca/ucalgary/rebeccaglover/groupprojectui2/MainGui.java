@@ -11,7 +11,7 @@ public class MainGui extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MainGui.class.getResource("Main.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+        Scene scene = new Scene(fxmlLoader.load(), 970, 600);
         stage.setTitle("WE LITERALLY STILL DO NOT HAVE A NAME LMAO");
         stage.setScene(scene);
         stage.show();

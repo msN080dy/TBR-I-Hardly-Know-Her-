@@ -18,7 +18,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.rebeccaglover.groupprojectui2.MainController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="970.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.rebeccaglover.groupprojectui2.MainController">
    <children>
       <MenuBar prefHeight="23.0" prefWidth="687.0">
         <menus>
@@ -130,14 +130,14 @@
                   <TextField fx:id="completedSeries" layoutX="70.0" layoutY="132.0" prefHeight="25.0" prefWidth="240.0" />
                </children>
             </AnchorPane>
-            <AnchorPane prefHeight="543.0" prefWidth="483.0">
+            <AnchorPane maxWidth="325.0" minWidth="325.0" prefHeight="543.0" prefWidth="325.0">
                <children>
-                  <Button layoutX="46.0" layoutY="180.0" mnemonicParsing="false" prefWidth="166.0" text="Change Rating Of A Book" />
-                  <Button layoutX="46.0" layoutY="150.0" mnemonicParsing="false" prefWidth="166.0" text="Move A Book To Completed" />
-                  <Button layoutX="46.0" layoutY="120.0" mnemonicParsing="false" prefWidth="166.0" text="View Analytics" />
-                  <Button layoutX="46.0" layoutY="90.0" mnemonicParsing="false" prefWidth="166.0" text="Arrange Books" />
-                  <Button layoutX="46.0" layoutY="60.0" mnemonicParsing="false" prefWidth="166.0" text="Reccomend A Book" />
-                  <Button layoutX="46.0" layoutY="30.0" mnemonicParsing="false" prefWidth="166.0" text="View Full Book Collections" />
+                  <Button layoutX="80.0" layoutY="164.0" mnemonicParsing="false" prefWidth="166.0" text="Change Rating Of A Book" />
+                  <Button layoutX="80.0" layoutY="134.0" mnemonicParsing="false" prefWidth="166.0" text="Move A Book To Completed" />
+                  <Button layoutX="80.0" layoutY="104.0" mnemonicParsing="false" prefWidth="166.0" text="View Analytics" />
+                  <Button layoutX="80.0" layoutY="74.0" mnemonicParsing="false" prefWidth="166.0" text="Arrange Books" />
+                  <Button layoutX="80.0" layoutY="44.0" mnemonicParsing="false" prefWidth="166.0" text="Reccomend A Book" />
+                  <Button layoutX="80.0" layoutY="14.0" mnemonicParsing="false" onAction="#ViewFullCollectionsButton" prefWidth="166.0" text="View Full Book Collections" />
                </children>
             </AnchorPane>
             <AnchorPane maxWidth="300.0" minWidth="300.0">

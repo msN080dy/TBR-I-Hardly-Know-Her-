@@ -3,9 +3,13 @@ package ca.ucalgary.rebeccaglover.groupprojectui2;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -253,6 +257,22 @@ public class MainController {
     private Label errorMessageLabel;
 
     @FXML
+    private void ViewFullCollectionsButton() throws IOException {
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("FullListView.fxml"));
+        Parent root = loader.load();
+
+        FullListViewController controller = loader.getController();
+        controller.setBookLists(completedBooks, TBRBooks);
+
+        Stage stage = new Stage();
+        stage.setTitle("Full Book Collections");
+        stage.setScene(new Scene(root));
+        stage.show();
+    }
+    
+
+    @FXML
     void addNewBookButtonSelected() {
         if (addCompletedBook.isSelected() && !addTBRBook.isSelected()) {
             addCompletedBook();
@@ -313,8 +333,5 @@ public class MainController {
             alert.close();
         }
     }
-
-
-
 
 }
