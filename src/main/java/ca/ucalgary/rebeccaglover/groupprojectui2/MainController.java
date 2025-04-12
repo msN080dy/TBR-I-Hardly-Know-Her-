@@ -277,6 +277,31 @@ public class MainController {
             stage.show();
         }
     }
+
+    @FXML
+    private void recommendBookButton() throws IOException {
+        if (TBRBooks.isEmpty()) {
+            errorMessageLabel.setText("TBR is empty! A recommendation is not available at this time. ");
+            successMessageLabel.setText("");
+        }
+        else {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("recommendBook.fxml"));
+            Parent root = loader.load();
+
+            Data data = new Data();
+
+            data.TBRBooks = this.TBRBooks;
+
+            RecommendBookController controller = loader.getController();
+            controller.setData(data);
+
+            Stage stage = new Stage();
+            stage.setTitle("Book Recommendations");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        }
+    }
     
 
     @FXML
