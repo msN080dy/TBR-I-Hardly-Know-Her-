@@ -505,8 +505,10 @@ public class MainController {
 
             data.storeNewCompletedBook(completedBook);
             data.removeTBRBook(bookToMove);
+            updateCompletedBooksView();
+            updateTBRBooksView();
 
-            successMessageLabel.setText(bookToMove.getTitle() +" has been moved to your Completed List!");
+            successMessageLabel.setText(completedBook.getTitle() +" has been moved to your Completed List!");
         });
     }
 
