@@ -55,55 +55,55 @@ public class ArrangeBooksController {
 
     @FXML
     void completedRatingButton() {
-        sortAndDisplayBooks(data.completedBooks, Comparator.comparingInt(CompletedBook::getPersonalRating).reversed(),
+        sortAndDisplayBooks(data.getcompletedBooksList(), Comparator.comparingInt(CompletedBook::getPersonalRating).reversed(),
                 "Completed Books by Rating (Highest to Lowest)", "Completed Books by Rating (Lowest to Highest");
 
     }
 
     @FXML
     void completedPagesButton() {
-        sortAndDisplayBooks(data.completedBooks, Comparator.comparingInt(CompletedBook::getNumberOfPages),
+        sortAndDisplayBooks(data.getcompletedBooksList(), Comparator.comparingInt(CompletedBook::getNumberOfPages),
                 "Completed Books by Pages (Shortest to Longest)", "Completed Books by Pages (Longest to Shortest)");
 
     }
 
     @FXML
     void completedAuthorButton() {
-        sortAndDisplayBooks(data.completedBooks, Comparator.comparing(CompletedBook::getAuthor),
+        sortAndDisplayBooks(data.getcompletedBooksList(), Comparator.comparing(CompletedBook::getAuthor),
                 "Completed Books by Author (A-Z)", "Completed Books by Author (Z-A)");
 
     }
 
     @FXML
     void completedGenreButton() {
-        sortAndDisplayBooks(data.completedBooks, Comparator.comparing(CompletedBook::getGenre),
+        sortAndDisplayBooks(data.getcompletedBooksList(), Comparator.comparing(CompletedBook::getGenre),
                 "Completed Books by Genre (A-Z)", "Completed Books by Author (Z-A)");
 
     }
 
     @FXML
     void TBRRatingButton() {
-        sortAndDisplayBooks(data.TBRBooks, Comparator.comparingInt(TBRBook::getGoodReadsRating).reversed(),
+        sortAndDisplayBooks(data.getTBRBooksList(), Comparator.comparingInt(TBRBook::getGoodReadsRating).reversed(),
                 "TBR Books by Rating (Highest to Lowest)", "TBR Books by Rating (Lowest to Highest)");
 
     }
 
     @FXML
     void TBRPagesButton() {
-        sortAndDisplayBooks(data.TBRBooks, Comparator.comparingInt(TBRBook::getNumberOfPages),
+        sortAndDisplayBooks(data.getTBRBooksList(), Comparator.comparingInt(TBRBook::getNumberOfPages),
                 "TBR Books by Pages (Shortest to Longest)", "TBR Books by Pages (Longest to Shortest)");
 
     }
 
     @FXML
     void TBRAuthorButton() {
-        sortAndDisplayBooks(data.TBRBooks, Comparator.comparing(TBRBook::getAuthor),
+        sortAndDisplayBooks(data.getTBRBooksList(), Comparator.comparing(TBRBook::getAuthor),
                 "TBR Books by Author (A-Z)", "TBR Books by Author (Z-A)");
     }
 
     @FXML
     void TBRGenreButton() {
-        sortAndDisplayBooks(data.TBRBooks, Comparator.comparing(TBRBook::getGenre),
+        sortAndDisplayBooks(data.getTBRBooksList(), Comparator.comparing(TBRBook::getGenre),
                 "TBR Books by Genre (A-Z)", "TBR Books by Genre (Z-A)");
     }
 

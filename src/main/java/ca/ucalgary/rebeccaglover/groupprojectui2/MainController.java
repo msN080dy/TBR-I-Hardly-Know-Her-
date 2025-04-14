@@ -22,8 +22,8 @@ import java.util.Optional;
 
 public class MainController {
 
-    private List<CompletedBook> completedBooks = new ArrayList<>();
-    private List<TBRBook> TBRBooks = new ArrayList<>();
+//    private List<CompletedBook> completedBooks = new ArrayList<>();
+//    private List<TBRBook> TBRBooks = new ArrayList<>();
     private Data data = new Data();
 
     private void addTBRBook() {
@@ -76,7 +76,7 @@ public class MainController {
 
             TBRBook newTBRBook = new TBRBook(title, author, genre, series, pages, rating);
 
-            if (TBRBooks.contains(newTBRBook)) {
+            if (data.getTBRBooksList().contains(newTBRBook)) {
                 errorMessageLabel.setText("This book already exists in your completed list!");
                 successMessageLabel.setText("");
                 return;
@@ -146,7 +146,7 @@ public class MainController {
 
             CompletedBook newBook = new CompletedBook(title, author, genre, series, pages, rating);
 
-            if (completedBooks.contains(newBook)) {
+            if (data.getcompletedBooksList().contains(newBook)) {
                 errorMessageLabel.setText("This book already exists in your completed list!");
                 successMessageLabel.setText("");
                 return;
@@ -169,7 +169,7 @@ public class MainController {
 
     private void updateCompletedBooksView() {
         StringBuilder sb = new StringBuilder();
-        for (CompletedBook book : completedBooks) {
+        for (CompletedBook book : data.getcompletedBooksList()) {
             sb.append(book.getTitle())
                     .append(" by ")
                     .append(book.getAuthor())
@@ -180,7 +180,7 @@ public class MainController {
 
     private void updateTBRBooksView() {
         StringBuilder sb = new StringBuilder();
-        for (TBRBook book : TBRBooks) {
+        for (TBRBook book : data.getTBRBooksList()) {
             sb.append(book.getTitle())
                     .append(" by ")
                     .append(book.getAuthor())
@@ -267,7 +267,7 @@ public class MainController {
     @FXML
     private void ViewFullCollectionsButton() throws IOException {
 
-        if (completedBooks.isEmpty() && TBRBooks.isEmpty()) {
+        if (data.getcompletedBooksList().isEmpty() && data.getTBRBooksList().isEmpty()) {
             errorMessageLabel.setText("TBR and Completed are both empty! Add books before viewing lists.");
             successMessageLabel.setText("");
             return;
@@ -277,7 +277,7 @@ public class MainController {
             Parent root = loader.load();
 
             FullListViewController controller = loader.getController();
-            controller.setBookLists(completedBooks, TBRBooks);
+            controller.setBookLists(data.getcompletedBooksList(), data.getTBRBooksList());
 
             Stage stage = new Stage();
             stage.setTitle("Full Book Collections");
@@ -288,7 +288,7 @@ public class MainController {
 
     @FXML
     private void recommendBookButton() throws IOException {
-        if (TBRBooks.isEmpty()) {
+        if (data.getTBRBooksList().isEmpty()) {
             errorMessageLabel.setText("TBR is empty! A recommendation is not available at this time. ");
             successMessageLabel.setText("");
         }
@@ -296,9 +296,9 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("recommendBook.fxml"));
             Parent root = loader.load();
 
-            Data data = new Data();
-
-            data.TBRBooks = this.TBRBooks;
+//            Data data = new Data();
+//
+//            data.TBRBooks = this.TBRBooks;
 
             RecommendBookController controller = loader.getController();
             controller.setData(data);
@@ -313,7 +313,7 @@ public class MainController {
 
     @FXML
     void arrangeBooksButtonSelected() throws IOException {
-        if (TBRBooks.isEmpty() && completedBooks.isEmpty()) {
+        if (data.getTBRBooksList().isEmpty() && data.getcompletedBooksList().isEmpty()) {
             errorMessageLabel.setText("You haven't added any books! ");
             successMessageLabel.setText("");
         }
@@ -321,9 +321,10 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ArrangeBooks.fxml"));
             Parent root = loader.load();
 
-            Data data = new Data();
-            data.TBRBooks = this.TBRBooks;
-            data.completedBooks = this.completedBooks;
+//            Data data = new Data();
+//
+//            data.TBRBooks = this.TBRBooks;
+//            data.completedBooks = this.completedBooks;
 
             ArrangeBooksController controller = loader.getController();
             controller.setData(data);
@@ -409,7 +410,6 @@ public class MainController {
         bookAnalyticsChart.setData(analyticsData);
         bookAnalyticsChart.setTitle("Book Analytics");
         bookAnalyticsChart.setVisible(true);
-        System.out.println(analyticsList);
     }
 
 }
