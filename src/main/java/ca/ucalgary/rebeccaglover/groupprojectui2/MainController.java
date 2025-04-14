@@ -4,13 +4,18 @@ import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Group;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.chart.PieChart;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import javafx.event.ActionEvent;
+import javafx.collections.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,7 +24,7 @@ public class MainController {
 
     private List<CompletedBook> completedBooks = new ArrayList<>();
     private List<TBRBook> TBRBooks = new ArrayList<>();
-
+    private Data data = new Data();
 
     private void addTBRBook() {
         try {
@@ -257,6 +262,9 @@ public class MainController {
     private Label errorMessageLabel;
 
     @FXML
+    private PieChart bookAnalyticsChart;
+
+    @FXML
     private void ViewFullCollectionsButton() throws IOException {
 
         if (completedBooks.isEmpty() && TBRBooks.isEmpty()) {
@@ -389,6 +397,19 @@ public class MainController {
         if (result.isPresent()) {
             alert.close();
         }
+    }
+
+    @FXML
+    void onAnalyticsButtonClick(ActionEvent event) {
+        HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
+        ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
+        for (String i : analyticsList.keySet()) {
+            analyticsData.add(new PieChart.Data(i,analyticsList.get(i)));
+        }
+        bookAnalyticsChart.setData(analyticsData);
+        bookAnalyticsChart.setTitle("Book Analytics");
+        bookAnalyticsChart.setVisible(true);
+        System.out.println(analyticsList);
     }
 
 }
