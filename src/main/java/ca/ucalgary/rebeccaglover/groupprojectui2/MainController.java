@@ -4,22 +4,37 @@ import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.chart.PieChart;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 import javafx.stage.Stage;
+import javafx.event.ActionEvent;
+import javafx.collections.*;
+import javafx.scene.layout.*;
 
+import java.awt.*;
 import java.io.IOException;
+import java.lang.foreign.SymbolLookup;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
 
 public class MainController {
 
-    private List<CompletedBook> completedBooks = new ArrayList<>();
-    private List<TBRBook> TBRBooks = new ArrayList<>();
-
+//    private List<CompletedBook> completedBooks = new ArrayList<>();
+//    private List<TBRBook> TBRBooks = new ArrayList<>();
+    private Data data = new Data();
 
     private void addTBRBook() {
         try {
@@ -71,13 +86,13 @@ public class MainController {
 
             TBRBook newTBRBook = new TBRBook(title, author, genre, series, pages, rating);
 
-            if (TBRBooks.contains(newTBRBook)) {
+            if (data.getTBRBooksList().contains(newTBRBook)) {
                 errorMessageLabel.setText("This book already exists in your completed list!");
                 successMessageLabel.setText("");
                 return;
             }
 
-            TBRBooks.add(newTBRBook);
+            data.storeNewTBRBook(newTBRBook);
 
             updateTBRBooksView();
 
@@ -141,13 +156,13 @@ public class MainController {
 
             CompletedBook newBook = new CompletedBook(title, author, genre, series, pages, rating);
 
-            if (completedBooks.contains(newBook)) {
+            if (data.getcompletedBooksList().contains(newBook)) {
                 errorMessageLabel.setText("This book already exists in your completed list!");
                 successMessageLabel.setText("");
                 return;
             }
 
-            completedBooks.add(newBook);
+            data.storeNewCompletedBook(newBook);
 
             updateCompletedBooksView();
 
@@ -164,7 +179,7 @@ public class MainController {
 
     private void updateCompletedBooksView() {
         StringBuilder sb = new StringBuilder();
-        for (CompletedBook book : completedBooks) {
+        for (CompletedBook book : data.getcompletedBooksList()) {
             sb.append(book.getTitle())
                     .append(" by ")
                     .append(book.getAuthor())
@@ -175,7 +190,7 @@ public class MainController {
 
     private void updateTBRBooksView() {
         StringBuilder sb = new StringBuilder();
-        for (TBRBook book : TBRBooks) {
+        for (TBRBook book : data.getTBRBooksList()) {
             sb.append(book.getTitle())
                     .append(" by ")
                     .append(book.getAuthor())
@@ -257,9 +272,12 @@ public class MainController {
     private Label errorMessageLabel;
 
     @FXML
+    private PieChart bookAnalyticsChart;
+
+    @FXML
     private void ViewFullCollectionsButton() throws IOException {
 
-        if (completedBooks.isEmpty() && TBRBooks.isEmpty()) {
+        if (data.getcompletedBooksList().isEmpty() && data.getTBRBooksList().isEmpty()) {
             errorMessageLabel.setText("TBR and Completed are both empty! Add books before viewing lists.");
             successMessageLabel.setText("");
             return;
@@ -269,7 +287,7 @@ public class MainController {
             Parent root = loader.load();
 
             FullListViewController controller = loader.getController();
-            controller.setBookLists(completedBooks, TBRBooks);
+            controller.setBookLists(data.getcompletedBooksList(), data.getTBRBooksList());
 
             Stage stage = new Stage();
             stage.setTitle("Full Book Collections");
@@ -280,7 +298,7 @@ public class MainController {
 
     @FXML
     private void recommendBookButton() throws IOException {
-        if (TBRBooks.isEmpty()) {
+        if (data.getTBRBooksList().isEmpty()) {
             errorMessageLabel.setText("TBR is empty! A recommendation is not available at this time. ");
             successMessageLabel.setText("");
         }
@@ -288,9 +306,9 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("recommendBook.fxml"));
             Parent root = loader.load();
 
-            Data data = new Data();
-
-            data.TBRBooks = this.TBRBooks;
+//            Data data = new Data();
+//
+//            data.TBRBooks = this.TBRBooks;
 
             RecommendBookController controller = loader.getController();
             controller.setData(data);
@@ -305,7 +323,7 @@ public class MainController {
 
     @FXML
     void arrangeBooksButtonSelected() throws IOException {
-        if (TBRBooks.isEmpty() && completedBooks.isEmpty()) {
+        if (data.getTBRBooksList().isEmpty() && data.getcompletedBooksList().isEmpty()) {
             errorMessageLabel.setText("You haven't added any books! ");
             successMessageLabel.setText("");
         }
@@ -313,9 +331,10 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ArrangeBooks.fxml"));
             Parent root = loader.load();
 
-            Data data = new Data();
-            data.TBRBooks = this.TBRBooks;
-            data.completedBooks = this.completedBooks;
+//            Data data = new Data();
+//
+//            data.TBRBooks = this.TBRBooks;
+//            data.completedBooks = this.completedBooks;
 
             ArrangeBooksController controller = loader.getController();
             controller.setData(data);
@@ -389,6 +408,105 @@ public class MainController {
         if (result.isPresent()) {
             alert.close();
         }
+    }
+
+    private Stage optionPopup;
+
+    @FXML
+    void onAnalyticsButtonClick(ActionEvent event) {
+        if (data.getcompletedBooksList().isEmpty() && data.getTBRBooksList().isEmpty()) {
+            errorMessageLabel.setText("TBR and Completed lists are empty! Please enter a new book");
+        } else {
+            optionPopup = new Stage();
+            VBox popupVBox = new VBox(15);
+            popupVBox.setStyle("-fx-background-color: #ffc0cb");
+            Label header = new Label("See analytics for which list?");
+            header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
+            Button completedAnalytics = new Button("Completed List");
+            Button tbrAnalytics = new Button("TBR List");
+            popupVBox.setAlignment(Pos.CENTER);
+            popupVBox.getChildren().addAll(header, completedAnalytics, tbrAnalytics);
+            Scene popupScene = new Scene(popupVBox, 200, 150);
+            optionPopup.setScene(popupScene);
+            optionPopup.setTitle("");
+            optionPopup.show();
+
+            // Event handling for completed and TBR option
+            tbrAnalytics.setOnAction(e -> {
+                HashMap<String, Integer> analyticsList = data.getGenreAnalytics(2);
+                ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
+                for (String i : analyticsList.keySet()) {
+                    analyticsData.add(new PieChart.Data(i, analyticsList.get(i)));
+                }
+                bookAnalyticsChart.setData(analyticsData);
+                bookAnalyticsChart.setTitle("TBR Book Analytics");
+                bookAnalyticsChart.setVisible(true);
+            });
+            completedAnalytics.setOnAction(e -> {
+                HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
+                ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
+                for (String i : analyticsList.keySet()) {
+                    analyticsData.add(new PieChart.Data(i, analyticsList.get(i)));
+                }
+                bookAnalyticsChart.setData(analyticsData);
+                bookAnalyticsChart.setTitle("Completed Book Analytics");
+                bookAnalyticsChart.setVisible(true);
+            });
+        }
+    }
+
+    private Stage bookEntryPopup;
+
+    void onMoveBookButtonClick (ActionEvent event) {
+        bookEntryPopup = new Stage();
+        VBox popupVBox = new VBox(15);
+        popupVBox.setStyle("-fx-background-color: #ffc0cb");
+        Label header = new Label("Which book would you like to move?");
+        header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
+        Label moveBookEntry = new Label("Enter book here");
+        popupVBox.setAlignment(Pos.CENTER);
+        popupVBox.getChildren().addAll(header, moveBookEntry);
+        Scene popupScene = new Scene(popupVBox, 200, 150);
+        optionPopup.setScene(popupScene);
+        optionPopup.setTitle("");
+        optionPopup.show();
+
+        TBRBook bookToMove = null;
+        for(TBRBook book : data.TBRBooks) {
+            if(book.getTitle().equalsIgnoreCase(title)) {
+                bookToMove = book;
+                break;
+            }
+        }
+
+        if (bookToMove == null) {
+            System.out.println("It appears that "+ title +" wasn't in TBR.");
+            return;
+        }
+
+        System.out.println("What is your personal rating for this book out of 5 stars?");
+        int personalRating = scanner.nextInt();
+
+        CompletedBook completedBook = new CompletedBook(
+                bookToMove.getTitle(),
+                bookToMove.getAuthor(),
+                bookToMove.getGenre(),
+                bookToMove.getAuthor(),
+                bookToMove.getNumberOfPages(),
+                personalRating
+        );
+
+        data.completedBooks.add(completedBook);
+        data.completedRatings.put(completedBook.getTitle(), personalRating);
+        data.completedNumPages.put(completedBook.getTitle(), completedBook.getNumberOfPages());
+
+        data.TBRBooks.remove(bookToMove);
+        data.TBRRatings.remove(bookToMove.getTitle());
+        data.TBRNumPages.remove((bookToMove.getTitle()));
+
+        System.out.println(bookToMove.getTitle() +" has been moved to your Completed List!");
+        scanner.nextLine();
+
     }
 
 }

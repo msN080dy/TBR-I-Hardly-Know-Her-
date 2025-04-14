@@ -8,15 +8,15 @@ import java.util.*;
 public class Data {
 
 
-    public   List<CompletedBook> completedBooks = new ArrayList<>();
-    public   List<TBRBook> TBRBooks = new ArrayList<>();
+    private   List<CompletedBook> completedBooks = new ArrayList<>();
+    private   List<TBRBook> TBRBooks = new ArrayList<>();
 
 
     // HashMaps for sorting and recommendations
-    public  HashMap<String, Integer> completedRatings;
-    public  HashMap<String, Integer> TBRRatings;
-    public  final HashMap<String, Integer> completedNumPages;
-    public  final HashMap<String, Integer> TBRNumPages;
+    private  HashMap<String, Integer> completedRatings;
+    private  HashMap<String, Integer> TBRRatings;
+    private  final HashMap<String, Integer> completedNumPages;
+    private  final HashMap<String, Integer> TBRNumPages;
 
 
     /**
@@ -119,13 +119,13 @@ public class Data {
      * @param option
      * @return String that displays the genres and the percentages of the total list that they take up
      */
-    public String getGenreAnalytics(int option) {
+    public HashMap<String, Integer> getGenreAnalytics(int option) {
         String display = ""; //Initialize string variable
+        HashMap<String, Integer> genreCount = new HashMap<>();
         if (option == 1) {
             //Initialize a variable that stores the total number of books in the list
             double totalCompletedCount = completedBooks.size();
             //Then create a HashMap that stores unique genres and the number of books stored under each genre
-            HashMap<String, Integer> genreCount = new HashMap<>();
             //Loop through the entire CompletedBook list
             for (CompletedBook completedBook : completedBooks) {
                 //If the HashMap of genres does not yet contain a genre found, then add the new genre to the Hashmap
@@ -147,7 +147,6 @@ public class Data {
             //The process is the same for TBRBooks
         } else {
             double totalTBRCount = TBRBooks.size();
-            HashMap<String, Integer> genreCount = new HashMap<>();
             for (TBRBook tbrBook : TBRBooks) {
                 if (!genreCount.containsKey(tbrBook.getGenre())) {
                     genreCount.put(tbrBook.getGenre(), 1);
@@ -161,7 +160,7 @@ public class Data {
                 display += String.format("%-20s%.2f%%\n", genre, genreCountOfTotal / totalTBRCount * 100);
             }
         }
-        return display;
+        return genreCount;
     }
 
     public <T> String formatBooksForDisplay(List<T> books, String title) {
@@ -196,5 +195,13 @@ public class Data {
             }
         }
         return arrangeBooksSB.toString();
+    }
+
+    public List<CompletedBook> getcompletedBooksList() {
+        return completedBooks;
+    }
+
+    public List<TBRBook> getTBRBooksList() {
+        return TBRBooks;
     }
 }
