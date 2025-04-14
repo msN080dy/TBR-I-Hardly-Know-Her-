@@ -302,6 +302,31 @@ public class MainController {
 
         }
     }
+
+    @FXML
+    void arrangeBooksButtonSelected() throws IOException {
+        if (TBRBooks.isEmpty() && completedBooks.isEmpty()) {
+            errorMessageLabel.setText("You haven't added any books! ");
+            successMessageLabel.setText("");
+        }
+        else {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("ArrangeBooks.fxml"));
+            Parent root = loader.load();
+
+            Data data = new Data();
+            data.TBRBooks = this.TBRBooks;
+            data.completedBooks = this.completedBooks;
+
+            ArrangeBooksController controller = loader.getController();
+            controller.setData(data);
+
+            Stage stage = new Stage();
+            stage.setTitle("Arrange Books");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        }
+    }
     
 
     @FXML

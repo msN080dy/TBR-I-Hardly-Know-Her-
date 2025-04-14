@@ -163,4 +163,34 @@ public class Data {
         }
         return display;
     }
+
+    public <T> String formatBooksForDisplay(List<T> books, String title) {
+        StringBuilder arrangeBooksSB = new StringBuilder(title + "\n\n");
+
+        for (T book : books) {
+            if (book instanceof CompletedBook) {
+                CompletedBook completedBook = (CompletedBook) book;
+                arrangeBooksSB.append(completedBook.getTitle())
+                        .append(" by ")
+                        .append(completedBook.getAuthor())
+                        .append(" | Rating: ")
+                        .append(completedBook.getPersonalRating())
+                        .append(" | Pages: ")
+                        .append(completedBook.getNumberOfPages())
+                        .append("\n");
+            } else if (book instanceof TBRBook) {
+                TBRBook tbrBook = (TBRBook) book;
+                arrangeBooksSB.append(tbrBook.getTitle())
+                        .append(" by ")
+                        .append(tbrBook.getAuthor())
+                        .append(" | Rating: ")
+                        .append(tbrBook.getGoodReadsRating())
+                        .append(" | Pages: ")
+                        .append(tbrBook.getNumberOfPages())
+                        .append("\n");
+
+            }
+        }
+        return arrangeBooksSB.toString();
+    }
 }
