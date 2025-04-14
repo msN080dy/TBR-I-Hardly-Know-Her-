@@ -47,8 +47,8 @@ public class Menu {
         options.add("Arrange TBR in order by number of pages"); //DONE
         options.add("Recommend book from TBR based on highest GoodReads rating"); //DONE
         options.add("Recommend books from TBR based on lowest amount of pages"); //DONE
-        options.add("Display composition of TBR/Completed list by genre");
-        options.add("Display books by author"); //DONE 
+        options.add("Display composition of TBR/Completed list by genre"); //DONE
+        options.add("Display books by author"); //DONE
         options.add("Load data.");
         options.add("Save data.");
 
