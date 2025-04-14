@@ -82,7 +82,7 @@ public class MainController {
                 return;
             }
 
-            TBRBooks.add(newTBRBook);
+            data.storeNewTBRBook(newTBRBook);
 
             updateTBRBooksView();
 
@@ -152,7 +152,7 @@ public class MainController {
                 return;
             }
 
-            completedBooks.add(newBook);
+            data.storeNewCompletedBook(newBook);
 
             updateCompletedBooksView();
 

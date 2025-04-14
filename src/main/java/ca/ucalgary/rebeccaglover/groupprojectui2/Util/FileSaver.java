@@ -23,13 +23,13 @@ public class FileSaver {
     public static boolean save(File file, Data data) {
         try(FileWriter fw = new FileWriter(file)){
             fw.write("Completed Books\n"); //title first
-            for(CompletedBook cb: data.completedBooks){ //for each book, it adds a line with its info
+            for(CompletedBook cb: data.getcompletedBooksList()){ //for each book, it adds a line with its info
                fw.write(String.format("%s,%s,%s,%s,%s,%s\n", cb.getTitle(),cb.getAuthor(),cb.getGenre(),cb.getSeries(),cb.getNumberOfPages(),cb.getPersonalRating()));
             }
 
             fw.flush();
             fw.write("TBR Books\n"); //title first
-            for(TBRBook tb: data.TBRBooks){ //for each book, it adds a line with its info
+            for(TBRBook tb: data.getTBRBooksList()){ //for each book, it adds a line with its info
                 fw.write(String.format("%s,%s,%s,%s,%s,%s\n", tb.getTitle(),tb.getAuthor(),tb.getGenre(),tb.getSeries(),tb.getNumberOfPages(),tb.getGoodReadsRating()));
             }
 

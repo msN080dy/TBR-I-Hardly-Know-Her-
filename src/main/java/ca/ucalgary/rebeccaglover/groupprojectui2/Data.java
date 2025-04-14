@@ -8,15 +8,15 @@ import java.util.*;
 public class Data {
 
 
-    public   List<CompletedBook> completedBooks = new ArrayList<>();
-    public   List<TBRBook> TBRBooks = new ArrayList<>();
+    private   List<CompletedBook> completedBooks = new ArrayList<>();
+    private   List<TBRBook> TBRBooks = new ArrayList<>();
 
 
     // HashMaps for sorting and recommendations
-    public  HashMap<String, Integer> completedRatings;
-    public  HashMap<String, Integer> TBRRatings;
-    public  final HashMap<String, Integer> completedNumPages;
-    public  final HashMap<String, Integer> TBRNumPages;
+    private  HashMap<String, Integer> completedRatings;
+    private  HashMap<String, Integer> TBRRatings;
+    private  final HashMap<String, Integer> completedNumPages;
+    private  final HashMap<String, Integer> TBRNumPages;
 
 
     /**
@@ -195,5 +195,13 @@ public class Data {
             }
         }
         return arrangeBooksSB.toString();
+    }
+
+    public List<CompletedBook> getcompletedBooksList() {
+        return completedBooks;
+    }
+
+    public List<TBRBook> getTBRBooksList() {
+        return TBRBooks;
     }
 }
