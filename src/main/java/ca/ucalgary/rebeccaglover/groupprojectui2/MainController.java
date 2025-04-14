@@ -416,6 +416,7 @@ public class MainController {
     void onAnalyticsButtonClick(ActionEvent event) {
         if (data.getcompletedBooksList().isEmpty() && data.getTBRBooksList().isEmpty()) {
             errorMessageLabel.setText("TBR and Completed lists are empty! Please enter a new book");
+            successMessageLabel.setText("");
         } else {
             optionPopup = new Stage();
             VBox popupVBox = new VBox(15);
@@ -509,6 +510,7 @@ public class MainController {
             updateTBRBooksView();
 
             successMessageLabel.setText(completedBook.getTitle() +" has been moved to your Completed List!");
+            errorMessageLabel.setText("");
         });
     }
 
