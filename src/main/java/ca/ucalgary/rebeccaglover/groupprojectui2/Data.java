@@ -204,4 +204,10 @@ public class Data {
     public List<TBRBook> getTBRBooksList() {
         return TBRBooks;
     }
+
+    public void removeTBRBook(TBRBook book) {
+        TBRBooks.remove(book);
+        TBRRatings.remove(book.getTitle());
+        TBRNumPages.remove((book.getTitle()));
+    }
 }
