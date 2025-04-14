@@ -433,37 +433,25 @@ public class MainController {
 
             // Event handling for completed and TBR option
             tbrAnalytics.setOnAction(e -> {
-                        if (data.getTBRBooksList().isEmpty()) {
-                            errorMessageLabel.setText("TBR is empty! Please enter new data");
-                            successMessageLabel.setText("");
-                        } else {
-                            HashMap<String, Integer> analyticsList = data.getGenreAnalytics(2);
-                            ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
-                            for (String i : analyticsList.keySet()) {
-                                analyticsData.add(new PieChart.Data(i, analyticsList.get(i)));
-                            }
-                            bookAnalyticsChart.setData(analyticsData);
-                            bookAnalyticsChart.setTitle("TBR Book Analytics");
-                            bookAnalyticsChart.setVisible(true);
-                        }
-                    }
-                );
+                HashMap<String, Integer> analyticsList = data.getGenreAnalytics(2);
+                ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
+                for (String i : analyticsList.keySet()) {
+                    analyticsData.add(new PieChart.Data(i, analyticsList.get(i)));
+                }
+                bookAnalyticsChart.setData(analyticsData);
+                bookAnalyticsChart.setTitle("TBR Book Analytics");
+                bookAnalyticsChart.setVisible(true);
+            });
             completedAnalytics.setOnAction(e -> {
-                        if (data.getcompletedBooksList().isEmpty()) {
-                            errorMessageLabel.setText("Completed list is empty! Please enter new data");
-                            successMessageLabel.setText("");
-                        } else {
-                            HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
-                            ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
-                            for (String i : analyticsList.keySet()) {
-                                analyticsData.add(new PieChart.Data(i, analyticsList.get(i)));
-                            }
-                            bookAnalyticsChart.setData(analyticsData);
-                            bookAnalyticsChart.setTitle("Completed Book Analytics");
-                            bookAnalyticsChart.setVisible(true);
-                        }
-                    }
-                );
+                HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
+                ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
+                for (String i : analyticsList.keySet()) {
+                    analyticsData.add(new PieChart.Data(i, analyticsList.get(i)));
+                }
+                bookAnalyticsChart.setData(analyticsData);
+                bookAnalyticsChart.setTitle("Completed Book Analytics");
+                bookAnalyticsChart.setVisible(true);
+            });
         }
     }
 
