@@ -4,16 +4,26 @@ import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import javafx.collections.*;
+import javafx.scene.layout.*;
 
+import java.awt.*;
 import java.io.IOException;
+import java.lang.foreign.SymbolLookup;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -400,16 +410,43 @@ public class MainController {
         }
     }
 
+    private Stage popupStage;
+
     @FXML
     void onAnalyticsButtonClick(ActionEvent event) {
-        HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
-        ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
-        for (String i : analyticsList.keySet()) {
-            analyticsData.add(new PieChart.Data(i,analyticsList.get(i)));
-        }
-        bookAnalyticsChart.setData(analyticsData);
-        bookAnalyticsChart.setTitle("Book Analytics");
-        bookAnalyticsChart.setVisible(true);
+        // Popup window setup
+        popupStage = new Stage();
+        VBox popupLayout = new VBox(15);
+        Button completedAnalytics = new Button("Completed List");
+        Button tbrAnalytics = new Button("TBR List");
+        popupLayout.setAlignment(Pos.CENTER);
+        popupLayout.getChildren().addAll(completedAnalytics,tbrAnalytics);
+        Scene popupScene = new Scene(popupLayout, 200, 150);
+        popupStage.setScene(popupScene);
+        popupStage.setTitle("Popup Window");
+        popupStage.show();
+
+        // Event handling
+        tbrAnalytics.setOnAction(e -> {
+            HashMap<String, Integer> analyticsList = data.getGenreAnalytics(2);
+            ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
+            for (String i : analyticsList.keySet()) {
+                analyticsData.add(new PieChart.Data(i,analyticsList.get(i)));
+            }
+            bookAnalyticsChart.setData(analyticsData);
+            bookAnalyticsChart.setTitle("TBR Book Analytics");
+            bookAnalyticsChart.setVisible(true);
+        });
+        completedAnalytics.setOnAction(e -> {
+            HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
+            ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
+            for (String i : analyticsList.keySet()) {
+                analyticsData.add(new PieChart.Data(i,analyticsList.get(i)));
+            }
+            bookAnalyticsChart.setData(analyticsData);
+            bookAnalyticsChart.setTitle("Completed Book Analytics");
+            bookAnalyticsChart.setVisible(true);
+        });
     }
 
 }
