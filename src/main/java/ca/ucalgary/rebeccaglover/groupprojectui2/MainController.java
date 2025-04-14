@@ -457,22 +457,26 @@ public class MainController {
 
     private Stage bookEntryPopup;
 
+    @FXML
     void onMoveBookButtonClick (ActionEvent event) {
         bookEntryPopup = new Stage();
         VBox popupVBox = new VBox(15);
         popupVBox.setStyle("-fx-background-color: #ffc0cb");
         Label header = new Label("Which book would you like to move?");
         header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
-        Label moveBookEntry = new Label("Enter book here");
+        TextField moveBookEntry = new TextField("Enter book title here");
+        TextField moveBookNewRating = new TextField("Enter new personal rating here");
+        Button moveButton = new Button("Move Book");
         popupVBox.setAlignment(Pos.CENTER);
-        popupVBox.getChildren().addAll(header, moveBookEntry);
-        Scene popupScene = new Scene(popupVBox, 200, 150);
-        optionPopup.setScene(popupScene);
-        optionPopup.setTitle("");
-        optionPopup.show();
+        popupVBox.getChildren().addAll(header, moveBookEntry,moveBookNewRating,moveButton);
+        Scene popupScene = new Scene(popupVBox, 250, 300);
+        bookEntryPopup.setScene(popupScene);
+        bookEntryPopup.setTitle("");
+        bookEntryPopup.show();
 
+        String title = moveBookEntry.getText();
         TBRBook bookToMove = null;
-        for(TBRBook book : data.TBRBooks) {
+        for(TBRBook book : data.getTBRBooksList()) {
             if(book.getTitle().equalsIgnoreCase(title)) {
                 bookToMove = book;
                 break;
@@ -480,12 +484,12 @@ public class MainController {
         }
 
         if (bookToMove == null) {
-            System.out.println("It appears that "+ title +" wasn't in TBR.");
+            errorMessageLabel.setText("It appears that "+ title +" wasn't in TBR.");
+            successMessageLabel.setText("");
             return;
         }
 
-        System.out.println("What is your personal rating for this book out of 5 stars?");
-        int personalRating = scanner.nextInt();
+        int personalRating = Integer.parseInt(moveBookNewRating.getText().trim());
 
         CompletedBook completedBook = new CompletedBook(
                 bookToMove.getTitle(),
@@ -496,17 +500,10 @@ public class MainController {
                 personalRating
         );
 
-        data.completedBooks.add(completedBook);
-        data.completedRatings.put(completedBook.getTitle(), personalRating);
-        data.completedNumPages.put(completedBook.getTitle(), completedBook.getNumberOfPages());
+        data.storeNewCompletedBook(completedBook);
+        data.removeTBRBook(bookToMove);
 
-        data.TBRBooks.remove(bookToMove);
-        data.TBRRatings.remove(bookToMove.getTitle());
-        data.TBRNumPages.remove((bookToMove.getTitle()));
-
-        System.out.println(bookToMove.getTitle() +" has been moved to your Completed List!");
-        scanner.nextLine();
-
+        successMessageLabel.setText(bookToMove.getTitle() +" has been moved to your Completed List!");
     }
 
 }
