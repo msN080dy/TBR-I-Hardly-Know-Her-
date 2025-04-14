@@ -416,7 +416,9 @@ public class MainController {
     void onAnalyticsButtonClick(ActionEvent event) {
         optionPopup = new Stage();
         VBox popupVBox = new VBox(15);
+        popupVBox.setStyle("-fx-background-color: #ffc0cb");
         Label header = new Label("See analytics for which list?");
+        header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
         Button completedAnalytics = new Button("Completed List");
         Button tbrAnalytics = new Button("TBR List");
         popupVBox.setAlignment(Pos.CENTER);
