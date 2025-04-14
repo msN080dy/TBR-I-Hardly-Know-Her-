@@ -414,41 +414,57 @@ public class MainController {
 
     @FXML
     void onAnalyticsButtonClick(ActionEvent event) {
-        optionPopup = new Stage();
-        VBox popupVBox = new VBox(15);
-        popupVBox.setStyle("-fx-background-color: #ffc0cb");
-        Label header = new Label("See analytics for which list?");
-        header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
-        Button completedAnalytics = new Button("Completed List");
-        Button tbrAnalytics = new Button("TBR List");
-        popupVBox.setAlignment(Pos.CENTER);
-        popupVBox.getChildren().addAll(header,completedAnalytics,tbrAnalytics);
-        Scene popupScene = new Scene(popupVBox, 200, 150);
-        optionPopup.setScene(popupScene);
-        optionPopup.setTitle("");
-        optionPopup.show();
+        if (data.getcompletedBooksList().isEmpty() && data.getTBRBooksList().isEmpty()) {
+            errorMessageLabel.setText("TBR and Completed lists are empty! Please enter a new book");
+        } else {
+            optionPopup = new Stage();
+            VBox popupVBox = new VBox(15);
+            popupVBox.setStyle("-fx-background-color: #ffc0cb");
+            Label header = new Label("See analytics for which list?");
+            header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
+            Button completedAnalytics = new Button("Completed List");
+            Button tbrAnalytics = new Button("TBR List");
+            popupVBox.setAlignment(Pos.CENTER);
+            popupVBox.getChildren().addAll(header, completedAnalytics, tbrAnalytics);
+            Scene popupScene = new Scene(popupVBox, 200, 150);
+            optionPopup.setScene(popupScene);
+            optionPopup.setTitle("");
+            optionPopup.show();
 
-        // Event handling for completed and TBR option
-        tbrAnalytics.setOnAction(e -> {
-            HashMap<String, Integer> analyticsList = data.getGenreAnalytics(2);
-            ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
-            for (String i : analyticsList.keySet()) {
-                analyticsData.add(new PieChart.Data(i,analyticsList.get(i)));
-            }
-            bookAnalyticsChart.setData(analyticsData);
-            bookAnalyticsChart.setTitle("TBR Book Analytics");
-            bookAnalyticsChart.setVisible(true);
-        });
-        completedAnalytics.setOnAction(e -> {
-            HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
-            ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
-            for (String i : analyticsList.keySet()) {
-                analyticsData.add(new PieChart.Data(i,analyticsList.get(i)));
-            }
-            bookAnalyticsChart.setData(analyticsData);
-            bookAnalyticsChart.setTitle("Completed Book Analytics");
-            bookAnalyticsChart.setVisible(true);
-        });
+            // Event handling for completed and TBR option
+            tbrAnalytics.setOnAction(e -> {
+                        if (data.getTBRBooksList().isEmpty()) {
+                            errorMessageLabel.setText("TBR is empty! Please enter new data");
+                            successMessageLabel.setText("");
+                        } else {
+                            HashMap<String, Integer> analyticsList = data.getGenreAnalytics(2);
+                            ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
+                            for (String i : analyticsList.keySet()) {
+                                analyticsData.add(new PieChart.Data(i, analyticsList.get(i)));
+                            }
+                            bookAnalyticsChart.setData(analyticsData);
+                            bookAnalyticsChart.setTitle("TBR Book Analytics");
+                            bookAnalyticsChart.setVisible(true);
+                        }
+                    }
+                );
+            completedAnalytics.setOnAction(e -> {
+                        if (data.getcompletedBooksList().isEmpty()) {
+                            errorMessageLabel.setText("Completed list is empty! Please enter new data");
+                            successMessageLabel.setText("");
+                        } else {
+                            HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
+                            ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
+                            for (String i : analyticsList.keySet()) {
+                                analyticsData.add(new PieChart.Data(i, analyticsList.get(i)));
+                            }
+                            bookAnalyticsChart.setData(analyticsData);
+                            bookAnalyticsChart.setTitle("Completed Book Analytics");
+                            bookAnalyticsChart.setVisible(true);
+                        }
+                    }
+                );
+        }
     }
 
 }
