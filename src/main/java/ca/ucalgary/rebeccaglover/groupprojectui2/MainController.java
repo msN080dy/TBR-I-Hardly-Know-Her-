@@ -460,58 +460,78 @@ public class MainController {
 
     @FXML
     void onMoveBookButtonClick (ActionEvent event) {
-        bookEntryPopup = new Stage();
-        VBox popupVBox = new VBox(15);
-        popupVBox.setStyle("-fx-background-color: #ffc0cb");
-        Label header = new Label("Which book would you like to move?");
-        header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
-        TextField moveBookEntry = new TextField("Enter book title");
-        TextField moveBookNewRating = new TextField("Enter new personal rating");
-        moveBookEntry.setMaxWidth(200);
-        moveBookNewRating.setMaxWidth(200);
-        Button moveButton = new Button("Move Book");
-        popupVBox.setAlignment(Pos.CENTER);
-        popupVBox.getChildren().addAll(header, moveBookEntry,moveBookNewRating,moveButton);
-        Scene popupScene = new Scene(popupVBox, 350, 150);
-        bookEntryPopup.setScene(popupScene);
-        bookEntryPopup.setTitle("");
-        bookEntryPopup.show();
+        if (data.getcompletedBooksList().isEmpty() && data.getTBRBooksList().isEmpty()) {
+            errorMessageLabel.setText("Completed and TBR lists are empty! Please enter new data");
+            successMessageLabel.setText("");
+        }else if (data.getTBRBooksList().isEmpty()) {
+            errorMessageLabel.setText("There are no books to move! TBR list is empty");
+            successMessageLabel.setText("");
+        }else {
+            bookEntryPopup = new Stage();
+            VBox popupVBox = new VBox(15);
+            popupVBox.setStyle("-fx-background-color: #ffc0cb");
+            Label header = new Label("Which book would you like to move?");
+            header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
+            TextField moveBookEntry = new TextField("Enter book title");
+            TextField moveBookNewRating = new TextField("Enter new personal rating");
+            moveBookEntry.setMaxWidth(200);
+            moveBookNewRating.setMaxWidth(200);
+            Button moveButton = new Button("Move Book");
+            popupVBox.setAlignment(Pos.CENTER);
+            popupVBox.getChildren().addAll(header, moveBookEntry, moveBookNewRating, moveButton);
+            Scene popupScene = new Scene(popupVBox, 350, 150);
+            bookEntryPopup.setScene(popupScene);
+            bookEntryPopup.setTitle("");
+            bookEntryPopup.show();
 
-        moveButton.setOnAction(e -> {
-            String title = moveBookEntry.getText();
-            TBRBook bookToMove = null;
-            for(TBRBook book : data.getTBRBooksList()) {
-                if(book.getTitle().equalsIgnoreCase(title)) {
-                    bookToMove = book;
-                    break;
+
+            moveButton.setOnAction(e -> {
+                String title = moveBookEntry.getText();
+                TBRBook bookToMove = null;
+                for (TBRBook book : data.getTBRBooksList()) {
+                    if (book.getTitle().equalsIgnoreCase(title)) {
+                        bookToMove = book;
+                        break;
+                    }
                 }
-            }
 
-            if (bookToMove == null) {
-                errorMessageLabel.setText("It appears that "+ title +" wasn't in TBR.");
-                successMessageLabel.setText("");
-                return;
-            }
+                if (bookToMove == null) {
+                    errorMessageLabel.setText("It appears that " + title + " wasn't in TBR.");
+                    successMessageLabel.setText("");
+                    return;
+                }
 
-            int personalRating = Integer.parseInt(moveBookNewRating.getText().trim());
+                int personalRating;
 
-            CompletedBook completedBook = new CompletedBook(
-                    bookToMove.getTitle(),
-                    bookToMove.getAuthor(),
-                    bookToMove.getGenre(),
-                    bookToMove.getAuthor(),
-                    bookToMove.getNumberOfPages(),
-                    personalRating
-            );
+                try {
+                    personalRating = Integer.parseInt(moveBookNewRating.getText().trim());
+                    if (personalRating < 1 || personalRating > 5) {
+                        errorMessageLabel.setText("Please enter a rating from 1-5");
+                        successMessageLabel.setText("");
+                    }else {
+                        CompletedBook completedBook = new CompletedBook(
+                                bookToMove.getTitle(),
+                                bookToMove.getAuthor(),
+                                bookToMove.getGenre(),
+                                bookToMove.getAuthor(),
+                                bookToMove.getNumberOfPages(),
+                                personalRating
+                        );
 
-            data.storeNewCompletedBook(completedBook);
-            data.removeTBRBook(bookToMove);
-            updateCompletedBooksView();
-            updateTBRBooksView();
+                        data.storeNewCompletedBook(completedBook);
+                        data.removeTBRBook(bookToMove);
+                        updateCompletedBooksView();
+                        updateTBRBooksView();
 
-            successMessageLabel.setText(completedBook.getTitle() +" has been moved to your Completed List!");
-            errorMessageLabel.setText("");
-        });
+                        successMessageLabel.setText(completedBook.getTitle() + " has been moved to your Completed List!");
+                        errorMessageLabel.setText("");
+                    }
+                } catch (NumberFormatException exception) {
+                    errorMessageLabel.setText("Please enter integer for new rating");
+                    successMessageLabel.setText("");
+                }
+            });
+        }
     }
 
 }
