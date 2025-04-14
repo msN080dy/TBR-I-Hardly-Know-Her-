@@ -75,6 +75,13 @@ public class ArrangeBooksController {
     }
 
     @FXML
+    void completedGenreButton() {
+        sortAndDisplayBooks(data.completedBooks, Comparator.comparing(CompletedBook::getGenre),
+                "Completed Books by Genre (A-Z)", "Completed Books by Author (Z-A)");
+
+    }
+
+    @FXML
     void TBRRatingButton() {
         sortAndDisplayBooks(data.TBRBooks, Comparator.comparingInt(TBRBook::getGoodReadsRating).reversed(),
                 "TBR Books by Rating (Highest to Lowest)", "TBR Books by Rating (Lowest to Highest)");
@@ -92,6 +99,12 @@ public class ArrangeBooksController {
     void TBRAuthorButton() {
         sortAndDisplayBooks(data.TBRBooks, Comparator.comparing(TBRBook::getAuthor),
                 "TBR Books by Author (A-Z)", "TBR Books by Author (Z-A)");
+    }
+
+    @FXML
+    void TBRGenreButton() {
+        sortAndDisplayBooks(data.TBRBooks, Comparator.comparing(TBRBook::getGenre),
+                "TBR Books by Genre (A-Z)", "TBR Books by Genre (Z-A)");
     }
 
 

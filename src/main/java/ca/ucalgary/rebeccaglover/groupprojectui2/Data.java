@@ -177,6 +177,8 @@ public class Data {
                         .append(completedBook.getPersonalRating())
                         .append(" | Pages: ")
                         .append(completedBook.getNumberOfPages())
+                        .append(" | Genre: ")
+                        .append(completedBook.getGenre())
                         .append("\n");
             } else if (book instanceof TBRBook) {
                 TBRBook tbrBook = (TBRBook) book;
@@ -187,6 +189,8 @@ public class Data {
                         .append(tbrBook.getGoodReadsRating())
                         .append(" | Pages: ")
                         .append(tbrBook.getNumberOfPages())
+                        .append(" | Genre: ")
+                        .append(tbrBook.getGenre())
                         .append("\n");
 
             }

@@ -41,14 +41,14 @@ public class Menu {
         options.add("View TBR");  //DONE
         options.add("Move a book from TBR to Completed. (you must add your own rating) ");
         options.add("Change rating of a completed book");
-        options.add("Arrange completed books in order of rating");
-        options.add("Arrange completed books by number of pages");
-        options.add("Arrange TBR in order of GoodReads rating");
-        options.add("Arrange TBR in order by number of pages");
+        options.add("Arrange completed books in order of rating"); //DONE
+        options.add("Arrange completed books by number of pages"); //DONE
+        options.add("Arrange TBR in order of GoodReads rating"); //DONE
+        options.add("Arrange TBR in order by number of pages"); //DONE
         options.add("Recommend book from TBR based on highest GoodReads rating"); //DONE
         options.add("Recommend books from TBR based on lowest amount of pages"); //DONE
         options.add("Display composition of TBR/Completed list by genre");
-        options.add("Display books by author");
+        options.add("Display books by author"); //DONE 
         options.add("Load data.");
         options.add("Save data.");
 
