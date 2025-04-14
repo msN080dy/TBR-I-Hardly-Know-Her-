@@ -306,10 +306,6 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("recommendBook.fxml"));
             Parent root = loader.load();
 
-//            Data data = new Data();
-//
-//            data.TBRBooks = this.TBRBooks;
-
             RecommendBookController controller = loader.getController();
             controller.setData(data);
 
@@ -330,11 +326,6 @@ public class MainController {
         else {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ArrangeBooks.fxml"));
             Parent root = loader.load();
-
-//            Data data = new Data();
-//
-//            data.TBRBooks = this.TBRBooks;
-//            data.completedBooks = this.completedBooks;
 
             ArrangeBooksController controller = loader.getController();
             controller.setData(data);
