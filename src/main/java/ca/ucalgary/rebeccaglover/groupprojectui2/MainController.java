@@ -598,8 +598,8 @@ public class MainController {
             errorMessageLabel.setText("");
             Data newData = FileLoader.load(fileName); //calls the writer
             this.data = newData;
-            updateTBRBooksView();
-            updateCompletedBooksView();
+            updateTBRBooksView(); //updates always on display
+            updateCompletedBooksView(); //updates always on display
             successMessageLabel.setText("loaded from file!");
             errorMessageLabel.setText("");
         }
@@ -619,9 +619,9 @@ public class MainController {
             successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
             errorMessageLabel.setText("");
             Data newData = FileLoader.load(fileName); //calls the writer
-            this.data = newData;
-            updateTBRBooksView();
-            updateCompletedBooksView();
+            this.data = newData; //adds new data to the current code
+            updateTBRBooksView(); //updates always on display
+            updateCompletedBooksView(); //updates always on display
             successMessageLabel.setText("loaded from file!");
             errorMessageLabel.setText("");
         }
