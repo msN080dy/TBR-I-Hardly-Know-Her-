@@ -559,6 +559,22 @@ public class MainController {
         errorMessageLabel.setText("");
     }
 
+    public void loadFile(File fileName){
+        if (fileName == null) { //if the user doesnt pick a file
+            errorMessageLabel.setText("no file picked");
+            successMessageLabel.setText("");
+        } else {
+            successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
+            errorMessageLabel.setText("");
+        }
+        Data newData = FileLoader.load(fileName); //calls the writer
+        this.data = newData;
+        updateTBRBooksView();
+        updateCompletedBooksView();
+        successMessageLabel.setText("loaded from file!");
+        errorMessageLabel.setText(""); 
+    }
+
     @FXML
     void changeRatingOfBook(ActionEvent event) {
         bookEntryPopup = new Stage();
