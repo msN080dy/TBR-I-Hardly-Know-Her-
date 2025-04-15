@@ -725,8 +725,8 @@ public class MainController {
                 errorMessageLabel.setText("please enter valid info"); //makes sure something is entered
                 successMessageLabel.setText("");
 
-            }else if (rating>5 || rating<0) {
-                errorMessageLabel.setText("Rating must be between 0-5"); //makes sure the rating is a valid number
+            }else if (rating>5 || rating<1) {
+                errorMessageLabel.setText("Rating must be between 1-5"); //makes sure the rating is a valid number
                 successMessageLabel.setText("");
 
             }else { //if all the checks are passed:
