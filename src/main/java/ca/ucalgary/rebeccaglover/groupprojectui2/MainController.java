@@ -40,6 +40,7 @@ public class MainController {
 //    private List<TBRBook> TBRBooks = new ArrayList<>();
     private Data data = new Data();
 
+
     private void addTBRBook() {
         try {
             String title = TBRTitle.getText().trim();
@@ -276,6 +277,9 @@ public class MainController {
     private Label errorMessageLabel;
 
     @FXML
+    private Label startLabel;
+
+    @FXML
     private PieChart bookAnalyticsChart;
 
     @FXML
@@ -438,6 +442,7 @@ public class MainController {
 
             // Event handling for completed and TBR option
             tbrAnalytics.setOnAction(e -> {
+                startLabel.setText("");
                 HashMap<String, Integer> analyticsList = data.getGenreAnalytics(2);
                 ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
                 for (String i : analyticsList.keySet()) {
@@ -448,6 +453,7 @@ public class MainController {
                 bookAnalyticsChart.setVisible(true);
             });
             completedAnalytics.setOnAction(e -> {
+                startLabel.setText("");
                 HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
                 ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
                 for (String i : analyticsList.keySet()) {
