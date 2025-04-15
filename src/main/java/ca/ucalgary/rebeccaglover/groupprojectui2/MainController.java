@@ -467,8 +467,10 @@ public class MainController {
             popupVBox.setStyle("-fx-background-color: #ffc0cb");
             Label header = new Label("Which book would you like to move?");
             header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
-            TextField moveBookEntry = new TextField("Enter book title");
-            TextField moveBookNewRating = new TextField("Enter new personal rating");
+            TextField moveBookEntry = new TextField();
+            moveBookEntry.setPromptText("Enter book title");
+            TextField moveBookNewRating = new TextField();
+            moveBookNewRating.setPromptText("Enter new personal rating");
             moveBookEntry.setMaxWidth(200);
             moveBookNewRating.setMaxWidth(200);
             Button moveButton = new Button("Move Book");
@@ -533,9 +535,9 @@ public class MainController {
     void saveFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separate Value File", "*.csv")); //the file must be a .txt file
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separated File", "*.csv")); //the file must be a .txt file
         fileChooser.setInitialDirectory(new File("."));
-        fileChooser.setInitialFileName("battle.txt");
+        fileChooser.setInitialFileName("book.txt");
         File fileName = fileChooser.showOpenDialog(new Stage());
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
@@ -553,9 +555,9 @@ public class MainController {
     void loadFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separate Value File", "*.csv")); //the file must be a .txt file
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separated File", "*.csv")); //the file must be a .txt file
         fileChooser.setInitialDirectory(new File("."));
-        fileChooser.setInitialFileName("battle.txt");
+        fileChooser.setInitialFileName("book.txt");
         File fileName = fileChooser.showOpenDialog(new Stage());
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
@@ -563,13 +565,12 @@ public class MainController {
         } else {
             successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
             errorMessageLabel.setText("");
+            data = FileLoader.load(fileName); //calls the reader
+            updateTBRBooksView();
+            updateCompletedBooksView();
+            successMessageLabel.setText("loaded from file!");
+            errorMessageLabel.setText("");
         }
-        Data newData = FileLoader.load(fileName); //calls the writer
-        this.data = newData;
-        updateTBRBooksView();
-        updateCompletedBooksView();
-        successMessageLabel.setText("loaded from file!");
-        errorMessageLabel.setText("");
     }
 
     @FXML
@@ -577,7 +578,7 @@ public class MainController {
         bookEntryPopup = new Stage();
         VBox popupVBox = new VBox(15);
         popupVBox.setStyle("-fx-background-color: #ffc0cb");
-        Label header = new Label("Which book would you like to move?");
+        Label header = new Label("Which book would you like to update?");
         header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
         TextField book = new TextField();
         TextField newRating = new TextField();
@@ -605,8 +606,8 @@ public class MainController {
                 errorMessageLabel.setText("please enter valid info");
                 successMessageLabel.setText("");
 
-            }else if (rating>5 || rating<0) {
-                errorMessageLabel.setText("Rating must be between 0-5");
+            }else if (rating>5 || rating<1) {
+                errorMessageLabel.setText("Rating must be between 1-5");
                 successMessageLabel.setText("");
 
             }else {
