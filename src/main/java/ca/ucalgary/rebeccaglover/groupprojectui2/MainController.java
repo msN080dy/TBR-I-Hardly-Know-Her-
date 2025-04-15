@@ -412,7 +412,13 @@ public class MainController {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Tutorial");
         alert.setHeaderText("How to use Book Tracker");
-        alert.setContentText("INSERT TUTORIAL HERE LOL");
+        alert.setContentText("""
+                To add a new book, select the bubble for either completed or TBR before filling in the respective info\n
+                To load or save, click file in the menu bar before selecting a csv file to perform the action\n
+                To view about information, click help in the menu bar and then about\n
+                To arrange, you press the button and select either rating, pages, author, genre for both lists\n
+                The reccomend button can also recommend by lowest page number or highest goodreads rating\n
+                Use this program to store books you've read and your TBR!""");
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent()) {
             alert.close();
@@ -559,10 +565,11 @@ public class MainController {
         } else {
             successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
             errorMessageLabel.setText("");
+            FileSaver.save(fileName,this.data); //calls the writer
+            successMessageLabel.setText("saved to file!");
+            errorMessageLabel.setText("");
         }
-        FileSaver.save(fileName,this.data); //calls the writer
-        successMessageLabel.setText("saved to file!");
-        errorMessageLabel.setText("");
+
     }
 
     @FXML
@@ -579,13 +586,14 @@ public class MainController {
         } else {
             successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
             errorMessageLabel.setText("");
+            Data newData = FileLoader.load(fileName); //calls the writer
+            this.data = newData;
+            updateTBRBooksView();
+            updateCompletedBooksView();
+            successMessageLabel.setText("loaded from file!");
+            errorMessageLabel.setText("");
         }
-        Data newData = FileLoader.load(fileName); //calls the writer
-        this.data = newData;
-        updateTBRBooksView();
-        updateCompletedBooksView();
-        successMessageLabel.setText("loaded from file!");
-        errorMessageLabel.setText("");
+
     }
 
     public void loadFile(File fileName){
@@ -595,13 +603,14 @@ public class MainController {
         } else {
             successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
             errorMessageLabel.setText("");
+            Data newData = FileLoader.load(fileName); //calls the writer
+            this.data = newData;
+            updateTBRBooksView();
+            updateCompletedBooksView();
+            successMessageLabel.setText("loaded from file!");
+            errorMessageLabel.setText("");
         }
-        Data newData = FileLoader.load(fileName); //calls the writer
-        this.data = newData;
-        updateTBRBooksView();
-        updateCompletedBooksView();
-        successMessageLabel.setText("loaded from file!");
-        errorMessageLabel.setText("");
+
     }
 
     @FXML
