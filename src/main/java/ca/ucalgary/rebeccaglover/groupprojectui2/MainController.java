@@ -583,46 +583,42 @@ public class MainController {
         bookEntryPopup.show();
 
         button.setOnAction(e -> {
+            int rating = 6;
             try {
-                int rating = Integer.parseInt(newRating.getText());
+                 rating = Integer.parseInt(newRating.getText());
             } catch (NumberFormatException a) {
                 errorMessageLabel.setText("Rating must be a number");
                 successMessageLabel.setText("");
             }
-
-            if (newRating.getText() == null || book.getText() == null) {
+            if (newRating.getText() == "" || book.getText() == "" ||newRating.getText() == null || book.getText() == null) {
                 errorMessageLabel.setText("please enter valid info");
                 successMessageLabel.setText("");
-                return;
-            }
 
-            if (Integer.parseInt(newRating.getText())>5 || Integer.parseInt(newRating.getText())<0) {
+            }else if (rating>5 || rating<0) {
                 errorMessageLabel.setText("Rating must be between 0-5");
                 successMessageLabel.setText("");
-                return;
-            }
 
-            CompletedBook bookToUpdate = null;
-            String title = book.getText();
-            for(CompletedBook newbook : data.getcompletedBooksList()) {
-                if (newbook.getTitle().equalsIgnoreCase(title)) {
-                    bookToUpdate = newbook;
-                    break;
+            }else {
+                CompletedBook bookToUpdate = null;
+                String title = book.getText();
+                for (CompletedBook newbook : data.getcompletedBooksList()) {
+                    if (newbook.getTitle().equalsIgnoreCase(title)) {
+                        bookToUpdate = newbook;
+                        break;
+                    }
                 }
-            }
 
-            if (bookToUpdate == null) {
-                errorMessageLabel.setText("It looks like " + title + " isn't in your completed book list");
-                successMessageLabel.setText("");
-                return;
+                if (bookToUpdate == null) {
+                    errorMessageLabel.setText("It looks like " + title + " isn't in your completed book list");
+                    successMessageLabel.setText("");
+                    return;
+                }
+                bookToUpdate.setPersonalRating(rating);
+                successMessageLabel.setText("Rating updated successfully!");
+                errorMessageLabel.setText("");
+                updateCompletedBooksView();
+                bookEntryPopup.close();
             }
-        int rating = Integer.parseInt(newRating.getText());
-        bookToUpdate.setPersonalRating(rating);
-
-        successMessageLabel.setText("Rating updated successfully!");
-        errorMessageLabel.setText("");
-        updateCompletedBooksView();
-            bookEntryPopup.close();
     });
     }
 
