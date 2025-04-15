@@ -36,8 +36,6 @@ import java.util.Optional;
 
 public class MainController {
 
-//    private List<CompletedBook> completedBooks = new ArrayList<>();
-//    private List<TBRBook> TBRBooks = new ArrayList<>();
     private Data data = new Data();
 
     private void addTBRBook() {
@@ -66,6 +64,12 @@ public class MainController {
 
             if (genre.isEmpty()) {
                 errorMessageLabel.setText("Enter a genre for your book!");
+                successMessageLabel.setText("");
+                return;
+            }
+
+            if (series.isEmpty()) {
+                errorMessageLabel.setText("Enter a series or N/A for your book!");
                 successMessageLabel.setText("");
                 return;
             }
@@ -130,6 +134,12 @@ public class MainController {
 
             if (author.isEmpty()) {
                 errorMessageLabel.setText("Enter an author for your book!");
+                successMessageLabel.setText("");
+                return;
+            }
+
+            if (series.isEmpty()) {
+                errorMessageLabel.setText("Enter a series or N/A for your book!");
                 successMessageLabel.setText("");
                 return;
             }
