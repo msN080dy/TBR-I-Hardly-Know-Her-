@@ -407,11 +407,17 @@ public class MainController {
         }
     }
 
+    /**
+     * @author Aanya + Rebbecca
+     * Tutorial. Access through pressing help in the menu bar, and then tutorial
+     * provides basic guidance to the user on how to use the software
+     * explains adding books, recomendations, arranging them, seeking about info, and more
+     */
     @FXML
     void tutorialMenuOptionSelected() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Tutorial");
-        alert.setHeaderText("How to use Book Tracker");
+        alert.setTitle("Tutorial"); //title
+        alert.setHeaderText("How to use Book Tracker"); //header
         alert.setContentText("""
                 To add a new book, select the bubble for either completed or TBR before filling in the respective info\n
                 To load or save, click file in the menu bar before selecting a csv file to perform the action\n
