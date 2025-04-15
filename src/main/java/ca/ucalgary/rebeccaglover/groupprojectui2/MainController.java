@@ -590,7 +590,7 @@ public class MainController {
                 errorMessageLabel.setText("Rating must be a number");
                 successMessageLabel.setText("");
             }
-            if (newRating.getText() == "" || book.getText() == "" ||newRating.getText() == null || book.getText() == null) {
+            if (newRating.getText() == null || book.getText() == null || newRating.getText() == "" || book.getText() == "") {
                 errorMessageLabel.setText("please enter valid info");
                 successMessageLabel.setText("");
 
