@@ -1,5 +1,7 @@
 package ca.ucalgary.rebeccaglover.groupprojectui2;
 
+import ca.ucalgary.rebeccaglover.groupprojectui2.Util.FileLoader;
+import ca.ucalgary.rebeccaglover.groupprojectui2.Util.FileSaver;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
 import javafx.fxml.FXML;
@@ -16,12 +18,14 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import javafx.collections.*;
 import javafx.scene.layout.*;
 
 import java.awt.*;
+import java.io.File;
 import java.io.IOException;
 import java.lang.foreign.SymbolLookup;
 import java.util.ArrayList;
@@ -523,6 +527,110 @@ public class MainController {
                 }
             });
         }
+    }
+
+    @FXML
+    void saveFile(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Find file to save to");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separate Value File", "*.csv")); //the file must be a .txt file
+        fileChooser.setInitialDirectory(new File("."));
+        fileChooser.setInitialFileName("battle.txt");
+        File fileName = fileChooser.showOpenDialog(new Stage());
+        if (fileName == null) { //if the user doesnt pick a file
+            errorMessageLabel.setText("no file picked");
+            successMessageLabel.setText("");
+        } else {
+            successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
+            errorMessageLabel.setText("");
+        }
+        FileSaver.save(fileName,this.data); //calls the writer
+        successMessageLabel.setText("saved to file!");
+        errorMessageLabel.setText("");
+    }
+
+    @FXML
+    void loadFile(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Find file to save to");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separate Value File", "*.csv")); //the file must be a .txt file
+        fileChooser.setInitialDirectory(new File("."));
+        fileChooser.setInitialFileName("battle.txt");
+        File fileName = fileChooser.showOpenDialog(new Stage());
+        if (fileName == null) { //if the user doesnt pick a file
+            errorMessageLabel.setText("no file picked");
+            successMessageLabel.setText("");
+        } else {
+            successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
+            errorMessageLabel.setText("");
+        }
+        Data newData = FileLoader.load(fileName); //calls the writer
+        this.data = newData;
+        updateTBRBooksView();
+        updateCompletedBooksView();
+        successMessageLabel.setText("loaded from file!");
+        errorMessageLabel.setText("");
+    }
+
+    @FXML
+    void changeRatingOfBook(ActionEvent event) {
+        bookEntryPopup = new Stage();
+        VBox popupVBox = new VBox(15);
+        popupVBox.setStyle("-fx-background-color: #ffc0cb");
+        Label header = new Label("Which book would you like to move?");
+        header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
+        TextField book = new TextField();
+        TextField newRating = new TextField();
+        book.setPromptText("Enter Book Title");
+        newRating.setPromptText("Enter New Book Rating");
+        book.setMaxWidth(200);
+        newRating.setMaxWidth(200);
+        Button button = new Button("Change Rating");
+        popupVBox.setAlignment(Pos.CENTER);
+        popupVBox.getChildren().addAll(header, book,newRating,button);
+        Scene popupScene = new Scene(popupVBox, 350, 150);
+        bookEntryPopup.setScene(popupScene);
+        bookEntryPopup.setTitle("Change Rating");
+        bookEntryPopup.show();
+
+        button.setOnAction(e -> {
+            int rating = 6;
+            try {
+                 rating = Integer.parseInt(newRating.getText());
+            } catch (NumberFormatException a) {
+                errorMessageLabel.setText("Rating must be a number");
+                successMessageLabel.setText("");
+            }
+            if (newRating.getText() == null || book.getText() == null || newRating.getText() == "" || book.getText() == "") {
+                errorMessageLabel.setText("please enter valid info");
+                successMessageLabel.setText("");
+
+            }else if (rating>5 || rating<0) {
+                errorMessageLabel.setText("Rating must be between 0-5");
+                successMessageLabel.setText("");
+
+            }else {
+                CompletedBook bookToUpdate = null;
+                String title = book.getText();
+                for (CompletedBook newbook : data.getcompletedBooksList()) {
+                    if (newbook.getTitle().equalsIgnoreCase(title)) {
+                        bookToUpdate = newbook;
+                        break;
+                    }
+                }
+
+                if (bookToUpdate == null) {
+                    errorMessageLabel.setText("It looks like " + title + " isn't in your completed book list");
+                    successMessageLabel.setText("");
+                    return;
+                }
+                bookToUpdate.setPersonalRating(rating);
+                successMessageLabel.setText("Rating updated successfully!");
+                errorMessageLabel.setText("");
+                updateCompletedBooksView();
+                bookEntryPopup.close();
+            }
+    });
     }
 
 }

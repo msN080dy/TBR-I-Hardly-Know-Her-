@@ -25,8 +25,8 @@
         <menus>
           <Menu mnemonicParsing="false" text="File">
             <items>
-              <MenuItem mnemonicParsing="false" text="Save" />
-                  <MenuItem mnemonicParsing="false" text="Load" />
+              <MenuItem mnemonicParsing="false" onAction="#saveFile" text="Save" />
+                  <MenuItem mnemonicParsing="false" onAction="#loadFile" text="Load" />
                   <SeparatorMenuItem mnemonicParsing="false" />
                   <MenuItem mnemonicParsing="false" onAction="#quitButtonSelected" text="Quit" />
             </items>
@@ -133,7 +133,7 @@
             </AnchorPane>
             <AnchorPane maxWidth="325.0" minWidth="325.0" prefHeight="543.0" prefWidth="325.0">
                <children>
-                  <Button layoutX="80.0" layoutY="164.0" mnemonicParsing="false" prefWidth="166.0" text="Change Rating Of A Book" />
+                  <Button layoutX="80.0" layoutY="164.0" mnemonicParsing="false" onAction="#changeRatingOfBook" prefWidth="166.0" text="Change Rating Of A Book" />
                   <Button layoutX="80.0" layoutY="134.0" mnemonicParsing="false" onAction="#onMoveBookButtonClick" prefWidth="166.0" text="Move A Book To Completed" />
                   <Button layoutX="80.0" layoutY="104.0" mnemonicParsing="false" onAction="#onAnalyticsButtonClick" prefWidth="166.0" text="View Analytics" />
                   <Button layoutX="80.0" layoutY="74.0" mnemonicParsing="false" onAction="#arrangeBooksButtonSelected" prefWidth="166.0" text="Arrange Books" />
