@@ -38,6 +38,7 @@ public class MainController {
 
     private Data data = new Data();
 
+
     private void addTBRBook() {
         try {
             String title = TBRTitle.getText().trim();
@@ -286,6 +287,9 @@ public class MainController {
     private Label errorMessageLabel;
 
     @FXML
+    private Label startLabel;
+
+    @FXML
     private PieChart bookAnalyticsChart;
 
     @FXML
@@ -439,6 +443,7 @@ public class MainController {
 
             // Event handling for completed and TBR option
             tbrAnalytics.setOnAction(e -> {
+                startLabel.setText("");
                 HashMap<String, Integer> analyticsList = data.getGenreAnalytics(2);
                 ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
                 for (String i : analyticsList.keySet()) {
@@ -449,6 +454,7 @@ public class MainController {
                 bookAnalyticsChart.setVisible(true);
             });
             completedAnalytics.setOnAction(e -> {
+                startLabel.setText("");
                 HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
                 ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
                 for (String i : analyticsList.keySet()) {
@@ -543,9 +549,9 @@ public class MainController {
     void saveFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separate Value File", "*.csv")); //the file must be a .txt file
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Seperated Value", "*.csv")); //the file must be a .csv file
         fileChooser.setInitialDirectory(new File("."));
-        fileChooser.setInitialFileName("battle.txt");
+        fileChooser.setInitialFileName("data.csv");
         File fileName = fileChooser.showOpenDialog(new Stage());
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
@@ -563,10 +569,26 @@ public class MainController {
     void loadFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separate Value File", "*.csv")); //the file must be a .txt file
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Seperated Value", "*.csv")); //the file must be a .csv file
         fileChooser.setInitialDirectory(new File("."));
-        fileChooser.setInitialFileName("battle.txt");
+        fileChooser.setInitialFileName("data.csv");
         File fileName = fileChooser.showOpenDialog(new Stage());
+        if (fileName == null) { //if the user doesnt pick a file
+            errorMessageLabel.setText("no file picked");
+            successMessageLabel.setText("");
+        } else {
+            successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
+            errorMessageLabel.setText("");
+        }
+        Data newData = FileLoader.load(fileName); //calls the writer
+        this.data = newData;
+        updateTBRBooksView();
+        updateCompletedBooksView();
+        successMessageLabel.setText("loaded from file!");
+        errorMessageLabel.setText("");
+    }
+
+    public void loadFile(File fileName){
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
             successMessageLabel.setText("");
@@ -587,7 +609,7 @@ public class MainController {
         bookEntryPopup = new Stage();
         VBox popupVBox = new VBox(15);
         popupVBox.setStyle("-fx-background-color: #ffc0cb");
-        Label header = new Label("Which book would you like to move?");
+        Label header = new Label("Whose Rating do you Want to Change?");
         header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
         TextField book = new TextField();
         TextField newRating = new TextField();

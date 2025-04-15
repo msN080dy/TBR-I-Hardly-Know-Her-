@@ -140,6 +140,11 @@
                   <Button layoutX="80.0" layoutY="44.0" mnemonicParsing="false" onAction="#recommendBookButton" prefWidth="166.0" text="Reccomend A Book" />
                   <Button layoutX="80.0" layoutY="14.0" mnemonicParsing="false" onAction="#ViewFullCollectionsButton" prefWidth="166.0" text="View Full Book Collections" />
                   <PieChart fx:id="bookAnalyticsChart" layoutX="13.0" layoutY="265.0" prefHeight="281.0" prefWidth="300.0" />
+                  <Label fx:id="startLabel" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="3.0" layoutX="10.0" layoutY="276.0" prefHeight="202.0" prefWidth="306.0" text="TBR? &#10;I Hardly Know Her!" textAlignment="CENTER" textFill="#ef009f">
+                     <font>
+                        <Font name="Bodoni MT Poster Compressed" size="63.0" />
+                     </font>
+                  </Label>
                </children>
             </AnchorPane>
             <AnchorPane maxWidth="300.0" minWidth="300.0">
