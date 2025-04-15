@@ -535,7 +535,7 @@ public class MainController {
     void saveFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separated File", "*.csv")); //the file must be a .txt file
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separated File", "*.csv")); //the file must be a .csv file
         fileChooser.setInitialDirectory(new File("."));
         fileChooser.setInitialFileName("book.txt");
         File fileName = fileChooser.showOpenDialog(new Stage());
@@ -555,7 +555,7 @@ public class MainController {
     void loadFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separated File", "*.csv")); //the file must be a .txt file
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separated File", "*.csv")); //the file must be a .csv file
         fileChooser.setInitialDirectory(new File("."));
         fileChooser.setInitialFileName("book.txt");
         File fileName = fileChooser.showOpenDialog(new Stage());
