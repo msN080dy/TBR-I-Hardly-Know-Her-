@@ -522,6 +522,7 @@ public class MainController {
     void saveFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Seperated Value", "*.csv")); //the file must be a .csv file
         fileChooser.setInitialDirectory(new File("."));
         fileChooser.setInitialFileName("data.csv");
         File fileName = fileChooser.showOpenDialog(new Stage());
@@ -541,6 +542,7 @@ public class MainController {
     void loadFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Seperated Value", "*.csv")); //the file must be a .csv file
         fileChooser.setInitialDirectory(new File("."));
         fileChooser.setInitialFileName("data.csv");
         File fileName = fileChooser.showOpenDialog(new Stage());
@@ -572,7 +574,7 @@ public class MainController {
         updateTBRBooksView();
         updateCompletedBooksView();
         successMessageLabel.setText("loaded from file!");
-        errorMessageLabel.setText(""); 
+        errorMessageLabel.setText("");
     }
 
     @FXML
@@ -580,7 +582,7 @@ public class MainController {
         bookEntryPopup = new Stage();
         VBox popupVBox = new VBox(15);
         popupVBox.setStyle("-fx-background-color: #ffc0cb");
-        Label header = new Label("Which book would you like to move?");
+        Label header = new Label("Whose Rating do you Want to Change?");
         header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
         TextField book = new TextField();
         TextField newRating = new TextField();
