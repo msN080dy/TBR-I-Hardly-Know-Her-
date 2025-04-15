@@ -568,36 +568,51 @@ public class MainController {
         popupVBox.setStyle("-fx-background-color: #ffc0cb");
         Label header = new Label("Which book would you like to move?");
         header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
-        TextField book = new TextField("Enter book title");
-        TextField newRating = new TextField("Enter new rating");
+        TextField book = new TextField();
+        TextField newRating = new TextField();
+        book.setPromptText("Enter Book Title");
+        newRating.setPromptText("Enter New Book Rating");
         book.setMaxWidth(200);
         newRating.setMaxWidth(200);
-        Button moveButton = new Button("Change Rating");
+        Button button = new Button("Change Rating");
         popupVBox.setAlignment(Pos.CENTER);
-        popupVBox.getChildren().addAll(header, book,newRating,moveButton);
+        popupVBox.getChildren().addAll(header, book,newRating,button);
         Scene popupScene = new Scene(popupVBox, 350, 150);
         bookEntryPopup.setScene(popupScene);
         bookEntryPopup.setTitle("Change Rating");
         bookEntryPopup.show();
 
-        moveButton.setOnAction(e -> {
-            CompletedBook bookToUpdate = null;
-        String title = book.getText();
-        for(CompletedBook newbook : data.getcompletedBooksList()) {
-            if (newbook.getTitle().equalsIgnoreCase(title)) {
-                bookToUpdate = newbook;
-                break;
+        button.setOnAction(e -> {
+            try {
+                int rating = Integer.parseInt(newRating.getText());
+            } catch (NumberFormatException a) {
+                errorMessageLabel.setText("Rating must be a number");
+                successMessageLabel.setText("");
             }
-        }
 
-        if (bookToUpdate == null) {
-            errorMessageLabel.setText("It looks like " + title + " isn't in your completed book list");
-            successMessageLabel.setText("");
-            return;
-        }
+            if (newRating.getText() == null || book.getText() == null) {
+                errorMessageLabel.setText("please enter valid info");
+                successMessageLabel.setText("");
+                return;
+            }
 
             if (Integer.parseInt(newRating.getText())>5 || Integer.parseInt(newRating.getText())<0) {
                 errorMessageLabel.setText("Rating must be between 0-5");
+                successMessageLabel.setText("");
+                return;
+            }
+
+            CompletedBook bookToUpdate = null;
+            String title = book.getText();
+            for(CompletedBook newbook : data.getcompletedBooksList()) {
+                if (newbook.getTitle().equalsIgnoreCase(title)) {
+                    bookToUpdate = newbook;
+                    break;
+                }
+            }
+
+            if (bookToUpdate == null) {
+                errorMessageLabel.setText("It looks like " + title + " isn't in your completed book list");
                 successMessageLabel.setText("");
                 return;
             }
