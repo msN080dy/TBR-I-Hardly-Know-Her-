@@ -425,40 +425,61 @@ public class MainController {
         }
     }
 
+    //Create a new stage for the popup window
     private Stage optionPopup;
 
+    /**
+     * @author Kaye
+     * @param event
+     * This method displays a pie chart showing the composition of genres in the user's lists
+     */
     @FXML
     void onAnalyticsButtonClick(ActionEvent event) {
+        //If either list is empty, then the program will notify the user and no window will show up
         if (data.getcompletedBooksList().isEmpty() && data.getTBRBooksList().isEmpty()) {
             errorMessageLabel.setText("TBR and Completed lists are empty! Please enter a new book");
             successMessageLabel.setText("");
+            //Otherwise, a new window will pop up with buttons to show data for either list
         } else {
+            //New window
             optionPopup = new Stage();
             VBox popupVBox = new VBox(15);
             popupVBox.setStyle("-fx-background-color: #ffc0cb");
+            //Header asking the user which list they'd like to see analytics for
             Label header = new Label("See analytics for which list?");
             header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
+            //Create new buttons for completed and analytics lists
             Button completedAnalytics = new Button("Completed List");
             Button tbrAnalytics = new Button("TBR List");
+            //Center the elements in the VBox
             popupVBox.setAlignment(Pos.CENTER);
+            //Add elements to VBox
             popupVBox.getChildren().addAll(header, completedAnalytics, tbrAnalytics);
             Scene popupScene = new Scene(popupVBox, 200, 150);
             optionPopup.setScene(popupScene);
             optionPopup.setTitle("");
-            optionPopup.show();
+            optionPopup.show(); //Show the window
 
-            // Event handling for completed and TBR option
+            // Event handling for when the user clicks the TBR button
             tbrAnalytics.setOnAction(e -> {
                 startLabel.setText("");
+                //Get a HashMap of genre data by using getGenreAnalytics (option 2 means looking at the TBR list for the data)
                 HashMap<String, Integer> analyticsList = data.getGenreAnalytics(2);
+                //Create an arrayList that will make up the data contained in the pie chart
                 ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
+                //loop through the keys in the analytics list (each key is a different genre, where the value is the number of books in that genre)
                 for (String i : analyticsList.keySet()) {
+                    //Add the data into the ArrayList by genre and number of books
                     analyticsData.add(new PieChart.Data(i, analyticsList.get(i)));
                 }
+                //Add the data into the pie chart
                 bookAnalyticsChart.setData(analyticsData);
                 bookAnalyticsChart.setTitle("TBR Book Analytics");
+                //Make the pie chart visible
                 bookAnalyticsChart.setVisible(true);
             });
+            //Event handling for when the user clicks on the completed books button
+            //The process is exactly the same as for TBR, except it's with the completed books information
             completedAnalytics.setOnAction(e -> {
                 startLabel.setText("");
                 HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
@@ -475,57 +496,83 @@ public class MainController {
 
     private Stage bookEntryPopup;
 
+    /**
+     * @author Kaye
+     * @param event
+     * This method allows the user to move a book from TBR to Completed
+     */
     @FXML
     void onMoveBookButtonClick (ActionEvent event) {
+        //If both lists are empty, the program will notify the user
         if (data.getcompletedBooksList().isEmpty() && data.getTBRBooksList().isEmpty()) {
             errorMessageLabel.setText("Completed and TBR lists are empty! Please enter new data");
             successMessageLabel.setText("");
+            //If just the TBR list is empty, there is no book to move, so the program will also notify the user of this
         }else if (data.getTBRBooksList().isEmpty()) {
             errorMessageLabel.setText("There are no books to move! TBR list is empty");
             successMessageLabel.setText("");
+            //Otherwise, a popup will open, allowing the user to enter the title of the book they'd like to move
         }else {
+            //New window
             bookEntryPopup = new Stage();
             VBox popupVBox = new VBox(15);
             popupVBox.setStyle("-fx-background-color: #ffc0cb");
+            //Header asking the user which book they'd like to move
             Label header = new Label("Which book would you like to move?");
             header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
-            TextField moveBookEntry = new TextField("Enter book title");
-            TextField moveBookNewRating = new TextField("Enter new personal rating");
+            //Create new TextFields and set prompt text so the user knows which text fields they need to enter title/new rating
+            TextField moveBookEntry = new TextField();
+            moveBookEntry.setPromptText("Enter book title");
+            TextField moveBookNewRating = new TextField();
+            //The user will have to enter a new personal rating now that they've completed the book
+            moveBookNewRating.setPromptText("Enter new personal rating");
             moveBookEntry.setMaxWidth(200);
             moveBookNewRating.setMaxWidth(200);
+            //Create a button so the user can confirm that they want to move the book
             Button moveButton = new Button("Move Book");
+            //Set alignment of text field and button elements and add them to the VBox
             popupVBox.setAlignment(Pos.CENTER);
             popupVBox.getChildren().addAll(header, moveBookEntry, moveBookNewRating, moveButton);
             Scene popupScene = new Scene(popupVBox, 350, 150);
             bookEntryPopup.setScene(popupScene);
             bookEntryPopup.setTitle("");
-            bookEntryPopup.show();
+            bookEntryPopup.show(); //Show the popup
 
-
+            //Set an actionEvent for when the user clicks the move book button
             moveButton.setOnAction(e -> {
+                //Get the title from what the user entered
                 String title = moveBookEntry.getText();
+                //Initialize this variable to keep track of whether the book was found in the TBR list
                 TBRBook bookToMove = null;
+                //Loop through each book in the TBR list
                 for (TBRBook book : data.getTBRBooksList()) {
+                    //If the user entry matches any of the titles in the list, set that book as the bookToMove and break out of the loop
                     if (book.getTitle().equalsIgnoreCase(title)) {
                         bookToMove = book;
                         break;
                     }
                 }
 
+                //Otherwise, if the loop ends and no matching book is found, the program will notify the user that the title wasn't found in the TBR list
                 if (bookToMove == null) {
                     errorMessageLabel.setText("It appears that " + title + " wasn't in TBR.");
                     successMessageLabel.setText("");
                     return;
                 }
 
+                //Initialize personal rating variable
                 int personalRating;
 
+                //Use a try-catch block to prevent the program from crashing when the user enters a non-integer for the new rating
                 try {
+                    //Extract integer data from text field
                     personalRating = Integer.parseInt(moveBookNewRating.getText().trim());
+                    //If the personal rating isn't between 1-5, the program will mark it as invalid and notify the user
                     if (personalRating < 1 || personalRating > 5) {
                         errorMessageLabel.setText("Please enter a rating from 1-5");
                         successMessageLabel.setText("");
                     }else {
+                        //Otherwise, create a new completed book object using the book's TBR data, replacing the GoodReads rating with the new perosonal rating
                         CompletedBook completedBook = new CompletedBook(
                                 bookToMove.getTitle(),
                                 bookToMove.getAuthor(),
@@ -534,15 +581,18 @@ public class MainController {
                                 bookToMove.getNumberOfPages(),
                                 personalRating
                         );
-
+                        //Store the new completed book and update the list displays
                         data.storeNewCompletedBook(completedBook);
+                        //Remove the book from the TBR list
                         data.removeTBRBook(bookToMove);
                         updateCompletedBooksView();
                         updateTBRBooksView();
 
+                        //Notify the user that the book was successfully moved
                         successMessageLabel.setText(completedBook.getTitle() + " has been moved to your Completed List!");
                         errorMessageLabel.setText("");
                     }
+                    //If the program can't convert the input into an integer, notify the user to enter a valid integer
                 } catch (NumberFormatException exception) {
                     errorMessageLabel.setText("Please enter integer for new rating");
                     successMessageLabel.setText("");
@@ -674,42 +724,62 @@ public class MainController {
     });
     }
 
+    /**
+     * @author Kaye
+     * @param event
+     * This method opens a popup when the user clicks the button, asking for the user to enter an author to search for
+     * The user would then click either the Completed or TBR button to pick which list they'd like to search through
+     */
     @FXML
     void searchByAuthor(ActionEvent event) {
+        //If either list is empty, the popup will not show and the program will tell the user to enter new data
         if (data.getTBRBooksList().isEmpty() && data.getcompletedBooksList().isEmpty()) {
             errorMessageLabel.setText("There are no books in TBR and Completed. Please enter new data");
             successMessageLabel.setText("");
+            //Otherwise, open up a window that prompts the user to enter an author
         }else {
             Stage resultStage = new Stage();
             VBox popupVBox = new VBox(15);
             popupVBox.setStyle("-fx-background-color: #ffc0cb");
             Label header = new Label("Which author are you looking for?");
             header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
+            //TextField where the user enters the author name
             TextField authorField = new TextField();
-            authorField.setPromptText("Enter author's name");
+            authorField.setPromptText("Enter author's name");//Set prompt text so the user knows what to enter in the box
             Label listOption = new Label("Select the list you'd like to check");
             authorField.setMaxWidth(200);
+            //Completed and TBR button
             Button completedButton = new Button("Completed");
             Button tbrButton = new Button("TBR");
+            //Center all the elements
             popupVBox.setAlignment(Pos.CENTER);
+            //Add all elements to the VBox
             popupVBox.getChildren().addAll(header, authorField, listOption, completedButton, tbrButton);
+            //Set dimensions of scene
             Scene popupScene = new Scene(popupVBox, 350, 200);
             resultStage.setScene(popupScene);
             resultStage.setTitle("");
+            //Show the window
             resultStage.show();
 
+            //Set up an actionEvent for when the user presses the completed button
             completedButton.setOnAction(event1 -> {
+                //Get a string from the textField
                 String author = authorField.getText();
+                //Build a new string to display the data
                 StringBuilder listByAuthor = new StringBuilder(String.format("%-30s %-25s %-20s %-20s %-20s %-20s\n" +
                                 "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n",
                         "Title", "Author", "Genre", "Series", "Pages", "Personal Rating"));
+                //If the completed books list is empty, notify the user
                 if (data.getcompletedBooksList().isEmpty()) {
                     errorMessageLabel.setText("It appears there are no books in Completed");
                     successMessageLabel.setText("");
                 } else {
+                    //Otherwise, loop through each element in the completed books list
                     for (CompletedBook completedBook : data.getcompletedBooksList()) {
                         //Compare the author attribute with the user input, ignoring case
                         if (completedBook.getAuthor().equalsIgnoreCase(author)) {
+                            //If the user input matches, add the data for the book into the display string
                             listByAuthor.append(String.format("%-30s %-25s %-20s %-20s %-20d %-20d%n",
                                     completedBook.getTitle(),
                                     completedBook.getAuthor(),
@@ -719,11 +789,12 @@ public class MainController {
                                     completedBook.getPersonalRating()));
                         }
                     }
+                    //Then, open a new window to display the list of books by the inputted author
                     Stage resultStageCompleted = new Stage();
                     VBox popupAuthor = new VBox(15);
                     popupAuthor.setStyle("-fx-background-color: #ffc0cb");
-                    TextArea resultBox = new TextArea(listByAuthor.toString());
-                    resultBox.setEditable(false);
+                    TextArea resultBox = new TextArea(listByAuthor.toString());//Convert StringBuilder to String
+                    resultBox.setEditable(false);//Prevent user from editing the textbox
                     resultBox.setMaxWidth(500);
                     resultBox.setMaxHeight(200);
                     resultBox.setStyle("-fx-font-family: 'Consolas'; -fx-font-size: 13px");
@@ -732,9 +803,11 @@ public class MainController {
                     Scene resultScene = new Scene(popupAuthor, 500, 200);
                     resultStageCompleted.setScene(resultScene);
                     resultStageCompleted.setTitle("Completed Books by " + author);
-                    resultStageCompleted.show();
+                    resultStageCompleted.show();//Show the window
                 }
             });
+            //Set up an ActionEvent for when the user clicks the TBR button
+            //The process is exactly the same for the completed books button
             tbrButton.setOnAction(event1 -> {
                 String author = authorField.getText();
                 StringBuilder listByAuthor = new StringBuilder(String.format("%-30s %-25s %-20s %-20s %-20s %-20s\n" +
