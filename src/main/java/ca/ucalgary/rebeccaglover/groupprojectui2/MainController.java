@@ -666,7 +666,7 @@ public class MainController {
 
         completedButton.setOnAction(event1 ->  {
             String author = authorField.getText();
-            StringBuilder listByAuthor = new StringBuilder(String.format("%-30s %-20s %-20s %-20s %-20s %-20s\n" +
+            StringBuilder listByAuthor = new StringBuilder(String.format("%-30s %-25s %-20s %-20s %-20s %-20s\n" +
                     "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n",
                     "Title", "Author", "Genre", "Series", "Pages", "Personal Rating"));
             if (data.getcompletedBooksList().isEmpty()) {
@@ -676,7 +676,7 @@ public class MainController {
                 for (CompletedBook completedBook : data.getcompletedBooksList()) {
                     //Compare the author attribute with the user input, ignoring case
                     if (completedBook.getAuthor().equalsIgnoreCase(author)) {
-                        listByAuthor.append(String.format("%-30s %-20s %-20s %-20s %-20d %-20d%n",
+                        listByAuthor.append(String.format("%-30s %-25s %-20s %-20s %-20d %-20d%n",
                                 completedBook.getTitle(),
                                 completedBook.getAuthor(),
                                 completedBook.getSeries(),
@@ -699,6 +699,43 @@ public class MainController {
                 resultStageCompleted.setScene(resultScene);
                 resultStageCompleted.setTitle("Completed Books by " + author);
                 resultStageCompleted.show();
+            }
+        });
+        tbrButton.setOnAction(event1 -> {
+            String author = authorField.getText();
+            StringBuilder listByAuthor = new StringBuilder(String.format("%-30s %-25s %-20s %-20s %-20s %-20s\n" +
+                            "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n",
+                    "Title", "Author", "Genre", "Series", "Pages", "GoodReads Rating"));
+            if (data.getTBRBooksList().isEmpty()) {
+                errorMessageLabel.setText("It appears there are no books in TBR");
+                successMessageLabel.setText("");
+            }else {
+                for (TBRBook tbrBook : data.getTBRBooksList()) {
+                    //Compare the author attribute with the user input, ignoring case
+                    if (tbrBook.getAuthor().equalsIgnoreCase(author)) {
+                        listByAuthor.append(String.format("%-30s %-25s %-20s %-20s %-20d %-20d%n",
+                                tbrBook.getTitle(),
+                                tbrBook.getAuthor(),
+                                tbrBook.getSeries(),
+                                tbrBook.getGenre(),
+                                tbrBook.getNumberOfPages(),
+                                tbrBook.getGoodReadsRating()));
+                    }
+                }
+                Stage resultStageTBR = new Stage();
+                VBox popupAuthor = new VBox(15);
+                popupAuthor.setStyle("-fx-background-color: #ffc0cb");
+                TextArea resultBox = new TextArea(listByAuthor.toString());
+                resultBox.setEditable(false);
+                resultBox.setMaxWidth(500);
+                resultBox.setMaxHeight(200);
+                resultBox.setStyle("-fx-font-family: 'Consolas'; -fx-font-size: 13px");
+                popupAuthor.setAlignment(Pos.CENTER);
+                popupAuthor.getChildren().add(resultBox);
+                Scene resultScene = new Scene(popupAuthor, 500, 200);
+                resultStageTBR.setScene(resultScene);
+                resultStageTBR.setTitle("TBR Books by " + author);
+                resultStageTBR.show();
             }
         });
     }
