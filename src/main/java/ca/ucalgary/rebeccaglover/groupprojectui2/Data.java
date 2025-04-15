@@ -172,25 +172,25 @@ public class Data {
                 arrangeBooksSB.append(completedBook.getTitle())
                         .append(" by ")
                         .append(completedBook.getAuthor())
-                        .append(" | Rating: ")
+                        .append("\nRating: ")
                         .append(completedBook.getPersonalRating())
-                        .append(" | Pages: ")
+                        .append("\nPages: ")
                         .append(completedBook.getNumberOfPages())
-                        .append(" | Genre: ")
+                        .append("\nGenre: ")
                         .append(completedBook.getGenre())
-                        .append("\n");
+                        .append("\n\n");
             } else if (book instanceof TBRBook) {
                 TBRBook tbrBook = (TBRBook) book;
                 arrangeBooksSB.append(tbrBook.getTitle())
                         .append(" by ")
                         .append(tbrBook.getAuthor())
-                        .append(" | Rating: ")
+                        .append("\nRating: ")
                         .append(tbrBook.getGoodReadsRating())
-                        .append(" | Pages: ")
+                        .append("\nPages: ")
                         .append(tbrBook.getNumberOfPages())
-                        .append(" | Genre: ")
+                        .append("\nGenre: ")
                         .append(tbrBook.getGenre())
-                        .append("\n");
+                        .append("\n\n");
 
             }
         }
