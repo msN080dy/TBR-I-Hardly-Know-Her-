@@ -1,5 +1,7 @@
 package ca.ucalgary.rebeccaglover.groupprojectui2;
 
+import ca.ucalgary.rebeccaglover.groupprojectui2.Util.FileLoader;
+import ca.ucalgary.rebeccaglover.groupprojectui2.Util.FileSaver;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
 import javafx.fxml.FXML;
@@ -16,12 +18,14 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import javafx.collections.*;
 import javafx.scene.layout.*;
 
 import java.awt.*;
+import java.io.File;
 import java.io.IOException;
 import java.lang.foreign.SymbolLookup;
 import java.util.ArrayList;
@@ -512,6 +516,43 @@ public class MainController {
             successMessageLabel.setText(completedBook.getTitle() +" has been moved to your Completed List!");
             errorMessageLabel.setText("");
         });
+    }
+
+    @FXML
+    void saveFile(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Find file to save to");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separate Value File", "*.csv")); //the file must be a .txt file
+        fileChooser.setInitialDirectory(new File("."));
+        fileChooser.setInitialFileName("battle.txt");
+        File fileName = fileChooser.showOpenDialog(new Stage());
+        if (fileName == null) { //if the user doesnt pick a file
+            errorMessageLabel.setText("no file picked");
+        } else {
+            successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
+        }
+        FileSaver.save(fileName,this.data); //calls the writer
+        successMessageLabel.setText("saved to file!");
+    }
+
+    @FXML
+    void loadFile(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Find file to save to");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separate Value File", "*.csv")); //the file must be a .txt file
+        fileChooser.setInitialDirectory(new File("."));
+        fileChooser.setInitialFileName("battle.txt");
+        File fileName = fileChooser.showOpenDialog(new Stage());
+        if (fileName == null) { //if the user doesnt pick a file
+            errorMessageLabel.setText("no file picked");
+        } else {
+            successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
+        }
+        Data newData = FileLoader.load(fileName); //calls the writer
+        this.data = newData;
+        updateTBRBooksView();
+        updateCompletedBooksView();
+        successMessageLabel.setText("loaded from file!");
     }
 
 }
