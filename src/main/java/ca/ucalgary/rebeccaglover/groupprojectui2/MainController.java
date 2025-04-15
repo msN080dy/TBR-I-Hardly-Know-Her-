@@ -528,11 +528,14 @@ public class MainController {
         File fileName = fileChooser.showOpenDialog(new Stage());
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
+            successMessageLabel.setText("");
         } else {
             successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
+            errorMessageLabel.setText("");
         }
         FileSaver.save(fileName,this.data); //calls the writer
         successMessageLabel.setText("saved to file!");
+        errorMessageLabel.setText("");
     }
 
     @FXML
@@ -545,14 +548,67 @@ public class MainController {
         File fileName = fileChooser.showOpenDialog(new Stage());
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
+            successMessageLabel.setText("");
         } else {
             successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
+            errorMessageLabel.setText("");
         }
         Data newData = FileLoader.load(fileName); //calls the writer
         this.data = newData;
         updateTBRBooksView();
         updateCompletedBooksView();
         successMessageLabel.setText("loaded from file!");
+        errorMessageLabel.setText("");
+    }
+
+    @FXML
+    void changeRatingOfBook(ActionEvent event) {
+        bookEntryPopup = new Stage();
+        VBox popupVBox = new VBox(15);
+        popupVBox.setStyle("-fx-background-color: #ffc0cb");
+        Label header = new Label("Which book would you like to move?");
+        header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
+        TextField book = new TextField("Enter book title");
+        TextField newRating = new TextField("Enter new rating");
+        book.setMaxWidth(200);
+        newRating.setMaxWidth(200);
+        Button moveButton = new Button("Change Rating");
+        popupVBox.setAlignment(Pos.CENTER);
+        popupVBox.getChildren().addAll(header, book,newRating,moveButton);
+        Scene popupScene = new Scene(popupVBox, 350, 150);
+        bookEntryPopup.setScene(popupScene);
+        bookEntryPopup.setTitle("Change Rating");
+        bookEntryPopup.show();
+
+        moveButton.setOnAction(e -> {
+            CompletedBook bookToUpdate = null;
+        String title = book.getText();
+        for(CompletedBook newbook : data.getcompletedBooksList()) {
+            if (newbook.getTitle().equalsIgnoreCase(title)) {
+                bookToUpdate = newbook;
+                break;
+            }
+        }
+
+        if (bookToUpdate == null) {
+            errorMessageLabel.setText("It looks like " + title + " isn't in your completed book list");
+            successMessageLabel.setText("");
+            return;
+        }
+
+            if (Integer.parseInt(newRating.getText())>5 || Integer.parseInt(newRating.getText())<0) {
+                errorMessageLabel.setText("Rating must be between 0-5");
+                successMessageLabel.setText("");
+                return;
+            }
+        int rating = Integer.parseInt(newRating.getText());
+        bookToUpdate.setPersonalRating(rating);
+
+        successMessageLabel.setText("Rating updated successfully!");
+        errorMessageLabel.setText("");
+        updateCompletedBooksView();
+            bookEntryPopup.close();
+    });
     }
 
 }
