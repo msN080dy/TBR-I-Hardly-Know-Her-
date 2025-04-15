@@ -551,6 +551,11 @@ public class MainController {
         }
     }
 
+    /**
+     * @author Aanya
+     * This will take in the data and save it into a file so that the loader can read it later
+     * It calls the filesaver class.
+     */
     @FXML
     void saveFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
@@ -572,6 +577,11 @@ public class MainController {
 
     }
 
+    /**
+     * @author Aanya
+     * Load fucntion. it reads through a given file and saves the data so the user can access it
+     * This load function takes no arguments and instead gets the file name from the user first
+     */
     @FXML
     void loadFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
@@ -596,6 +606,11 @@ public class MainController {
 
     }
 
+    /**
+     * @author Aanya
+     * Load fucntion. it reads through a given file and saves the data so the user can access it
+     * This is the load fuction that takes in a file. its primary use is when there is a command line argument
+     */
     public void loadFile(File fileName){
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
@@ -613,15 +628,23 @@ public class MainController {
 
     }
 
+    /**
+     * Author: Aanya
+     *
+     * This method allows the user to change the rating of a book previously entered.
+     * First, it loops through all entered books, looking for a match, if there is none, the code asks for a new title
+     * Then, the code gets the new rating for the book, replacing the old rating index with the new one
+     * Lastly, the code outputs a message that tells the user that the rating has been changed
+     */
     @FXML
     void changeRatingOfBook(ActionEvent event) {
         bookEntryPopup = new Stage();
         VBox popupVBox = new VBox(15);
-        popupVBox.setStyle("-fx-background-color: #ffc0cb");
+        popupVBox.setStyle("-fx-background-color: #ffc0cb"); //sets background color of the new stage
         Label header = new Label("Whose Rating do you Want to Change?");
         header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
-        TextField book = new TextField();
-        TextField newRating = new TextField();
+        TextField book = new TextField(); //where the book title is entered
+        TextField newRating = new TextField(); //where the new rating is entered
         book.setPromptText("Enter Book Title");
         newRating.setPromptText("Enter New Book Rating");
         book.setMaxWidth(200);
