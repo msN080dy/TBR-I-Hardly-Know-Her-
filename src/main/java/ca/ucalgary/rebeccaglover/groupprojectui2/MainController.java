@@ -644,4 +644,57 @@ public class MainController {
     });
     }
 
+    @FXML
+    void searchByAuthor(ActionEvent event) {
+        bookEntryPopup = new Stage();
+        VBox popupVBox = new VBox(15);
+        popupVBox.setStyle("-fx-background-color: #ffc0cb");
+        Label header = new Label("Which author are you looking for?");
+        header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
+        TextField authorField = new TextField();
+        authorField.setPromptText("Enter author's name");
+        Label listOption = new Label("Select the list you'd like to check");
+        authorField.setMaxWidth(200);
+        Button completedButton = new Button("Completed");
+        Button tbrButton = new Button("TBR");
+        popupVBox.setAlignment(Pos.CENTER);
+        popupVBox.getChildren().addAll(header, authorField, listOption,completedButton,tbrButton);
+        Scene popupScene = new Scene(popupVBox, 350, 200);
+        bookEntryPopup.setScene(popupScene);
+        bookEntryPopup.setTitle("");
+        bookEntryPopup.show();
+
+        completedButton.setOnAction(event1 ->  {
+            String author = authorField.getText();
+            StringBuilder listByAuthor = new StringBuilder(String.format("%-35s %-35s %-35s %-35s %-35s %-35s\n", "Title", "Author", "Genre", "Series", "Pages", "Personal Rating"));
+            if (data.getcompletedBooksList().isEmpty()) {
+                errorMessageLabel.setText("It appears there are no books in Completed");
+                successMessageLabel.setText("");
+            }else {
+                for (CompletedBook completedBook : data.getcompletedBooksList()) {
+                    //Compare the author attribute with the user input, ignoring case
+                    if (completedBook.getAuthor().equalsIgnoreCase(author)) {
+                        listByAuthor.append(String.format("%-35s %-35s %-35s %-35s %-35d %-35d%n",
+                                completedBook.getTitle(),
+                                completedBook.getAuthor(),
+                                completedBook.getSeries(),
+                                completedBook.getGenre(),
+                                completedBook.getNumberOfPages(),
+                                completedBook.getPersonalRating()));
+                    }
+                }
+                bookEntryPopup = new Stage();
+                VBox popupAuthor = new VBox(15);
+                popupAuthor.setStyle("-fx-background-color: #ffc0cb");
+                TextArea resultBox = new TextArea(listByAuthor.toString());
+                popupAuthor.setAlignment(Pos.CENTER);
+                popupAuthor.getChildren().add(resultBox);
+                Scene resultScene = new Scene(popupAuthor);
+                bookEntryPopup.setScene(resultScene);
+                bookEntryPopup.setTitle("Completed Books by " + author);
+                bookEntryPopup.show();
+            }
+        });
+    }
+
 }
