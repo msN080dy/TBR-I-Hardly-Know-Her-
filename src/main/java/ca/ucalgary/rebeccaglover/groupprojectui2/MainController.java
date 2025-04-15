@@ -38,19 +38,28 @@ public class MainController {
 
     private Data data = new Data();
 
-
+    /**
+     * @author Rebecca
+     *
+     * Allows the user to add a TBR book.
+     * Takes all information entered in text boxes by the user, converts it to appropriate data types, and saves the book.
+     * Displays error messages to ensure that the user enters all relevent forms of data.
+     * Dusplays success messege when the book has been stored.
+     * When the book has been stored, all the text fields are cleared to allow for ease of use.
+     */
     private void addTBRBook() {
         try {
+            //CCollect all data from textboxes
             String title = TBRTitle.getText().trim();
             String author = TBRAuthor.getText().trim();
             String genre = TBRGenre.getText().trim();
             String series = TBRSeries.getText().trim();
-
             String stringRating = TBRRating.getText();
             String stringPages = TBRNumberOfPages.getText();
             int rating = Integer.parseInt(TBRRating.getText().trim());
             int pages = Integer.parseInt(TBRNumberOfPages.getText().trim());
 
+            //Display error messages when data is incorrect or missing
             if (title.isEmpty()) {
                 errorMessageLabel.setText("Enter a title for your book!");
                 successMessageLabel.setText("");
@@ -101,12 +110,16 @@ public class MainController {
                 return;
             }
 
+            //Store new book
             data.storeNewTBRBook(newTBRBook);
 
+            //Update summary list
             updateTBRBooksView();
 
+            //Clear all fields
             clearTBRFields();
 
+            //Display success message
             successMessageLabel.setText("Book added successfully!");
             errorMessageLabel.setText("");
 
@@ -115,18 +128,29 @@ public class MainController {
             successMessageLabel.setText("");
         }
     }
+
+    /**
+     * @author Rebecca
+     *
+     * Allows the user to add a completed book.
+     * Takes all information entered in text boxes by the user, converts it to appropriate data types, and saves the book.
+     * Displays error messages to ensure that the user enters all relevent forms of data.
+     * Dusplays success messege when the book has been stored.
+     * When the book has been stored, all the text fields are cleared to allow for ease of use.
+     */
     private void addCompletedBook() {
         try {
+            //Collect all data
             String title = completedTitle.getText().trim();
             String author = completedAuthor.getText().trim();
             String genre = completedGenre.getText().trim();
             String series = completedSeries.getText().trim();
-
             String stringRating = completedRating.getText();
             String stringPages = completedNumberOfPages.getText();
             int rating = Integer.parseInt(completedRating.getText().trim());
             int pages = Integer.parseInt(completedNumberOfPages.getText().trim());
 
+            //Display error messages if information is missing or incorrect
             if (title.isEmpty()) {
                 errorMessageLabel.setText("Enter a title for your book!");
                 successMessageLabel.setText("");
@@ -177,12 +201,16 @@ public class MainController {
                 return;
             }
 
+            //Store new book
             data.storeNewCompletedBook(newBook);
 
+            //Update summary lists
             updateCompletedBooksView();
 
+            //Clear text boxes
             clearCompletedFields();
 
+            //Set success message
             successMessageLabel.setText("Book added successfully!");
             errorMessageLabel.setText("");
 
@@ -192,6 +220,14 @@ public class MainController {
         }
     }
 
+    /**
+     * @author Rebecca
+     *
+     * Updates the summary view of the users Completed books that is displayed in the Main GUI
+     * Only shows the title, and the other.
+     *
+     * All other book information can be viewd in the "View complete lists" button
+     */
     private void updateCompletedBooksView() {
         StringBuilder sb = new StringBuilder();
         for (CompletedBook book : data.getcompletedBooksList()) {
@@ -203,6 +239,14 @@ public class MainController {
         completedListMenuView.setText(sb.toString());
     }
 
+    /**
+     * @author Rebecca
+     *
+     * Updates the summary view of the users TBR books that is displayed in the Main GUI
+     * Only shows the title, and the other.
+     *
+     * All other book information can be viewd in the "View complete lists" button
+     */
     private void updateTBRBooksView() {
         StringBuilder sb = new StringBuilder();
         for (TBRBook book : data.getTBRBooksList()) {
@@ -214,6 +258,11 @@ public class MainController {
         TBRListMenuView.setText(sb.toString());
     }
 
+    /**
+     * @author Rebecca
+     *
+     * used to clear all of the TBR text fields of information entered by the user.
+     */
     private void clearTBRFields() {
         TBRTitle.clear();
         TBRAuthor.clear();
@@ -223,6 +272,12 @@ public class MainController {
         TBRNumberOfPages.clear();
     }
 
+    /**
+     * @author Rebecca
+     *
+     * used to clear all of the Completed
+     * text fields of information entered by the user.
+     */
     private void clearCompletedFields() {
         completedTitle.clear();
         completedAuthor.clear();
@@ -292,89 +347,133 @@ public class MainController {
     @FXML
     private PieChart bookAnalyticsChart;
 
+    /**
+     * @author Rebecca
+     *
+     * Opens the Veiw Full Collections window to allow the user to view their stored books with all the books information displayed.
+     * Displays error messages when the user has not stored any books.
+     * Sets the title of the pop-up window to make
+     *
+     * @throws IOException catches file errors
+     */
     @FXML
     private void ViewFullCollectionsButton() throws IOException {
 
-        if (data.getcompletedBooksList().isEmpty() && data.getTBRBooksList().isEmpty()) {
+        if (data.getcompletedBooksList().isEmpty() && data.getTBRBooksList().isEmpty()) { //Error message
             errorMessageLabel.setText("TBR and Completed are both empty! Add books before viewing lists.");
             successMessageLabel.setText("");
             return;
         }
         else {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("FullListView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("FullListView.fxml")); //Load FXML
             Parent root = loader.load();
 
             FullListViewController controller = loader.getController();
             controller.setBookLists(data.getcompletedBooksList(), data.getTBRBooksList());
 
             Stage stage = new Stage();
-            stage.setTitle("Full Book Collections");
+            stage.setTitle("Full Book Collections"); //Set title
             stage.setScene(new Scene(root));
-            stage.show();
+            stage.show(); //Show new stage
         }
     }
 
+    /**
+     * @author Rebecca
+     *
+     * Opens the Recommend Book window to allow the user to receive a book recomendation based on highest rating ot lowest number of pages.
+     * Displays error messages when the user has not stored any books.
+     * Sets the title of the pop-up window
+     *
+     * @throws IOException catches file errors
+     */
     @FXML
     private void recommendBookButton() throws IOException {
-        if (data.getTBRBooksList().isEmpty()) {
+        if (data.getTBRBooksList().isEmpty()) { //Error message
             errorMessageLabel.setText("TBR is empty! A recommendation is not available at this time. ");
             successMessageLabel.setText("");
         }
         else {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("recommendBook.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("recommendBook.fxml")); //Load the correct FXML
             Parent root = loader.load();
 
             RecommendBookController controller = loader.getController();
             controller.setData(data);
 
             Stage stage = new Stage();
-            stage.setTitle("Book Recommendations");
+            stage.setTitle("Book Recommendations"); //Set title
             stage.setScene(new Scene(root));
-            stage.show();
+            stage.show(); //Show new stage
 
         }
     }
 
+    /**
+     * @author Rebecca
+     *
+     * Opens the ArrangeBooks window to allow the user to view their stored data and arrange it by different factors.
+     * Displays error messages when the user has not stored any books.
+     * Sets the title of the pop-up window to make
+     *
+     * @throws IOException catches file errors
+     */
     @FXML
     void arrangeBooksButtonSelected() throws IOException {
         if (data.getTBRBooksList().isEmpty() && data.getcompletedBooksList().isEmpty()) {
-            errorMessageLabel.setText("You haven't added any books! ");
+            errorMessageLabel.setText("You haven't added any books! "); //Set error message
             successMessageLabel.setText("");
         }
         else {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("ArrangeBooks.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("ArrangeBooks.fxml")); //load the correct FXML
             Parent root = loader.load();
 
             ArrangeBooksController controller = loader.getController();
             controller.setData(data);
 
             Stage stage = new Stage();
-            stage.setTitle("Arrange Books");
+            stage.setTitle("Arrange Books"); //set title
             stage.setScene(new Scene(root));
-            stage.show();
+            stage.show(); //Show new stage
 
         }
     }
-    
 
+
+    /**
+     * @author Rebecca
+     *
+     * Used when the "add new book" button is selected.
+     *
+     * Makes sure that the user has only seleceted one of "TBR" or "COMPLETED" before attempting to add a book.
+     * Calls the addBook functions to store the books with the infromation provided by the user.
+     */
     @FXML
     void addNewBookButtonSelected() {
-        if (addCompletedBook.isSelected() && !addTBRBook.isSelected()) {
+        if (addCompletedBook.isSelected() && !addTBRBook.isSelected()) { //add a completed book when only "completed" is selected
             addCompletedBook();
         }
-        else if (addTBRBook.isSelected() && !addCompletedBook.isSelected()) {
+        else if (addTBRBook.isSelected() && !addCompletedBook.isSelected()) { //add a TBR book when only "TBR" is selected
             addTBRBook();
         }
-        else if (addTBRBook.isSelected() && addCompletedBook.isSelected()) {
+        else if (addTBRBook.isSelected() && addCompletedBook.isSelected()) { //Error message when both buttons are selected
             errorMessageLabel.setText("You can't add 2 books at once! Select only one book type!");
             successMessageLabel.setText("");
         }
-        else {
+        else { //Error message when no button is selected
             errorMessageLabel.setText("Please select either Completed or TBR book type.");
             successMessageLabel.setText("");
         }
     }
 
+    /**
+     * @author Rebecca
+     *
+     * Quit button
+     *
+     * Allows the user to close main window.
+     * Pop-up alert asks for user confirmation before closing the window
+     * Makes sure the user is aware that any unsaved data will be lost, and encourages them to save thier changes before closing program.
+     */
     @FXML
     void quitButtonSelected() {
         //New alert to ask for user confirmation to close the stage
@@ -391,6 +490,14 @@ public class MainController {
         }
     }
 
+
+    /**
+     * @author Rebecca
+     *
+     * Information acceess menu option
+     * Allows the user to view information such as authors, purpose, version number, and contact information for each author.
+     * Pop-up alert that allows a user to view to the information then close the window when they are done.
+     */
     @FXML
     void informationMenuOptionSelected() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
