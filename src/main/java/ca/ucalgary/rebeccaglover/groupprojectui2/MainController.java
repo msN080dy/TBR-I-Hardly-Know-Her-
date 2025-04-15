@@ -522,9 +522,8 @@ public class MainController {
     void saveFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separate Value File", "*.csv")); //the file must be a .txt file
         fileChooser.setInitialDirectory(new File("."));
-        fileChooser.setInitialFileName("battle.txt");
+        fileChooser.setInitialFileName("data.csv");
         File fileName = fileChooser.showOpenDialog(new Stage());
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
@@ -542,9 +541,8 @@ public class MainController {
     void loadFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separate Value File", "*.csv")); //the file must be a .txt file
         fileChooser.setInitialDirectory(new File("."));
-        fileChooser.setInitialFileName("battle.txt");
+        fileChooser.setInitialFileName("data.csv");
         File fileName = fileChooser.showOpenDialog(new Stage());
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
