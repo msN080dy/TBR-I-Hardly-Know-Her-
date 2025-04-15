@@ -14,7 +14,7 @@ public class MainGui extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MainGui.class.getResource("Main.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 970, 600);
-        stage.setTitle("TBR? I hardly Know Her!");
+        stage.setTitle("TBR? I Hardly Know Her!");
         stage.setScene(scene);
         stage.show();
 

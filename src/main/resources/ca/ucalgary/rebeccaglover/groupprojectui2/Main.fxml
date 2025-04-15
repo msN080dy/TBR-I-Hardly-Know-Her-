@@ -145,6 +145,7 @@
                         <Font name="Bodoni MT Poster Compressed" size="63.0" />
                      </font>
                   </Label>
+                  <Button layoutX="79.0" layoutY="194.0" mnemonicParsing="false" onAction="#searchByAuthor" prefWidth="166.0" text="Search By Author" />
                </children>
             </AnchorPane>
             <AnchorPane maxWidth="300.0" minWidth="300.0">
