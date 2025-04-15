@@ -9,6 +9,13 @@ import javafx.stage.Stage;
 
 import java.util.List;
 
+/**
+ * @author Rebecca
+ *
+ * Controller for the pop-up window that allos a user to view their full completed list or full TBR list.
+ *
+ * Main purpose is to give the user a more detailed view of thier stored data.
+ */
 public class FullListViewController {
 
     @FXML
@@ -28,18 +35,27 @@ public class FullListViewController {
         this.tbrBooks = tbrBooks;
     }
 
+    /**
+     * @author Rebecca
+     *
+     * When the user uses the "view full completed" button
+     * Format a list of all the Completed books the user has recorded.
+     * List includes all information about the book, series, genre, author, rating and number of pages.
+     *
+     * If the user has not added any books to their completed books, an error message is displayed to them.
+     */
     @FXML
     private void viewFullCompletedButton() {
 
-        fullListDisplayTextArea.clear();
+        fullListDisplayTextArea.clear(); //Clear the text area
 
-        if (completedBooks.isEmpty()) {
+        if (completedBooks.isEmpty()) { //display error message if the user hasnt added any books to completed.
             errorMesagesLabel.setText("You have not added any completed books!");
             successMessagesLabel.setText("");
             return;
         }
 
-        else {
+        else { //Display list of completed books
             StringBuilder fullCompleted = new StringBuilder();
             for (CompletedBook book : completedBooks) {
                 fullCompleted.append(book.getTitle())
@@ -52,26 +68,37 @@ public class FullListViewController {
                         .append("\n\n");
             }
 
+            //Set the display
             fullListDisplayTextArea.setText(fullCompleted.toString());
 
+            //Set the error/success message
             errorMesagesLabel.setText("");
             successMessagesLabel.setText("Full list has been printed!");
         }
 
     }
 
+    /**
+     * @author Rebecca
+     *
+     * When the user uses the "view full TBR" button
+     * Format a list of all the TBR books the user has recorded.
+     * List includes all information about the book, series, genre, author, rating and number of pages.
+     *
+     * If the user has not added any books to their TBR books, an error message is displayed to them.
+     */
     @FXML
     private void viewFullTBRButton() {
 
-        fullListDisplayTextArea.clear();
+        fullListDisplayTextArea.clear(); //Clear the display area
 
-        if (tbrBooks.isEmpty()) {
+        if (tbrBooks.isEmpty()) { //If the user has not added any books to TBR, an error message is displayed
             errorMesagesLabel.setText("You have not added any TBR books!");
             successMessagesLabel.setText("");
             return;
         }
 
-        else {
+        else { //Format the list of TBR books including all relevent information
             StringBuilder fullTBR = new StringBuilder();
             for (TBRBook book : tbrBooks) {
                 fullTBR.append(book.getTitle())
@@ -83,14 +110,22 @@ public class FullListViewController {
                         .append("\nRating: ").append(book.getGoodReadsRating()).append("/5")
                         .append("\n\n");
             }
+
+            //Display list
             fullListDisplayTextArea.setText(fullTBR.toString());
 
+            //Set error message/success message
             errorMesagesLabel.setText("");
             successMessagesLabel.setText("Full list has been printed!");
         }
 
     }
 
+    /**
+     * @author Rebecca
+     *
+     * Allows the user to close the window when that are finished viewing the lists
+     */
     @FXML
     void quitButtonSelected() {
         Stage stage = (Stage) fullListDisplayTextArea.getScene().getWindow();

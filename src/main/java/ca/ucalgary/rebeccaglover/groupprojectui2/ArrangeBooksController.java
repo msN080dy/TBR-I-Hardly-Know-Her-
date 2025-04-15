@@ -10,6 +10,14 @@ import javafx.stage.Stage;
 import java.util.Comparator;
 import java.util.List;
 
+
+/**
+ * @author Rebecca Glover
+ *
+ * This is the controller for the window that arranges the full book lists.
+ *
+ * Allows the user to view the data in alphabetical and numerical order
+ */
 public class ArrangeBooksController {
 
     @FXML
@@ -30,8 +38,19 @@ public class ArrangeBooksController {
         this.data = data;
     }
 
+    /**
+     * Sorts the list of books using the provided comparator and displays them in the text areas.
+     * Displays both in ascending order and descending order.
+     * If the list is empty, an error message is displayed.
+     *
+     * @param books The list of books to be sorted
+     * @param comparator the comparator used for sorting the books
+     * @param ascendingTitle the title that is displayed above the ascending list
+     * @param descendingTitle the title that is displayed above the descending list
+     * @param <T> the type of Object in the books list
+     */
     private <T> void sortAndDisplayBooks(List<T> books, Comparator<T> comparator, String ascendingTitle, String descendingTitle) {
-        if (books.isEmpty()) {
+        if (books.isEmpty()) { //Error message displayed if the book list is empty
             errorMessageLabel.setText("No books to display!");
             successMessageLabel.setText("");
 
@@ -40,19 +59,30 @@ public class ArrangeBooksController {
             return;
         }
 
+        //Sort books in ascending order
         books.sort(comparator);
         ascendingTextArea.setText(data.formatBooksForDisplay(books, ascendingTitle));
-
+        //Sort books in descending order
         books.sort(comparator.reversed());
         descendingTextArea.setText(data.formatBooksForDisplay(books, descendingTitle));
     }
 
+    /**
+     * Allows the user to close the window when they are done with viewing the lisrs
+     */
     @FXML
     void quitButtonSelected() {
         Stage stage = (Stage) ascendingTextArea.getScene().getWindow();
         stage.close();
     }
 
+
+
+    /**
+     * @author Rebecca
+     *
+     * Used for displaying the completed list in numerical order by rating
+     */
     @FXML
     void completedRatingButton() {
         sortAndDisplayBooks(data.getcompletedBooksList(), Comparator.comparingInt(CompletedBook::getPersonalRating).reversed(),
@@ -60,6 +90,12 @@ public class ArrangeBooksController {
 
     }
 
+
+    /**
+     * @author Rebecca
+     *
+     * Used for displaying the completed list in numerical order by number of pages
+     */
     @FXML
     void completedPagesButton() {
         sortAndDisplayBooks(data.getcompletedBooksList(), Comparator.comparingInt(CompletedBook::getNumberOfPages),
@@ -67,6 +103,12 @@ public class ArrangeBooksController {
 
     }
 
+
+    /**
+     * @author Rebecca
+     *
+     * Used for displaying the completed list in alphabetical order by author
+     */
     @FXML
     void completedAuthorButton() {
         sortAndDisplayBooks(data.getcompletedBooksList(), Comparator.comparing(CompletedBook::getAuthor),
@@ -74,6 +116,11 @@ public class ArrangeBooksController {
 
     }
 
+    /**
+     * @author Rebecca
+     *
+     * Used for displaying the completed list in alphabetical order by genre
+     */
     @FXML
     void completedGenreButton() {
         sortAndDisplayBooks(data.getcompletedBooksList(), Comparator.comparing(CompletedBook::getGenre),
@@ -81,6 +128,12 @@ public class ArrangeBooksController {
 
     }
 
+    /**
+     * @author: Rebecca
+     *
+     *  Used for displaying the TBR list in numerical order by rating
+     *
+     *  */
     @FXML
     void TBRRatingButton() {
         sortAndDisplayBooks(data.getTBRBooksList(), Comparator.comparingInt(TBRBook::getGoodReadsRating).reversed(),
@@ -88,6 +141,11 @@ public class ArrangeBooksController {
 
     }
 
+    /**
+     * @author: Rebecca
+     *
+     *  Used for displaying the TBR list  in numerical order by number of pages
+     */
     @FXML
     void TBRPagesButton() {
         sortAndDisplayBooks(data.getTBRBooksList(), Comparator.comparingInt(TBRBook::getNumberOfPages),
@@ -95,12 +153,22 @@ public class ArrangeBooksController {
 
     }
 
+    /**
+     * @author: Rebecca
+     *
+     *  Used for displaying the TBR list  in alphabetical order by author
+     */
     @FXML
     void TBRAuthorButton() {
         sortAndDisplayBooks(data.getTBRBooksList(), Comparator.comparing(TBRBook::getAuthor),
                 "TBR Books by Author (A-Z)", "TBR Books by Author (Z-A)");
     }
 
+    /**
+     * @author: Rebecca
+     *
+     *  Used for displaying the TBR list  in alphabetical order by genre
+     */
     @FXML
     void TBRGenreButton() {
         sortAndDisplayBooks(data.getTBRBooksList(), Comparator.comparing(TBRBook::getGenre),

@@ -163,6 +163,18 @@ public class Data {
         return genreCount;
     }
 
+    /**
+     * @author: Rebecca
+     *
+     * formats a list of books into a string to be displayed to the suer.
+     *
+     * the format is based on the users selection of TBR or Completed
+     *
+     * @param books the list of books to format
+     * @param title the heading displayed above the list of books
+     * @return a formated string containing all the books information
+     * @param <T> the type of book objects (TBR or Completed
+     */
     public <T> String formatBooksForDisplay(List<T> books, String title) {
         StringBuilder arrangeBooksSB = new StringBuilder(title + "\n\n");
 
