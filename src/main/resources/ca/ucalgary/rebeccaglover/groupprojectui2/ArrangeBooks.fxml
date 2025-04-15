@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.rebeccaglover.groupprojectui2.ArrangeBooksController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="484.0" prefWidth="817.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.rebeccaglover.groupprojectui2.ArrangeBooksController">
     <children>
         <MenuBar>
             <menus>
@@ -24,7 +24,7 @@
                 </Menu>
             </menus>
         </MenuBar>
-        <SplitPane dividerPositions="0.29797979797979796" prefHeight="363.0" prefWidth="600.0" style="-fx-background-color: #FFC5D3;">
+        <SplitPane dividerPositions="0.29797979797979796" prefHeight="447.0" prefWidth="740.0" style="-fx-background-color: #FFC5D3;">
             <items>
                 <AnchorPane maxWidth="190.0" minHeight="0.0" minWidth="190.0" prefHeight="355.0" prefWidth="190.0">
                     <children>
@@ -48,21 +48,21 @@
                   <Button layoutX="11.0" layoutY="275.0" mnemonicParsing="false" onAction="#TBRGenreButton" prefWidth="170.0" text="Genre" />
                     </children>
                 </AnchorPane>
-                <AnchorPane maxWidth="400.0" minHeight="0.0" minWidth="400.0" prefHeight="355.0" prefWidth="400.0">
+                <AnchorPane>
                <children>
-                  <ScrollPane hbarPolicy="ALWAYS" layoutX="10.0" layoutY="9.0" maxWidth="180.0" minWidth="180.0" prefHeight="337.0" prefWidth="180.0" vbarPolicy="ALWAYS">
+                  <ScrollPane hbarPolicy="ALWAYS" layoutX="14.0" layoutY="14.0" maxWidth="287.0" minWidth="180.0" prefHeight="420.0" prefWidth="300.0" vbarPolicy="ALWAYS">
                     <content>
-                      <AnchorPane maxWidth="180.0" minHeight="0.0" minWidth="180.0" prefHeight="334.0" prefWidth="180.0">
+                      <AnchorPane minHeight="0.0" minWidth="180.0" prefHeight="420.0" prefWidth="289.0">
                            <children>
-                              <TextArea fx:id="ascendingTextArea" prefHeight="334.0" prefWidth="180.0" promptText="Ascending: " />
+                              <TextArea fx:id="ascendingTextArea" layoutX="-5.0" layoutY="-2.0" prefHeight="423.0" prefWidth="300.0" promptText="Ascending: " />
                            </children></AnchorPane>
                     </content>
                   </ScrollPane>
-                  <ScrollPane hbarPolicy="ALWAYS" layoutX="210.0" layoutY="9.0" maxWidth="180.0" minWidth="180.0" prefHeight="337.0" prefWidth="180.0" vbarPolicy="ALWAYS">
+                  <ScrollPane hbarPolicy="ALWAYS" layoutX="314.0" layoutY="14.0" maxWidth="287.0" minWidth="180.0" prefHeight="420.0" prefWidth="300.0" vbarPolicy="ALWAYS">
                      <content>
-                        <AnchorPane maxWidth="180.0" minHeight="0.0" minWidth="180.0" prefHeight="334.0" prefWidth="180.0">
+                        <AnchorPane minHeight="0.0" minWidth="180.0" prefHeight="420.0" prefWidth="289.0">
                            <children>
-                              <TextArea fx:id="descendingTextArea" prefHeight="334.0" prefWidth="180.0" promptText="Descending: " />
+                              <TextArea fx:id="descendingTextArea" layoutX="-5.0" layoutY="-2.0" prefHeight="423.0" prefWidth="300.0" promptText="Descending" />
                            </children>
                         </AnchorPane>
                      </content>
@@ -71,12 +71,12 @@
                 </AnchorPane>
             </items>
         </SplitPane>
-        <HBox prefHeight="21.0" prefWidth="600.0">
+        <HBox maxHeight="20.0" minHeight="20.0" prefHeight="20.0" prefWidth="600.0">
             <children>
                 <AnchorPane prefHeight="17.0" prefWidth="599.0">
                     <children>
                         <Label fx:id="successMessageLabel" alignment="CENTER" layoutX="2.0" prefHeight="17.0" prefWidth="584.0" />
-                        <Label fx:id="errorMessageLabel" alignment="CENTER" layoutX="2.0" prefHeight="17.0" prefWidth="584.0" textFill="RED" />
+                        <Label fx:id="errorMessageLabel" alignment="CENTER" layoutY="1.0" prefHeight="17.0" prefWidth="817.0" textFill="RED" />
                     </children>
                 </AnchorPane>
             </children>
