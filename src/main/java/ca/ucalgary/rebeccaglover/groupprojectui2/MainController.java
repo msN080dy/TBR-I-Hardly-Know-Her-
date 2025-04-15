@@ -645,11 +645,11 @@ public class MainController {
         header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
         TextField book = new TextField(); //where the book title is entered
         TextField newRating = new TextField(); //where the new rating is entered
-        book.setPromptText("Enter Book Title");
-        newRating.setPromptText("Enter New Book Rating");
+        book.setPromptText("Enter Book Title"); //prompts in the text box
+        newRating.setPromptText("Enter New Book Rating"); //prompts in the text box
         book.setMaxWidth(200);
         newRating.setMaxWidth(200);
-        Button button = new Button("Change Rating");
+        Button button = new Button("Change Rating"); //button that triggeres the code
         popupVBox.setAlignment(Pos.CENTER);
         popupVBox.getChildren().addAll(header, book,newRating,button);
         Scene popupScene = new Scene(popupVBox, 350, 150);
@@ -658,22 +658,22 @@ public class MainController {
         bookEntryPopup.show();
 
         button.setOnAction(e -> {
-            int rating = 6;
+            int rating = 6; //starts at six so if unedited, it will be invalid
             try {
-                 rating = Integer.parseInt(newRating.getText());
+                 rating = Integer.parseInt(newRating.getText()); //makes sure its a number
             } catch (NumberFormatException a) {
                 errorMessageLabel.setText("Rating must be a number");
                 successMessageLabel.setText("");
             }
             if (newRating.getText() == null || book.getText() == null || newRating.getText() == "" || book.getText() == "") {
-                errorMessageLabel.setText("please enter valid info");
+                errorMessageLabel.setText("please enter valid info"); //makes sure something is entered
                 successMessageLabel.setText("");
 
             }else if (rating>5 || rating<0) {
-                errorMessageLabel.setText("Rating must be between 0-5");
+                errorMessageLabel.setText("Rating must be between 0-5"); //makes sure the rating is a valid number
                 successMessageLabel.setText("");
 
-            }else {
+            }else { //if all the checks are passed:
                 CompletedBook bookToUpdate = null;
                 String title = book.getText();
                 for (CompletedBook newbook : data.getcompletedBooksList()) {
@@ -683,16 +683,16 @@ public class MainController {
                     }
                 }
 
-                if (bookToUpdate == null) {
+                if (bookToUpdate == null) { //if the book doesnt already exist
                     errorMessageLabel.setText("It looks like " + title + " isn't in your completed book list");
                     successMessageLabel.setText("");
                     return;
                 }
-                bookToUpdate.setPersonalRating(rating);
+                bookToUpdate.setPersonalRating(rating); //change old rating to new rating
                 successMessageLabel.setText("Rating updated successfully!");
                 errorMessageLabel.setText("");
-                updateCompletedBooksView();
-                bookEntryPopup.close();
+                updateCompletedBooksView(); //updates the always on display
+                bookEntryPopup.close(); //closes the pop up
             }
     });
     }
