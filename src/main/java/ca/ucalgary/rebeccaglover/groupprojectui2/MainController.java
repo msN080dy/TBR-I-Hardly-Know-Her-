@@ -38,6 +38,7 @@ public class MainController {
 
     private Data data = new Data();
 
+
     private void addTBRBook() {
         try {
             String title = TBRTitle.getText().trim();
@@ -286,6 +287,9 @@ public class MainController {
     private Label errorMessageLabel;
 
     @FXML
+    private Label startLabel;
+
+    @FXML
     private PieChart bookAnalyticsChart;
 
     @FXML
@@ -439,6 +443,7 @@ public class MainController {
 
             // Event handling for completed and TBR option
             tbrAnalytics.setOnAction(e -> {
+                startLabel.setText("");
                 HashMap<String, Integer> analyticsList = data.getGenreAnalytics(2);
                 ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
                 for (String i : analyticsList.keySet()) {
@@ -449,6 +454,7 @@ public class MainController {
                 bookAnalyticsChart.setVisible(true);
             });
             completedAnalytics.setOnAction(e -> {
+                startLabel.setText("");
                 HashMap<String, Integer> analyticsList = data.getGenreAnalytics(1);
                 ObservableList<PieChart.Data> analyticsData = FXCollections.observableArrayList();
                 for (String i : analyticsList.keySet()) {
@@ -477,10 +483,8 @@ public class MainController {
             popupVBox.setStyle("-fx-background-color: #ffc0cb");
             Label header = new Label("Which book would you like to move?");
             header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
-            TextField moveBookEntry = new TextField();
-            moveBookEntry.setPromptText("Enter book title");
-            TextField moveBookNewRating = new TextField();
-            moveBookNewRating.setPromptText("Enter new personal rating");
+            TextField moveBookEntry = new TextField("Enter book title");
+            TextField moveBookNewRating = new TextField("Enter new personal rating");
             moveBookEntry.setMaxWidth(200);
             moveBookNewRating.setMaxWidth(200);
             Button moveButton = new Button("Move Book");
@@ -545,9 +549,9 @@ public class MainController {
     void saveFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separated File", "*.csv")); //the file must be a .csv file
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Seperated Value", "*.csv")); //the file must be a .csv file
         fileChooser.setInitialDirectory(new File("."));
-        fileChooser.setInitialFileName("book.txt");
+        fileChooser.setInitialFileName("data.csv");
         File fileName = fileChooser.showOpenDialog(new Stage());
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
@@ -565,9 +569,9 @@ public class MainController {
     void loadFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file to save to");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Separated File", "*.csv")); //the file must be a .csv file
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Comma Seperated Value", "*.csv")); //the file must be a .csv file
         fileChooser.setInitialDirectory(new File("."));
-        fileChooser.setInitialFileName("book.txt");
+        fileChooser.setInitialFileName("data.csv");
         File fileName = fileChooser.showOpenDialog(new Stage());
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
@@ -575,12 +579,29 @@ public class MainController {
         } else {
             successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
             errorMessageLabel.setText("");
-            data = FileLoader.load(fileName); //calls the reader
-            updateTBRBooksView();
-            updateCompletedBooksView();
-            successMessageLabel.setText("loaded from file!");
+        }
+        Data newData = FileLoader.load(fileName); //calls the writer
+        this.data = newData;
+        updateTBRBooksView();
+        updateCompletedBooksView();
+        successMessageLabel.setText("loaded from file!");
+        errorMessageLabel.setText("");
+    }
+
+    public void loadFile(File fileName){
+        if (fileName == null) { //if the user doesnt pick a file
+            errorMessageLabel.setText("no file picked");
+            successMessageLabel.setText("");
+        } else {
+            successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
             errorMessageLabel.setText("");
         }
+        Data newData = FileLoader.load(fileName); //calls the writer
+        this.data = newData;
+        updateTBRBooksView();
+        updateCompletedBooksView();
+        successMessageLabel.setText("loaded from file!");
+        errorMessageLabel.setText("");
     }
 
     @FXML
@@ -588,7 +609,7 @@ public class MainController {
         bookEntryPopup = new Stage();
         VBox popupVBox = new VBox(15);
         popupVBox.setStyle("-fx-background-color: #ffc0cb");
-        Label header = new Label("Which book would you like to update?");
+        Label header = new Label("Whose Rating do you Want to Change?");
         header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
         TextField book = new TextField();
         TextField newRating = new TextField();
@@ -616,8 +637,8 @@ public class MainController {
                 errorMessageLabel.setText("please enter valid info");
                 successMessageLabel.setText("");
 
-            }else if (rating>5 || rating<1) {
-                errorMessageLabel.setText("Rating must be between 1-5");
+            }else if (rating>5 || rating<0) {
+                errorMessageLabel.setText("Rating must be between 0-5");
                 successMessageLabel.setText("");
 
             }else {
@@ -642,107 +663,6 @@ public class MainController {
                 bookEntryPopup.close();
             }
     });
-    }
-
-    @FXML
-    void searchByAuthor(ActionEvent event) {
-        if (data.getTBRBooksList().isEmpty() && data.getcompletedBooksList().isEmpty()) {
-            errorMessageLabel.setText("There are no books in TBR and Completed. Please enter new data");
-            successMessageLabel.setText("");
-        }else {
-            Stage resultStage = new Stage();
-            VBox popupVBox = new VBox(15);
-            popupVBox.setStyle("-fx-background-color: #ffc0cb");
-            Label header = new Label("Which author are you looking for?");
-            header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
-            TextField authorField = new TextField();
-            authorField.setPromptText("Enter author's name");
-            Label listOption = new Label("Select the list you'd like to check");
-            authorField.setMaxWidth(200);
-            Button completedButton = new Button("Completed");
-            Button tbrButton = new Button("TBR");
-            popupVBox.setAlignment(Pos.CENTER);
-            popupVBox.getChildren().addAll(header, authorField, listOption, completedButton, tbrButton);
-            Scene popupScene = new Scene(popupVBox, 350, 200);
-            resultStage.setScene(popupScene);
-            resultStage.setTitle("");
-            resultStage.show();
-
-            completedButton.setOnAction(event1 -> {
-                String author = authorField.getText();
-                StringBuilder listByAuthor = new StringBuilder(String.format("%-30s %-25s %-20s %-20s %-20s %-20s\n" +
-                                "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n",
-                        "Title", "Author", "Genre", "Series", "Pages", "Personal Rating"));
-                if (data.getcompletedBooksList().isEmpty()) {
-                    errorMessageLabel.setText("It appears there are no books in Completed");
-                    successMessageLabel.setText("");
-                } else {
-                    for (CompletedBook completedBook : data.getcompletedBooksList()) {
-                        //Compare the author attribute with the user input, ignoring case
-                        if (completedBook.getAuthor().equalsIgnoreCase(author)) {
-                            listByAuthor.append(String.format("%-30s %-25s %-20s %-20s %-20d %-20d%n",
-                                    completedBook.getTitle(),
-                                    completedBook.getAuthor(),
-                                    completedBook.getSeries(),
-                                    completedBook.getGenre(),
-                                    completedBook.getNumberOfPages(),
-                                    completedBook.getPersonalRating()));
-                        }
-                    }
-                    Stage resultStageCompleted = new Stage();
-                    VBox popupAuthor = new VBox(15);
-                    popupAuthor.setStyle("-fx-background-color: #ffc0cb");
-                    TextArea resultBox = new TextArea(listByAuthor.toString());
-                    resultBox.setEditable(false);
-                    resultBox.setMaxWidth(500);
-                    resultBox.setMaxHeight(200);
-                    resultBox.setStyle("-fx-font-family: 'Consolas'; -fx-font-size: 13px");
-                    popupAuthor.setAlignment(Pos.CENTER);
-                    popupAuthor.getChildren().add(resultBox);
-                    Scene resultScene = new Scene(popupAuthor, 500, 200);
-                    resultStageCompleted.setScene(resultScene);
-                    resultStageCompleted.setTitle("Completed Books by " + author);
-                    resultStageCompleted.show();
-                }
-            });
-            tbrButton.setOnAction(event1 -> {
-                String author = authorField.getText();
-                StringBuilder listByAuthor = new StringBuilder(String.format("%-30s %-25s %-20s %-20s %-20s %-20s\n" +
-                                "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n",
-                        "Title", "Author", "Genre", "Series", "Pages", "GoodReads Rating"));
-                if (data.getTBRBooksList().isEmpty()) {
-                    errorMessageLabel.setText("It appears there are no books in TBR");
-                    successMessageLabel.setText("");
-                } else {
-                    for (TBRBook tbrBook : data.getTBRBooksList()) {
-                        //Compare the author attribute with the user input, ignoring case
-                        if (tbrBook.getAuthor().equalsIgnoreCase(author)) {
-                            listByAuthor.append(String.format("%-30s %-25s %-20s %-20s %-20d %-20d%n",
-                                    tbrBook.getTitle(),
-                                    tbrBook.getAuthor(),
-                                    tbrBook.getSeries(),
-                                    tbrBook.getGenre(),
-                                    tbrBook.getNumberOfPages(),
-                                    tbrBook.getGoodReadsRating()));
-                        }
-                    }
-                    Stage resultStageTBR = new Stage();
-                    VBox popupAuthor = new VBox(15);
-                    popupAuthor.setStyle("-fx-background-color: #ffc0cb");
-                    TextArea resultBox = new TextArea(listByAuthor.toString());
-                    resultBox.setEditable(false);
-                    resultBox.setMaxWidth(500);
-                    resultBox.setMaxHeight(200);
-                    resultBox.setStyle("-fx-font-family: 'Consolas'; -fx-font-size: 13px");
-                    popupAuthor.setAlignment(Pos.CENTER);
-                    popupAuthor.getChildren().add(resultBox);
-                    Scene resultScene = new Scene(popupAuthor, 500, 200);
-                    resultStageTBR.setScene(resultScene);
-                    resultStageTBR.setTitle("TBR Books by " + author);
-                    resultStageTBR.show();
-                }
-            });
-        }
     }
 
 }
