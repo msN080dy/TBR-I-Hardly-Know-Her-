@@ -407,11 +407,17 @@ public class MainController {
         }
     }
 
+    /**
+     * @author Aanya + Rebbecca
+     * Tutorial. Access through pressing help in the menu bar, and then tutorial
+     * provides basic guidance to the user on how to use the software
+     * explains adding books, recomendations, arranging them, seeking about info, and more
+     */
     @FXML
     void tutorialMenuOptionSelected() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Tutorial");
-        alert.setHeaderText("How to use Book Tracker");
+        alert.setTitle("Tutorial"); //title
+        alert.setHeaderText("How to use Book Tracker"); //header
         alert.setContentText("""
                 To add a new book, select the bubble for either completed or TBR before filling in the respective info\n
                 To load or save, click file in the menu bar before selecting a csv file to perform the action\n
@@ -551,6 +557,11 @@ public class MainController {
         }
     }
 
+    /**
+     * @author Aanya
+     * This will take in the data and save it into a file so that the loader can read it later
+     * It calls the filesaver class.
+     */
     @FXML
     void saveFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
@@ -572,6 +583,11 @@ public class MainController {
 
     }
 
+    /**
+     * @author Aanya
+     * Load fucntion. it reads through a given file and saves the data so the user can access it
+     * This load function takes no arguments and instead gets the file name from the user first
+     */
     @FXML
     void loadFile(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
@@ -588,14 +604,19 @@ public class MainController {
             errorMessageLabel.setText("");
             Data newData = FileLoader.load(fileName); //calls the writer
             this.data = newData;
-            updateTBRBooksView();
-            updateCompletedBooksView();
+            updateTBRBooksView(); //updates always on display
+            updateCompletedBooksView(); //updates always on display
             successMessageLabel.setText("loaded from file!");
             errorMessageLabel.setText("");
         }
 
     }
 
+    /**
+     * @author Aanya
+     * Load fucntion. it reads through a given file and saves the data so the user can access it
+     * This is the load fuction that takes in a file. its primary use is when there is a command line argument
+     */
     public void loadFile(File fileName){
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
@@ -604,29 +625,37 @@ public class MainController {
             successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
             errorMessageLabel.setText("");
             Data newData = FileLoader.load(fileName); //calls the writer
-            this.data = newData;
-            updateTBRBooksView();
-            updateCompletedBooksView();
+            this.data = newData; //adds new data to the current code
+            updateTBRBooksView(); //updates always on display
+            updateCompletedBooksView(); //updates always on display
             successMessageLabel.setText("loaded from file!");
             errorMessageLabel.setText("");
         }
 
     }
 
+    /**
+     * Author: Aanya
+     *
+     * This method allows the user to change the rating of a book previously entered.
+     * First, it loops through all entered books, looking for a match, if there is none, the code asks for a new title
+     * Then, the code gets the new rating for the book, replacing the old rating index with the new one
+     * Lastly, the code outputs a message that tells the user that the rating has been changed
+     */
     @FXML
     void changeRatingOfBook(ActionEvent event) {
         bookEntryPopup = new Stage();
         VBox popupVBox = new VBox(15);
-        popupVBox.setStyle("-fx-background-color: #ffc0cb");
+        popupVBox.setStyle("-fx-background-color: #ffc0cb"); //sets background color of the new stage
         Label header = new Label("Whose Rating do you Want to Change?");
         header.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #770737");
-        TextField book = new TextField();
-        TextField newRating = new TextField();
-        book.setPromptText("Enter Book Title");
-        newRating.setPromptText("Enter New Book Rating");
+        TextField book = new TextField(); //where the book title is entered
+        TextField newRating = new TextField(); //where the new rating is entered
+        book.setPromptText("Enter Book Title"); //prompts in the text box
+        newRating.setPromptText("Enter New Book Rating"); //prompts in the text box
         book.setMaxWidth(200);
         newRating.setMaxWidth(200);
-        Button button = new Button("Change Rating");
+        Button button = new Button("Change Rating"); //button that triggeres the code
         popupVBox.setAlignment(Pos.CENTER);
         popupVBox.getChildren().addAll(header, book,newRating,button);
         Scene popupScene = new Scene(popupVBox, 350, 150);
@@ -635,22 +664,22 @@ public class MainController {
         bookEntryPopup.show();
 
         button.setOnAction(e -> {
-            int rating = 6;
+            int rating = 6; //starts at six so if unedited, it will be invalid
             try {
-                 rating = Integer.parseInt(newRating.getText());
+                 rating = Integer.parseInt(newRating.getText()); //makes sure its a number
             } catch (NumberFormatException a) {
                 errorMessageLabel.setText("Rating must be a number");
                 successMessageLabel.setText("");
             }
             if (newRating.getText() == null || book.getText() == null || newRating.getText() == "" || book.getText() == "") {
-                errorMessageLabel.setText("please enter valid info");
+                errorMessageLabel.setText("please enter valid info"); //makes sure something is entered
                 successMessageLabel.setText("");
 
             }else if (rating>5 || rating<0) {
-                errorMessageLabel.setText("Rating must be between 0-5");
+                errorMessageLabel.setText("Rating must be between 0-5"); //makes sure the rating is a valid number
                 successMessageLabel.setText("");
 
-            }else {
+            }else { //if all the checks are passed:
                 CompletedBook bookToUpdate = null;
                 String title = book.getText();
                 for (CompletedBook newbook : data.getcompletedBooksList()) {
@@ -660,16 +689,16 @@ public class MainController {
                     }
                 }
 
-                if (bookToUpdate == null) {
+                if (bookToUpdate == null) { //if the book doesnt already exist
                     errorMessageLabel.setText("It looks like " + title + " isn't in your completed book list");
                     successMessageLabel.setText("");
                     return;
                 }
-                bookToUpdate.setPersonalRating(rating);
+                bookToUpdate.setPersonalRating(rating); //change old rating to new rating
                 successMessageLabel.setText("Rating updated successfully!");
                 errorMessageLabel.setText("");
-                updateCompletedBooksView();
-                bookEntryPopup.close();
+                updateCompletedBooksView(); //updates the always on display
+                bookEntryPopup.close(); //closes the pop up
             }
     });
     }

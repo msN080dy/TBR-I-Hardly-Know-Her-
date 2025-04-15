@@ -8,6 +8,31 @@ import javafx.stage.Stage;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * Completed and TBR book tracker
+ *
+ * @author Aanya Ahmed
+ * @author Bayansan
+ * @author Rebecca Glover
+ *
+ * UCID and Email of each Author:
+ *
+ * Aanya Ahmed
+ *     UCID: 30240794
+ *     EMAIL: aanya.ahmed@ucalgary.ca
+ *
+ * kaya Bayansan
+ *     UCID: 30172136
+ *     EMAIL: kaye.bayansan@ucalgary.ca
+ *
+ * Rebecca Glover
+ *     UCID: 30245883
+ *     EMAIL: rebecca.glover@ucalgary.ca
+ *
+ * @version 2.0
+ * date: April 15th 2024
+ */
+
 public class MainGui extends Application {
     private static File startFile;
     @Override
@@ -18,8 +43,8 @@ public class MainGui extends Application {
         stage.setScene(scene);
         stage.show();
 
-        if (startFile != null){
-            MainController controller = fxmlLoader.getController();
+        if (startFile != null){ //checking if there is a commandline argument that is a file
+            MainController controller = fxmlLoader.getController(); //it then loads it by calling the file load fucntion in the controller
             controller.loadFile(startFile);
         }
     }
