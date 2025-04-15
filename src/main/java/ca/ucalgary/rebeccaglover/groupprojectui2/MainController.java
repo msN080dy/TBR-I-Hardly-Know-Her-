@@ -646,7 +646,7 @@ public class MainController {
 
     @FXML
     void searchByAuthor(ActionEvent event) {
-        bookEntryPopup = new Stage();
+        Stage resultStage = new Stage();
         VBox popupVBox = new VBox(15);
         popupVBox.setStyle("-fx-background-color: #ffc0cb");
         Label header = new Label("Which author are you looking for?");
@@ -660,13 +660,15 @@ public class MainController {
         popupVBox.setAlignment(Pos.CENTER);
         popupVBox.getChildren().addAll(header, authorField, listOption,completedButton,tbrButton);
         Scene popupScene = new Scene(popupVBox, 350, 200);
-        bookEntryPopup.setScene(popupScene);
-        bookEntryPopup.setTitle("");
-        bookEntryPopup.show();
+        resultStage.setScene(popupScene);
+        resultStage.setTitle("");
+        resultStage.show();
 
         completedButton.setOnAction(event1 ->  {
             String author = authorField.getText();
-            StringBuilder listByAuthor = new StringBuilder(String.format("%-35s %-35s %-35s %-35s %-35s %-35s\n", "Title", "Author", "Genre", "Series", "Pages", "Personal Rating"));
+            StringBuilder listByAuthor = new StringBuilder(String.format("%-30s %-20s %-20s %-20s %-20s %-20s\n" +
+                    "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n",
+                    "Title", "Author", "Genre", "Series", "Pages", "Personal Rating"));
             if (data.getcompletedBooksList().isEmpty()) {
                 errorMessageLabel.setText("It appears there are no books in Completed");
                 successMessageLabel.setText("");
@@ -674,7 +676,7 @@ public class MainController {
                 for (CompletedBook completedBook : data.getcompletedBooksList()) {
                     //Compare the author attribute with the user input, ignoring case
                     if (completedBook.getAuthor().equalsIgnoreCase(author)) {
-                        listByAuthor.append(String.format("%-35s %-35s %-35s %-35s %-35d %-35d%n",
+                        listByAuthor.append(String.format("%-30s %-20s %-20s %-20s %-20d %-20d%n",
                                 completedBook.getTitle(),
                                 completedBook.getAuthor(),
                                 completedBook.getSeries(),
@@ -683,16 +685,20 @@ public class MainController {
                                 completedBook.getPersonalRating()));
                     }
                 }
-                bookEntryPopup = new Stage();
+                Stage resultStageCompleted = new Stage();
                 VBox popupAuthor = new VBox(15);
                 popupAuthor.setStyle("-fx-background-color: #ffc0cb");
                 TextArea resultBox = new TextArea(listByAuthor.toString());
+                resultBox.setEditable(false);
+                resultBox.setMaxWidth(500);
+                resultBox.setMaxHeight(200);
+                resultBox.setStyle("-fx-font-family: 'Consolas'; -fx-font-size: 13px");
                 popupAuthor.setAlignment(Pos.CENTER);
                 popupAuthor.getChildren().add(resultBox);
-                Scene resultScene = new Scene(popupAuthor);
-                bookEntryPopup.setScene(resultScene);
-                bookEntryPopup.setTitle("Completed Books by " + author);
-                bookEntryPopup.show();
+                Scene resultScene = new Scene(popupAuthor, 500, 200);
+                resultStageCompleted.setScene(resultScene);
+                resultStageCompleted.setTitle("Completed Books by " + author);
+                resultStageCompleted.show();
             }
         });
     }
