@@ -51,6 +51,7 @@ public class FullListViewController {
                         .append("\nRating: ").append(book.getPersonalRating()).append("/5")
                         .append("\n\n");
             }
+
             fullListDisplayTextArea.setText(fullCompleted.toString());
 
             errorMesagesLabel.setText("");
