@@ -1,6 +1,8 @@
 package ca.ucalgary.rebeccaglover.groupprojectui2.objects;
 
 
+import java.util.Comparator;
+
 /**
  *
  * @author Rebecca
@@ -10,7 +12,7 @@ package ca.ucalgary.rebeccaglover.groupprojectui2.objects;
  * This class serves as the parent class for out book subclasses, TBRbook and CompletedBook.
  *
  */
-public abstract class Book {
+public abstract class Book implements Comparable<Book> {
     private String title;
     private String author;
     private String genre;
@@ -106,5 +108,10 @@ public abstract class Book {
         //Just checking for duplicates based on title.
         //If title is the same, then the object counts as a duplicate
         return this.title.equalsIgnoreCase(other.getTitle());
+    }
+
+    @Override
+    public int compareTo(Book o) {
+        return title.compareToIgnoreCase(o.title);
     }
 }

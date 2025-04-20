@@ -21,7 +21,7 @@ import java.io.IOException;
  *     UCID: 30240794
  *     EMAIL: aanya.ahmed@ucalgary.ca
  *
- * kaya Bayansan
+ * Kaye Bayansan
  *     UCID: 30172136
  *     EMAIL: kaye.bayansan@ucalgary.ca
  *
