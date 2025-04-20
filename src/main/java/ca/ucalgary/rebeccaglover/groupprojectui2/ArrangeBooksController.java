@@ -192,7 +192,7 @@ public class ArrangeBooksController {
      */
     @FXML
     void TBRGenreButton() {
-        sortAndDisplayBooks(data.getTBRBooksList(), Comparator.comparing(TBRBook::getGenre),
+        sortAndDisplayBooksGenre(data.getTBRBooksList(),
                 "TBR Books by Genre (A-Z)", "TBR Books by Genre (Z-A)");
     }
 
