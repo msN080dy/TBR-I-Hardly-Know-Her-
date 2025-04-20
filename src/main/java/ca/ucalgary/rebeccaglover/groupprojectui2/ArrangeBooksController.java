@@ -1,6 +1,7 @@
 package ca.ucalgary.rebeccaglover.groupprojectui2;
 
 import ca.ucalgary.rebeccaglover.groupprojectui2.comparators.BookGenreComparator;
+import ca.ucalgary.rebeccaglover.groupprojectui2.objects.Book;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
 import javafx.fxml.FXML;
@@ -69,7 +70,7 @@ public class ArrangeBooksController {
         descendingTextArea.setText(data.formatBooksForDisplay(books, descendingTitle));
     }
 
-    private <T> void sortAndDisplayBooksGenre(List<T> books, String ascendingTitle, String descendingTitle) {
+    private <T> void sortAndDisplayCompBooksGenre(List<CompletedBook> books, String ascendingTitle, String descendingTitle) {
         if (books.isEmpty()) { //Error message displayed if the book list is empty
             errorMessageLabel.setText("No books to display!");
             successMessageLabel.setText("");
@@ -79,12 +80,29 @@ public class ArrangeBooksController {
             return;
         }
 
-        List<CompletedBook> completedBooks = data.getcompletedBooksList();
         //Sort books in ascending order
-        completedBooks.sort(new BookGenreComparator());
+        books.sort(new BookGenreComparator());
         ascendingTextArea.setText(data.formatBooksForDisplay(books, ascendingTitle));
         //Sort books in descending order
-        completedBooks.sort(new BookGenreComparator().reversed());
+        books.sort(new BookGenreComparator().reversed());
+        descendingTextArea.setText(data.formatBooksForDisplay(books, descendingTitle));
+    }
+
+    private <T> void sortAndDisplayTBRBooksGenre(List<TBRBook> books, String ascendingTitle, String descendingTitle) {
+        if (books.isEmpty()) { //Error message displayed if the book list is empty
+            errorMessageLabel.setText("No books to display!");
+            successMessageLabel.setText("");
+
+            ascendingTextArea.setText("No books to display...");
+            descendingTextArea.setText("No books to display...");
+            return;
+        }
+
+        //Sort books in ascending order
+        books.sort(new BookGenreComparator());
+        ascendingTextArea.setText(data.formatBooksForDisplay(books, ascendingTitle));
+        //Sort books in descending order
+        books.sort(new BookGenreComparator().reversed());
         descendingTextArea.setText(data.formatBooksForDisplay(books, descendingTitle));
     }
 
@@ -144,7 +162,7 @@ public class ArrangeBooksController {
      */
     @FXML
     void completedGenreButton() {
-        sortAndDisplayBooksGenre(data.getcompletedBooksList(),
+        sortAndDisplayCompBooksGenre(data.getcompletedBooksList(),
                 "Completed Books by Genre (A-Z)", "Completed Books by Author (Z-A)");
 
     }
@@ -192,7 +210,7 @@ public class ArrangeBooksController {
      */
     @FXML
     void TBRGenreButton() {
-        sortAndDisplayBooksGenre(data.getTBRBooksList(),
+        sortAndDisplayTBRBooksGenre(data.getTBRBooksList(),
                 "TBR Books by Genre (A-Z)", "TBR Books by Genre (Z-A)");
     }
 
