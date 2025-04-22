@@ -222,4 +222,20 @@ public class Data {
         TBRRatings.remove(book.getTitle());
         TBRNumPages.remove((book.getTitle()));
     }
+
+    public HashMap<String, Integer> getTBRRatings() {
+        return TBRRatings;
+    }
+
+    public HashMap<String,Integer> getCompletedRatings() {
+        return completedRatings;
+    }
+
+    public HashMap<String,Integer> getTBRNumPages() {
+        return TBRNumPages;
+    }
+
+    public HashMap<String,Integer> getCompletedNumPages() {
+        return completedNumPages;
+    }
 }
