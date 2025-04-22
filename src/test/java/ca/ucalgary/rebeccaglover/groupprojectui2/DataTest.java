@@ -1,15 +1,11 @@
 package ca.ucalgary.rebeccaglover.groupprojectui2;
 
-import ca.ucalgary.rebeccaglover.groupprojectui2.Data;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -18,7 +14,7 @@ class DataTest {
     private Data data;
 
     @BeforeEach
-    public void BeforeEach(){ //clears data before each test
+    public void BeforeEach() { //clears data before each test
         data = new Data();
     } //resets data for each test
 
@@ -31,16 +27,16 @@ class DataTest {
         String series = "Throne of Glass";
         int numberOfPages = 456;
         int personalRating = 5;
-        assertEquals(0,data.getcompletedBooksList().size());//this checks the initial
-        CompletedBook test = new CompletedBook(title,author,genre,series,numberOfPages,personalRating);
+        assertEquals(0, data.getcompletedBooksList().size());//this checks the initial
+        CompletedBook test = new CompletedBook(title, author, genre, series, numberOfPages, personalRating);
         boolean itWorked = data.storeNewCompletedBook(test);
-        assertEquals(1,data.getcompletedBooksList().size());  //this checks after we add a book
-        assertEquals(title,test.getTitle());
-        assertEquals(author,test.getAuthor());
-        assertEquals(genre,test.getGenre());
-        assertEquals(series,test.getSeries());
-        assertEquals(numberOfPages,test.getNumberOfPages());
-        assertEquals(personalRating,test.getPersonalRating());
+        assertEquals(1, data.getcompletedBooksList().size());  //this checks after we add a book
+        assertEquals(title, test.getTitle());
+        assertEquals(author, test.getAuthor());
+        assertEquals(genre, test.getGenre());
+        assertEquals(series, test.getSeries());
+        assertEquals(numberOfPages, test.getNumberOfPages());
+        assertEquals(personalRating, test.getPersonalRating());
         assertTrue(itWorked);
     }
 
@@ -52,15 +48,15 @@ class DataTest {
         String series = "Windy City";
         int numberOfPages = 567;
         int personalRating = 5;
-        CompletedBook test1 = new CompletedBook(title,author,genre,series,numberOfPages,personalRating);
+        CompletedBook test1 = new CompletedBook(title, author, genre, series, numberOfPages, personalRating);
         boolean itWorked1 = data.storeNewCompletedBook(test1);
-        assertEquals(1,data.getcompletedBooksList().size());  //this checks after we add a book
-        assertEquals(title,test1.getTitle());
-        assertEquals(author,test1.getAuthor());
-        assertEquals(genre,test1.getGenre());
-        assertEquals(series,test1.getSeries());
-        assertEquals(numberOfPages,test1.getNumberOfPages());
-        assertEquals(personalRating,test1.getPersonalRating());
+        assertEquals(1, data.getcompletedBooksList().size());  //this checks after we add a book
+        assertEquals(title, test1.getTitle());
+        assertEquals(author, test1.getAuthor());
+        assertEquals(genre, test1.getGenre());
+        assertEquals(series, test1.getSeries());
+        assertEquals(numberOfPages, test1.getNumberOfPages());
+        assertEquals(personalRating, test1.getPersonalRating());
         assertTrue(itWorked1);
         title = "Caraval";
         author = "Stephanie Garber";
@@ -68,15 +64,15 @@ class DataTest {
         series = "Caraval";
         numberOfPages = 234;
         personalRating = 4;
-        CompletedBook test2 = new CompletedBook(title,author,genre,series,numberOfPages,personalRating);
+        CompletedBook test2 = new CompletedBook(title, author, genre, series, numberOfPages, personalRating);
         boolean itWorked2 = data.storeNewCompletedBook(test2);
-        assertEquals(2,data.getcompletedBooksList().size());  //this checks after we add a book
-        assertEquals(title,test2.getTitle());
-        assertEquals(author,test2.getAuthor());
-        assertEquals(genre,test2.getGenre());
-        assertEquals(series,test2.getSeries());
-        assertEquals(numberOfPages,test2.getNumberOfPages());
-        assertEquals(personalRating,test2.getPersonalRating());
+        assertEquals(2, data.getcompletedBooksList().size());  //this checks after we add a book
+        assertEquals(title, test2.getTitle());
+        assertEquals(author, test2.getAuthor());
+        assertEquals(genre, test2.getGenre());
+        assertEquals(series, test2.getSeries());
+        assertEquals(numberOfPages, test2.getNumberOfPages());
+        assertEquals(personalRating, test2.getPersonalRating());
         assertTrue(itWorked2);
     }
 
@@ -88,15 +84,15 @@ class DataTest {
         String series = "Windy City";
         int numberOfPages = 567;
         int personalRating = 5;
-        CompletedBook test1 = new CompletedBook(title,author,genre,series,numberOfPages,personalRating);
+        CompletedBook test1 = new CompletedBook(title, author, genre, series, numberOfPages, personalRating);
         boolean itWorked1 = data.storeNewCompletedBook(test1);
-        assertEquals(1,data.getcompletedBooksList().size());  //this checks after we add a book
-        assertEquals(title,test1.getTitle());
-        assertEquals(author,test1.getAuthor());
-        assertEquals(genre,test1.getGenre());
-        assertEquals(series,test1.getSeries());
-        assertEquals(numberOfPages,test1.getNumberOfPages());
-        assertEquals(personalRating,test1.getPersonalRating());
+        assertEquals(1, data.getcompletedBooksList().size());  //this checks after we add a book
+        assertEquals(title, test1.getTitle());
+        assertEquals(author, test1.getAuthor());
+        assertEquals(genre, test1.getGenre());
+        assertEquals(series, test1.getSeries());
+        assertEquals(numberOfPages, test1.getNumberOfPages());
+        assertEquals(personalRating, test1.getPersonalRating());
         assertTrue(itWorked1);
         title = "The Right Mover";
         author = "Liz Tomford";
@@ -104,15 +100,15 @@ class DataTest {
         series = "Windy City";
         numberOfPages = 234;
         personalRating = 4;
-        CompletedBook test2 = new CompletedBook(title,author,genre,series,numberOfPages,personalRating);
+        CompletedBook test2 = new CompletedBook(title, author, genre, series, numberOfPages, personalRating);
         boolean itWorked2 = data.storeNewCompletedBook(test2);
-        assertEquals(2,data.getcompletedBooksList().size());  //this checks after we add a book
-        assertEquals(title,test2.getTitle());
-        assertEquals(author,test2.getAuthor());
-        assertEquals(genre,test2.getGenre());
-        assertEquals(series,test2.getSeries());
-        assertEquals(numberOfPages,test2.getNumberOfPages());
-        assertEquals(personalRating,test2.getPersonalRating());
+        assertEquals(2, data.getcompletedBooksList().size());  //this checks after we add a book
+        assertEquals(title, test2.getTitle());
+        assertEquals(author, test2.getAuthor());
+        assertEquals(genre, test2.getGenre());
+        assertEquals(series, test2.getSeries());
+        assertEquals(numberOfPages, test2.getNumberOfPages());
+        assertEquals(personalRating, test2.getPersonalRating());
         assertTrue(itWorked2);
     }
 
@@ -124,7 +120,7 @@ class DataTest {
         String series = "Windy City";
         int numberOfPages = 567;
         int personalRating = 5;
-        CompletedBook test1 = new CompletedBook(title,author,genre,series,numberOfPages,personalRating);
+        CompletedBook test1 = new CompletedBook(title, author, genre, series, numberOfPages, personalRating);
         boolean itWorkedOne = data.storeNewCompletedBook(test1);
         title = "Play Along";
         author = "Liz Tomford";
@@ -132,7 +128,7 @@ class DataTest {
         series = "Windy City";
         numberOfPages = 567;
         personalRating = 5;
-        CompletedBook test2 = new CompletedBook(title,author,genre,series,numberOfPages,personalRating);
+        CompletedBook test2 = new CompletedBook(title, author, genre, series, numberOfPages, personalRating);
         boolean itWorkedTwo = data.storeNewCompletedBook(test2);
         assertFalse(itWorkedTwo);
 
@@ -148,16 +144,16 @@ class DataTest {
         String series = "ACOTAR";
         int numberOfPages = 456;
         int goodreadsRating = 5;
-        assertEquals(0,data.getTBRBooksList().size());  //this checks the initial
-        TBRBook test = new TBRBook(title,author,genre,series,numberOfPages,goodreadsRating);
+        assertEquals(0, data.getTBRBooksList().size());  //this checks the initial
+        TBRBook test = new TBRBook(title, author, genre, series, numberOfPages, goodreadsRating);
         boolean itWorked = data.storeNewTBRBook(test);
-        assertEquals(1,data.getTBRBooksList().size());  //this checks after we add a book
-        assertEquals(title,test.getTitle());
-        assertEquals(author,test.getAuthor());
-        assertEquals(genre,test.getGenre());
-        assertEquals(series,test.getSeries());
-        assertEquals(numberOfPages,test.getNumberOfPages());
-        assertEquals(goodreadsRating,test.getGoodReadsRating());
+        assertEquals(1, data.getTBRBooksList().size());  //this checks after we add a book
+        assertEquals(title, test.getTitle());
+        assertEquals(author, test.getAuthor());
+        assertEquals(genre, test.getGenre());
+        assertEquals(series, test.getSeries());
+        assertEquals(numberOfPages, test.getNumberOfPages());
+        assertEquals(goodreadsRating, test.getGoodReadsRating());
         assertTrue(itWorked);
     }
 
@@ -169,15 +165,15 @@ class DataTest {
         String series = "Windy City";
         int numberOfPages = 567;
         int goodreadsRating = 5;
-        TBRBook test1 = new TBRBook(title,author,genre,series,numberOfPages,goodreadsRating);
+        TBRBook test1 = new TBRBook(title, author, genre, series, numberOfPages, goodreadsRating);
         boolean itWorked1 = data.storeNewTBRBook(test1);
-        assertEquals(1,data.getTBRBooksList().size());  //this checks after we add a book
-        assertEquals(title,test1.getTitle());
-        assertEquals(author,test1.getAuthor());
-        assertEquals(genre,test1.getGenre());
-        assertEquals(series,test1.getSeries());
-        assertEquals(numberOfPages,test1.getNumberOfPages());
-        assertEquals(goodreadsRating,test1.getGoodReadsRating());
+        assertEquals(1, data.getTBRBooksList().size());  //this checks after we add a book
+        assertEquals(title, test1.getTitle());
+        assertEquals(author, test1.getAuthor());
+        assertEquals(genre, test1.getGenre());
+        assertEquals(series, test1.getSeries());
+        assertEquals(numberOfPages, test1.getNumberOfPages());
+        assertEquals(goodreadsRating, test1.getGoodReadsRating());
         assertTrue(itWorked1);
         title = "Once Upon A Broken Heart";
         author = "Stephanie Garber";
@@ -185,15 +181,15 @@ class DataTest {
         series = "OUABH";
         numberOfPages = 234;
         goodreadsRating = 4;
-        TBRBook test2 = new TBRBook(title,author,genre,series,numberOfPages,goodreadsRating);
+        TBRBook test2 = new TBRBook(title, author, genre, series, numberOfPages, goodreadsRating);
         boolean itWorked2 = data.storeNewTBRBook(test2);
-        assertEquals(2,data.getTBRBooksList().size());  //this checks after we add a book
-        assertEquals(title,test2.getTitle());
-        assertEquals(author,test2.getAuthor());
-        assertEquals(genre,test2.getGenre());
-        assertEquals(series,test2.getSeries());
-        assertEquals(numberOfPages,test2.getNumberOfPages());
-        assertEquals(goodreadsRating,test2.getGoodReadsRating());
+        assertEquals(2, data.getTBRBooksList().size());  //this checks after we add a book
+        assertEquals(title, test2.getTitle());
+        assertEquals(author, test2.getAuthor());
+        assertEquals(genre, test2.getGenre());
+        assertEquals(series, test2.getSeries());
+        assertEquals(numberOfPages, test2.getNumberOfPages());
+        assertEquals(goodreadsRating, test2.getGoodReadsRating());
         assertTrue(itWorked2);
     }
 
@@ -205,15 +201,15 @@ class DataTest {
         String series = "Windy City";
         int numberOfPages = 567;
         int goodreadsRating = 5;
-        TBRBook test1 = new TBRBook(title,author,genre,series,numberOfPages,goodreadsRating);
+        TBRBook test1 = new TBRBook(title, author, genre, series, numberOfPages, goodreadsRating);
         boolean itWorked1 = data.storeNewTBRBook(test1);
-        assertEquals(1,data.getTBRBooksList().size());  //this checks after we add a book
-        assertEquals(title,test1.getTitle());
-        assertEquals(author,test1.getAuthor());
-        assertEquals(genre,test1.getGenre());
-        assertEquals(series,test1.getSeries());
-        assertEquals(numberOfPages,test1.getNumberOfPages());
-        assertEquals(goodreadsRating,test1.getGoodReadsRating());
+        assertEquals(1, data.getTBRBooksList().size());  //this checks after we add a book
+        assertEquals(title, test1.getTitle());
+        assertEquals(author, test1.getAuthor());
+        assertEquals(genre, test1.getGenre());
+        assertEquals(series, test1.getSeries());
+        assertEquals(numberOfPages, test1.getNumberOfPages());
+        assertEquals(goodreadsRating, test1.getGoodReadsRating());
         assertTrue(itWorked1);
         title = "Caught Up";
         author = "Liz Tomford";
@@ -221,15 +217,15 @@ class DataTest {
         series = "Windy City";
         numberOfPages = 234;
         goodreadsRating = 4;
-        TBRBook test2 = new TBRBook(title,author,genre,series,numberOfPages,goodreadsRating);
+        TBRBook test2 = new TBRBook(title, author, genre, series, numberOfPages, goodreadsRating);
         boolean itWorked2 = data.storeNewTBRBook(test2);
-        assertEquals(2,data.getTBRBooksList().size());  //this checks after we add a book
-        assertEquals(title,test2.getTitle());
-        assertEquals(author,test2.getAuthor());
-        assertEquals(genre,test2.getGenre());
-        assertEquals(series,test2.getSeries());
-        assertEquals(numberOfPages,test2.getNumberOfPages());
-        assertEquals(goodreadsRating,test2.getGoodReadsRating());
+        assertEquals(2, data.getTBRBooksList().size());  //this checks after we add a book
+        assertEquals(title, test2.getTitle());
+        assertEquals(author, test2.getAuthor());
+        assertEquals(genre, test2.getGenre());
+        assertEquals(series, test2.getSeries());
+        assertEquals(numberOfPages, test2.getNumberOfPages());
+        assertEquals(goodreadsRating, test2.getGoodReadsRating());
         assertTrue(itWorked2);
     }
 
@@ -241,7 +237,7 @@ class DataTest {
         String series = "Windy City";
         int numberOfPages = 567;
         int goodreadsRating = 5;
-        TBRBook test1 = new TBRBook(title,author,genre,series,numberOfPages,goodreadsRating);
+        TBRBook test1 = new TBRBook(title, author, genre, series, numberOfPages, goodreadsRating);
         data.storeNewTBRBook(test1);
         title = "Play Along";
         author = "Liz Tomford";
@@ -249,7 +245,7 @@ class DataTest {
         series = "Windy City";
         numberOfPages = 567;
         goodreadsRating = 5;
-        TBRBook test2 = new TBRBook(title,author,genre,series,numberOfPages,goodreadsRating);
+        TBRBook test2 = new TBRBook(title, author, genre, series, numberOfPages, goodreadsRating);
         boolean itWorked2 = data.storeNewTBRBook(test2);
         assertFalse(itWorked2);
     }
@@ -330,6 +326,7 @@ class DataTest {
 
 
     }
+
     //
     @Test
     public void getLowestPgCount3Books() {
@@ -367,7 +364,7 @@ class DataTest {
 
         TBRBook actual = data.getBookWithLowestPageCount();
 
-        assertEquals(expected,actual);
+        assertEquals(expected, actual);
 
     }
 
@@ -405,7 +402,7 @@ class DataTest {
         TBRBook expected = book1;
         TBRBook actual = data.getBookWithLowestPageCount();
 
-        assertEquals(expected,actual);
+        assertEquals(expected, actual);
 
     }
 
@@ -442,7 +439,7 @@ class DataTest {
         TBRBook expected = book1;
         TBRBook actual = data.getBookWithLowestPageCount();
 
-        assertEquals(expected,actual);
+        assertEquals(expected, actual);
 
     }
 

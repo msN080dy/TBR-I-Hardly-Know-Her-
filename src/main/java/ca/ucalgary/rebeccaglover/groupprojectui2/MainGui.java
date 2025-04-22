@@ -14,40 +14,26 @@ import java.io.IOException;
  * @author Aanya Ahmed
  * @author Bayansan
  * @author Rebecca Glover
- *
+ * <p>
  * UCID and Email of each Author:
- *
+ * <p>
  * Aanya Ahmed
- *     UCID: 30240794
- *     EMAIL: aanya.ahmed@ucalgary.ca
- *
+ * UCID: 30240794
+ * EMAIL: aanya.ahmed@ucalgary.ca
+ * <p>
  * Kaye Bayansan
- *     UCID: 30172136
- *     EMAIL: kaye.bayansan@ucalgary.ca
- *
+ * UCID: 30172136
+ * EMAIL: kaye.bayansan@ucalgary.ca
+ * <p>
  * Rebecca Glover
- *     UCID: 30245883
- *     EMAIL: rebecca.glover@ucalgary.ca
- *
+ * UCID: 30245883
+ * EMAIL: rebecca.glover@ucalgary.ca
  * @version 2.0
  * date: April 15th 2024
  */
 
 public class MainGui extends Application {
     private static File startFile;
-    @Override
-    public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(MainGui.class.getResource("Main.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 970, 600);
-        stage.setTitle("TBR? I Hardly Know Her!");
-        stage.setScene(scene);
-        stage.show();
-
-        if (startFile != null){ //checking if there is a commandline argument that is a file
-            MainController controller = fxmlLoader.getController(); //it then loads it by calling the file load fucntion in the controller
-            controller.loadFile(startFile);
-        }
-    }
 
     public static void main(String[] args) {
 //        launch();
@@ -65,6 +51,20 @@ public class MainGui extends Application {
             launch(); //runs the menu loop, with the file as the argument
         } else {
             launch(); //with no arguments it runs the menu loop as normal
+        }
+    }
+
+    @Override
+    public void start(Stage stage) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(MainGui.class.getResource("Main.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 970, 600);
+        stage.setTitle("TBR? I Hardly Know Her!");
+        stage.setScene(scene);
+        stage.show();
+
+        if (startFile != null) { //checking if there is a commandline argument that is a file
+            MainController controller = fxmlLoader.getController(); //it then loads it by calling the file load fucntion in the controller
+            controller.loadFile(startFile);
         }
     }
 }

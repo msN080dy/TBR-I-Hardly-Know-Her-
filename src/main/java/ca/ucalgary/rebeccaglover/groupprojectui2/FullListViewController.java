@@ -11,9 +11,9 @@ import java.util.List;
 
 /**
  * @author Rebecca
- *
+ * <p>
  * Controller for the pop-up window that allos a user to view their full completed list or full TBR list.
- *
+ * <p>
  * Main purpose is to give the user a more detailed view of thier stored data.
  */
 public class FullListViewController {
@@ -37,11 +37,11 @@ public class FullListViewController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * When the user uses the "view full completed" button
      * Format a list of all the Completed books the user has recorded.
      * List includes all information about the book, series, genre, author, rating and number of pages.
-     *
+     * <p>
      * If the user has not added any books to their completed books, an error message is displayed to them.
      */
     @FXML
@@ -53,9 +53,7 @@ public class FullListViewController {
             errorMesagesLabel.setText("You have not added any completed books!");
             successMessagesLabel.setText("");
             return;
-        }
-
-        else { //Display list of completed books
+        } else { //Display list of completed books
             StringBuilder fullCompleted = new StringBuilder();
             for (CompletedBook book : completedBooks) {
                 fullCompleted.append(book.getTitle())
@@ -80,11 +78,11 @@ public class FullListViewController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * When the user uses the "view full TBR" button
      * Format a list of all the TBR books the user has recorded.
      * List includes all information about the book, series, genre, author, rating and number of pages.
-     *
+     * <p>
      * If the user has not added any books to their TBR books, an error message is displayed to them.
      */
     @FXML
@@ -96,9 +94,7 @@ public class FullListViewController {
             errorMesagesLabel.setText("You have not added any TBR books!");
             successMessagesLabel.setText("");
             return;
-        }
-
-        else { //Format the list of TBR books including all relevent information
+        } else { //Format the list of TBR books including all relevent information
             StringBuilder fullTBR = new StringBuilder();
             for (TBRBook book : tbrBooks) {
                 fullTBR.append(book.getTitle())
@@ -123,7 +119,7 @@ public class FullListViewController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * Allows the user to close the window when that are finished viewing the lists
      */
     @FXML
