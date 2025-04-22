@@ -7,18 +7,17 @@ import javafx.stage.Stage;
 
 public class RecommendBookController {
 
+    @FXML
+    TextArea recommendedBookTextArea;
     private Data data = new Data();
 
     public void setData(Data data) {
         this.data = data;
     }
 
-    @FXML
-    TextArea recommendedBookTextArea;
-
     /**
      * @author Rebecca
-     *
+     * <p>
      * Allows the user to close the window when that are finished viewing the lists
      */
     @FXML
@@ -29,7 +28,7 @@ public class RecommendBookController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * displays a recommended book to the user by highest rating
      */
     @FXML
@@ -45,7 +44,7 @@ public class RecommendBookController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * displays a recommended book to the user by lowest number of pages
      */
     @FXML

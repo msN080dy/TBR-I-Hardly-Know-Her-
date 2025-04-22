@@ -4,6 +4,9 @@ import ca.ucalgary.rebeccaglover.groupprojectui2.Util.FileLoader;
 import ca.ucalgary.rebeccaglover.groupprojectui2.Util.FileSaver;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
@@ -11,15 +14,9 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.*;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import javafx.event.ActionEvent;
-import javafx.collections.*;
-import javafx.scene.layout.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -30,10 +27,53 @@ import java.util.Optional;
 public class MainController {
 
     private Data data = new Data();
+    @FXML
+    private TextField completedTitle;
+    @FXML
+    private TextField completedAuthor;
+    @FXML
+    private TextField completedGenre;
+    @FXML
+    private TextField completedSeries;
+    @FXML
+    private TextField completedRating;
+    @FXML
+    private TextField completedNumberOfPages;
+    @FXML
+    private TextField TBRTitle;
+    @FXML
+    private TextField TBRAuthor;
+    @FXML
+    private TextField TBRGenre;
+    @FXML
+    private TextField TBRSeries;
+    @FXML
+    private TextField TBRRating;
+    @FXML
+    private TextField TBRNumberOfPages;
+    @FXML
+    private RadioButton addCompletedBook;
+    @FXML
+    private RadioButton addTBRBook;
+    @FXML
+    private TextArea completedListMenuView;
+    @FXML
+    private TextArea TBRListMenuView;
+    @FXML
+    private Label successMessageLabel;
+    @FXML
+    private Label errorMessageLabel;
+    @FXML
+    private Label startLabel;
+    @FXML
+    private PieChart bookAnalyticsChart;
+    //Create a new stage for the popup window
+    private Stage optionPopup;
+    private Stage bookEntryPopup;
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * Allows the user to add a TBR book.
      * Takes all information entered in text boxes by the user, converts it to appropriate data types, and saves the book.
      * Displays error messages to ensure that the user enters all relevent forms of data.
@@ -124,7 +164,7 @@ public class MainController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * Allows the user to add a completed book.
      * Takes all information entered in text boxes by the user, converts it to appropriate data types, and saves the book.
      * Displays error messages to ensure that the user enters all relevent forms of data.
@@ -215,10 +255,10 @@ public class MainController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * Updates the summary view of the users Completed books that is displayed in the Main GUI
      * Only shows the title, and the other.
-     *
+     * <p>
      * All other book information can be viewd in the "View complete lists" button
      */
     private void updateCompletedBooksView() {
@@ -234,10 +274,10 @@ public class MainController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * Updates the summary view of the users TBR books that is displayed in the Main GUI
      * Only shows the title, and the other.
-     *
+     * <p>
      * All other book information can be viewd in the "View complete lists" button
      */
     private void updateTBRBooksView() {
@@ -253,7 +293,7 @@ public class MainController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * used to clear all of the TBR text fields of information entered by the user.
      */
     private void clearTBRFields() {
@@ -267,7 +307,7 @@ public class MainController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * used to clear all of the Completed
      * text fields of information entered by the user.
      */
@@ -280,74 +320,13 @@ public class MainController {
         completedNumberOfPages.clear();
     }
 
-    @FXML
-    private TextField completedTitle;
-
-    @FXML
-    private TextField completedAuthor;
-
-    @FXML
-    private TextField completedGenre;
-
-    @FXML
-    private TextField completedSeries;
-
-    @FXML
-    private TextField completedRating;
-
-    @FXML
-    private TextField completedNumberOfPages;
-
-    @FXML
-    private TextField TBRTitle;
-
-    @FXML
-    private TextField TBRAuthor;
-
-    @FXML
-    private TextField TBRGenre;
-
-    @FXML
-    private TextField TBRSeries;
-
-    @FXML
-    private TextField TBRRating;
-
-    @FXML
-    private TextField TBRNumberOfPages;
-
-    @FXML
-    private RadioButton addCompletedBook;
-
-    @FXML
-    private RadioButton addTBRBook;
-
-    @FXML
-    private TextArea completedListMenuView;
-
-    @FXML
-    private TextArea TBRListMenuView;
-
-    @FXML
-    private Label successMessageLabel;
-
-    @FXML
-    private Label errorMessageLabel;
-
-    @FXML
-    private Label startLabel;
-
-    @FXML
-    private PieChart bookAnalyticsChart;
-
     /**
+     * @throws IOException catches file errors
      * @author Rebecca
-     *
+     * <p>
      * Opens the Veiw Full Collections window to allow the user to view their stored books with all the books information displayed.
      * Displays error messages when the user has not stored any books.
      * Sets the title of the pop-up window to make
-     *
-     * @throws IOException catches file errors
      */
     @FXML
     private void ViewFullCollectionsButton() throws IOException {
@@ -356,8 +335,7 @@ public class MainController {
             errorMessageLabel.setText("TBR and Completed are both empty! Add books before viewing lists.");
             successMessageLabel.setText("");
             return;
-        }
-        else {
+        } else {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("FullListView.fxml")); //Load FXML
             Parent root = loader.load();
 
@@ -372,21 +350,19 @@ public class MainController {
     }
 
     /**
+     * @throws IOException catches file errors
      * @author Rebecca
-     *
+     * <p>
      * Opens the Recommend Book window to allow the user to receive a book recomendation based on highest rating ot lowest number of pages.
      * Displays error messages when the user has not stored any books.
      * Sets the title of the pop-up window
-     *
-     * @throws IOException catches file errors
      */
     @FXML
     private void recommendBookButton() throws IOException {
         if (data.getTBRBooksList().isEmpty()) { //Error message
             errorMessageLabel.setText("TBR is empty! A recommendation is not available at this time. ");
             successMessageLabel.setText("");
-        }
-        else {
+        } else {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("recommendBook.fxml")); //Load the correct FXML
             Parent root = loader.load();
 
@@ -402,21 +378,19 @@ public class MainController {
     }
 
     /**
+     * @throws IOException catches file errors
      * @author Rebecca
-     *
+     * <p>
      * Opens the ArrangeBooks window to allow the user to view their stored data and arrange it by different factors.
      * Displays error messages when the user has not stored any books.
      * Sets the title of the pop-up window to make
-     *
-     * @throws IOException catches file errors
      */
     @FXML
     void arrangeBooksButtonSelected() throws IOException {
         if (data.getTBRBooksList().isEmpty() && data.getcompletedBooksList().isEmpty()) {
             errorMessageLabel.setText("You haven't added any books! "); //Set error message
             successMessageLabel.setText("");
-        }
-        else {
+        } else {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ArrangeBooks.fxml")); //load the correct FXML
             Parent root = loader.load();
 
@@ -431,12 +405,11 @@ public class MainController {
         }
     }
 
-
     /**
      * @author Rebecca
-     *
+     * <p>
      * Used when the "add new book" button is selected.
-     *
+     * <p>
      * Makes sure that the user has only seleceted one of "TBR" or "COMPLETED" before attempting to add a book.
      * Calls the addBook functions to store the books with the infromation provided by the user.
      */
@@ -444,15 +417,12 @@ public class MainController {
     void addNewBookButtonSelected() {
         if (addCompletedBook.isSelected() && !addTBRBook.isSelected()) { //add a completed book when only "completed" is selected
             addCompletedBook();
-        }
-        else if (addTBRBook.isSelected() && !addCompletedBook.isSelected()) { //add a TBR book when only "TBR" is selected
+        } else if (addTBRBook.isSelected() && !addCompletedBook.isSelected()) { //add a TBR book when only "TBR" is selected
             addTBRBook();
-        }
-        else if (addTBRBook.isSelected() && addCompletedBook.isSelected()) { //Error message when both buttons are selected
+        } else if (addTBRBook.isSelected() && addCompletedBook.isSelected()) { //Error message when both buttons are selected
             errorMessageLabel.setText("You can't add 2 books at once! Select only one book type!");
             successMessageLabel.setText("");
-        }
-        else { //Error message when no button is selected
+        } else { //Error message when no button is selected
             errorMessageLabel.setText("Please select either Completed or TBR book type.");
             successMessageLabel.setText("");
         }
@@ -460,9 +430,9 @@ public class MainController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * Quit button
-     *
+     * <p>
      * Allows the user to close main window.
      * Pop-up alert asks for user confirmation before closing the window
      * Makes sure the user is aware that any unsaved data will be lost, and encourages them to save thier changes before closing program.
@@ -483,10 +453,9 @@ public class MainController {
         }
     }
 
-
     /**
      * @author Rebecca
-     *
+     * <p>
      * Information acceess menu option
      * Allows the user to view information such as authors, purpose, version number, and contact information for each author.
      * Pop-up alert that allows a user to view to the information then close the window when they are done.
@@ -531,13 +500,9 @@ public class MainController {
         }
     }
 
-    //Create a new stage for the popup window
-    private Stage optionPopup;
-
     /**
+     * @param event This method displays a pie chart showing the composition of genres in the user's lists
      * @author Kaye
-     * @param event
-     * This method displays a pie chart showing the composition of genres in the user's lists
      */
     @FXML
     void onAnalyticsButtonClick(ActionEvent event) {
@@ -600,25 +565,22 @@ public class MainController {
         }
     }
 
-    private Stage bookEntryPopup;
-
     /**
+     * @param event This method allows the user to move a book from TBR to Completed
      * @author Kaye
-     * @param event
-     * This method allows the user to move a book from TBR to Completed
      */
     @FXML
-    void onMoveBookButtonClick (ActionEvent event) {
+    void onMoveBookButtonClick(ActionEvent event) {
         //If both lists are empty, the program will notify the user
         if (data.getcompletedBooksList().isEmpty() && data.getTBRBooksList().isEmpty()) {
             errorMessageLabel.setText("Completed and TBR lists are empty! Please enter new data");
             successMessageLabel.setText("");
             //If just the TBR list is empty, there is no book to move, so the program will also notify the user of this
-        }else if (data.getTBRBooksList().isEmpty()) {
+        } else if (data.getTBRBooksList().isEmpty()) {
             errorMessageLabel.setText("There are no books to move! TBR list is empty");
             successMessageLabel.setText("");
             //Otherwise, a popup will open, allowing the user to enter the title of the book they'd like to move
-        }else {
+        } else {
             //New window
             bookEntryPopup = new Stage();
             VBox popupVBox = new VBox(15);
@@ -677,7 +639,7 @@ public class MainController {
                     if (personalRating < 1 || personalRating > 5) {
                         errorMessageLabel.setText("Please enter a rating from 1-5");
                         successMessageLabel.setText("");
-                    }else {
+                    } else {
                         //Otherwise, create a new completed book object using the book's TBR data, replacing the GoodReads rating with the new perosonal rating
                         CompletedBook completedBook = new CompletedBook(
                                 bookToMove.getTitle(),
@@ -726,7 +688,7 @@ public class MainController {
         } else {
             successMessageLabel.setText("File picked: " + fileName); //if they do pick a file
             errorMessageLabel.setText("");
-            FileSaver.save(fileName,this.data); //calls the writer
+            FileSaver.save(fileName, this.data); //calls the writer
             successMessageLabel.setText("saved to file!");
             errorMessageLabel.setText("");
         }
@@ -767,7 +729,7 @@ public class MainController {
      * Load fucntion. it reads through a given file and saves the data so the user can access it
      * This is the load fuction that takes in a file. its primary use is when there is a command line argument
      */
-    public void loadFile(File fileName){
+    public void loadFile(File fileName) {
         if (fileName == null) { //if the user doesnt pick a file
             errorMessageLabel.setText("no file picked");
             successMessageLabel.setText("");
@@ -786,7 +748,7 @@ public class MainController {
 
     /**
      * Author: Aanya
-     *
+     * <p>
      * This method allows the user to change the rating of a book previously entered.
      * First, it loops through all entered books, looking for a match, if there is none, the code asks for a new title
      * Then, the code gets the new rating for the book, replacing the old rating index with the new one
@@ -807,7 +769,7 @@ public class MainController {
         newRating.setMaxWidth(200);
         Button button = new Button("Change Rating"); //button that triggeres the code
         popupVBox.setAlignment(Pos.CENTER);
-        popupVBox.getChildren().addAll(header, book,newRating,button);
+        popupVBox.getChildren().addAll(header, book, newRating, button);
         Scene popupScene = new Scene(popupVBox, 350, 150);
         bookEntryPopup.setScene(popupScene);
         bookEntryPopup.setTitle("Change Rating");
@@ -816,7 +778,7 @@ public class MainController {
         button.setOnAction(e -> {
             int rating = 6; //starts at six so if unedited, it will be invalid
             try {
-                 rating = Integer.parseInt(newRating.getText()); //makes sure its a number
+                rating = Integer.parseInt(newRating.getText()); //makes sure its a number
             } catch (NumberFormatException a) {
                 errorMessageLabel.setText("Rating must be a number");
                 successMessageLabel.setText("");
@@ -825,11 +787,11 @@ public class MainController {
                 errorMessageLabel.setText("please enter valid info"); //makes sure something is entered
                 successMessageLabel.setText("");
 
-            }else if (rating>5 || rating<1) {
+            } else if (rating > 5 || rating < 1) {
                 errorMessageLabel.setText("Rating must be between 1-5"); //makes sure the rating is a valid number
                 successMessageLabel.setText("");
 
-            }else { //if all the checks are passed:
+            } else { //if all the checks are passed:
                 CompletedBook bookToUpdate = null;
                 String title = book.getText();
                 for (CompletedBook newbook : data.getcompletedBooksList()) {
@@ -850,14 +812,13 @@ public class MainController {
                 updateCompletedBooksView(); //updates the always on display
                 bookEntryPopup.close(); //closes the pop up
             }
-    });
+        });
     }
 
     /**
+     * @param event This method opens a popup when the user clicks the button, asking for the user to enter an author to search for
+     *              The user would then click either the Completed or TBR button to pick which list they'd like to search through
      * @author Kaye
-     * @param event
-     * This method opens a popup when the user clicks the button, asking for the user to enter an author to search for
-     * The user would then click either the Completed or TBR button to pick which list they'd like to search through
      */
     @FXML
     void searchByAuthor(ActionEvent event) {
@@ -866,7 +827,7 @@ public class MainController {
             errorMessageLabel.setText("There are no books in TBR and Completed. Please enter new data");
             successMessageLabel.setText("");
             //Otherwise, open up a window that prompts the user to enter an author
-        }else {
+        } else {
             Stage resultStage = new Stage();
             VBox popupVBox = new VBox(15);
             popupVBox.setStyle("-fx-background-color: #ffc0cb");

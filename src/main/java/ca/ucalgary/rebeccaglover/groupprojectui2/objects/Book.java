@@ -1,16 +1,12 @@
 package ca.ucalgary.rebeccaglover.groupprojectui2.objects;
 
 
-import java.util.Comparator;
-
 /**
- *
  * @author Rebecca
- *
- *
+ * <p>
+ * <p>
  * abstract class Book with the common attributes of TBR book and a Completed book.
  * This class serves as the parent class for out book subclasses, TBRbook and CompletedBook.
- *
  */
 public abstract class Book implements Comparable<Book> {
     private String title;
@@ -20,15 +16,14 @@ public abstract class Book implements Comparable<Book> {
     private int numberOfPages;
 
     /**
-     * @author Rebecca
-     *
-     * Constructor for a book object
-     *
-     * @param title the title of the book
-     * @param author the author of the book
-     * @param genre the genre of the book
-     * @param series the series the book belongs to
+     * @param title         the title of the book
+     * @param author        the author of the book
+     * @param genre         the genre of the book
+     * @param series        the series the book belongs to
      * @param numberOfPages the number of pages in the book
+     * @author Rebecca
+     * <p>
+     * Constructor for a book object
      */
     public Book(String title, String author, String genre, String series, int numberOfPages) {
         this.title = title;
@@ -81,9 +76,8 @@ public abstract class Book implements Comparable<Book> {
     }
 
     /**
-     * @author Rebecca
-     *
      * @return a string representation of the book
+     * @author Rebecca
      */
     @Override
     public String toString() {

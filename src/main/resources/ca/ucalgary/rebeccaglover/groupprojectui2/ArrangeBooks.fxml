@@ -1,73 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Menu?>
-<?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.SplitPane?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="484.0" prefWidth="817.0" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.rebeccaglover.groupprojectui2.ArrangeBooksController">
+<VBox xmlns:fx="http://javafx.com/fxml/1" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+      prefHeight="484.0" prefWidth="817.0" xmlns="http://javafx.com/javafx/17.0.6"
+      fx:controller="ca.ucalgary.rebeccaglover.groupprojectui2.ArrangeBooksController">
     <children>
         <MenuBar>
             <menus>
                 <Menu mnemonicParsing="false" text="Done">
                     <items>
-                        <MenuItem mnemonicParsing="false" onAction="#quitButtonSelected" text="Close" />
+                        <MenuItem mnemonicParsing="false" onAction="#quitButtonSelected" text="Close"/>
                     </items>
                 </Menu>
             </menus>
         </MenuBar>
-        <SplitPane dividerPositions="0.29797979797979796" prefHeight="447.0" prefWidth="740.0" style="-fx-background-color: #FFC5D3;">
+        <SplitPane dividerPositions="0.29797979797979796" prefHeight="447.0" prefWidth="740.0"
+                   style="-fx-background-color: #FFC5D3;">
             <items>
                 <AnchorPane maxWidth="190.0" minHeight="0.0" minWidth="190.0" prefHeight="355.0" prefWidth="190.0">
                     <children>
-                        <Button layoutX="11.0" layoutY="30.0" mnemonicParsing="false" onAction="#completedRatingButton" prefWidth="170.0" text="Rating" />
-                        <Button layoutX="11.0" layoutY="60.0" mnemonicParsing="false" onAction="#completedPagesButton" prefWidth="170.0" text="Pages" />
-                  <Button layoutX="10.0" layoutY="90.0" mnemonicParsing="false" onAction="#completedAuthorButton" prefWidth="170.0" text="Author" />
-                  <Label layoutX="9.0" layoutY="5.0" text="Arrange Completed by...">
-                     <font>
-                        <Font size="13.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="9.0" layoutY="160.0" text="Arrange TBR by...">
-                     <font>
-                        <Font size="13.0" />
-                     </font>
-                  </Label>
-                  <Button layoutX="11.0" layoutY="185.0" mnemonicParsing="false" onAction="#TBRRatingButton" prefWidth="170.0" text="Rating" />
-                  <Button layoutX="11.0" layoutY="215.0" mnemonicParsing="false" onAction="#TBRPagesButton" prefWidth="170.0" text="Pages" />
-                  <Button layoutX="11.0" layoutY="245.0" mnemonicParsing="false" onAction="#TBRAuthorButton" prefWidth="170.0" text="Author" />
-                  <Button layoutX="11.0" layoutY="120.0" mnemonicParsing="false" onAction="#completedGenreButton" prefWidth="170.0" text="Genre" />
-                  <Button layoutX="11.0" layoutY="275.0" mnemonicParsing="false" onAction="#TBRGenreButton" prefWidth="170.0" text="Genre" />
+                        <Button layoutX="11.0" layoutY="30.0" mnemonicParsing="false" onAction="#completedRatingButton"
+                                prefWidth="170.0" text="Rating"/>
+                        <Button layoutX="11.0" layoutY="60.0" mnemonicParsing="false" onAction="#completedPagesButton"
+                                prefWidth="170.0" text="Pages"/>
+                        <Button layoutX="10.0" layoutY="90.0" mnemonicParsing="false" onAction="#completedAuthorButton"
+                                prefWidth="170.0" text="Author"/>
+                        <Label layoutX="9.0" layoutY="5.0" text="Arrange Completed by...">
+                            <font>
+                                <Font size="13.0"/>
+                            </font>
+                        </Label>
+                        <Label layoutX="9.0" layoutY="160.0" text="Arrange TBR by...">
+                            <font>
+                                <Font size="13.0"/>
+                            </font>
+                        </Label>
+                        <Button layoutX="11.0" layoutY="185.0" mnemonicParsing="false" onAction="#TBRRatingButton"
+                                prefWidth="170.0" text="Rating"/>
+                        <Button layoutX="11.0" layoutY="215.0" mnemonicParsing="false" onAction="#TBRPagesButton"
+                                prefWidth="170.0" text="Pages"/>
+                        <Button layoutX="11.0" layoutY="245.0" mnemonicParsing="false" onAction="#TBRAuthorButton"
+                                prefWidth="170.0" text="Author"/>
+                        <Button layoutX="11.0" layoutY="120.0" mnemonicParsing="false" onAction="#completedGenreButton"
+                                prefWidth="170.0" text="Genre"/>
+                        <Button layoutX="11.0" layoutY="275.0" mnemonicParsing="false" onAction="#TBRGenreButton"
+                                prefWidth="170.0" text="Genre"/>
                     </children>
                 </AnchorPane>
                 <AnchorPane>
-               <children>
-                  <ScrollPane hbarPolicy="ALWAYS" layoutX="14.0" layoutY="14.0" maxWidth="287.0" minWidth="180.0" prefHeight="420.0" prefWidth="300.0" vbarPolicy="ALWAYS">
-                    <content>
-                      <AnchorPane minHeight="0.0" minWidth="180.0" prefHeight="420.0" prefWidth="289.0">
-                           <children>
-                              <TextArea fx:id="ascendingTextArea" layoutX="-5.0" layoutY="-2.0" prefHeight="423.0" prefWidth="300.0" promptText="Ascending: " />
-                           </children></AnchorPane>
-                    </content>
-                  </ScrollPane>
-                  <ScrollPane hbarPolicy="ALWAYS" layoutX="314.0" layoutY="14.0" maxWidth="287.0" minWidth="180.0" prefHeight="420.0" prefWidth="300.0" vbarPolicy="ALWAYS">
-                     <content>
-                        <AnchorPane minHeight="0.0" minWidth="180.0" prefHeight="420.0" prefWidth="289.0">
-                           <children>
-                              <TextArea fx:id="descendingTextArea" layoutX="-5.0" layoutY="-2.0" prefHeight="423.0" prefWidth="300.0" promptText="Descending" />
-                           </children>
-                        </AnchorPane>
-                     </content>
-                  </ScrollPane>
-               </children>
+                    <children>
+                        <ScrollPane hbarPolicy="ALWAYS" layoutX="14.0" layoutY="14.0" maxWidth="287.0" minWidth="180.0"
+                                    prefHeight="420.0" prefWidth="300.0" vbarPolicy="ALWAYS">
+                            <content>
+                                <AnchorPane minHeight="0.0" minWidth="180.0" prefHeight="420.0" prefWidth="289.0">
+                                    <children>
+                                        <TextArea fx:id="ascendingTextArea" layoutX="-5.0" layoutY="-2.0"
+                                                  prefHeight="423.0" prefWidth="300.0" promptText="Ascending: "/>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </ScrollPane>
+                        <ScrollPane hbarPolicy="ALWAYS" layoutX="314.0" layoutY="14.0" maxWidth="287.0" minWidth="180.0"
+                                    prefHeight="420.0" prefWidth="300.0" vbarPolicy="ALWAYS">
+                            <content>
+                                <AnchorPane minHeight="0.0" minWidth="180.0" prefHeight="420.0" prefWidth="289.0">
+                                    <children>
+                                        <TextArea fx:id="descendingTextArea" layoutX="-5.0" layoutY="-2.0"
+                                                  prefHeight="423.0" prefWidth="300.0" promptText="Descending"/>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </ScrollPane>
+                    </children>
                 </AnchorPane>
             </items>
         </SplitPane>
@@ -75,8 +81,10 @@
             <children>
                 <AnchorPane prefHeight="17.0" prefWidth="599.0">
                     <children>
-                        <Label fx:id="successMessageLabel" alignment="CENTER" layoutX="2.0" prefHeight="17.0" prefWidth="584.0" />
-                        <Label fx:id="errorMessageLabel" alignment="CENTER" layoutY="1.0" prefHeight="17.0" prefWidth="817.0" textFill="RED" />
+                        <Label fx:id="successMessageLabel" alignment="CENTER" layoutX="2.0" prefHeight="17.0"
+                               prefWidth="584.0"/>
+                        <Label fx:id="errorMessageLabel" alignment="CENTER" layoutY="1.0" prefHeight="17.0"
+                               prefWidth="817.0" textFill="RED"/>
                     </children>
                 </AnchorPane>
             </children>

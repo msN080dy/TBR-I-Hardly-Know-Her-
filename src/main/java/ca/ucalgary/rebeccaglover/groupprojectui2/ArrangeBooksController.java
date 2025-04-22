@@ -1,7 +1,6 @@
 package ca.ucalgary.rebeccaglover.groupprojectui2;
 
 import ca.ucalgary.rebeccaglover.groupprojectui2.comparators.BookGenreComparator;
-import ca.ucalgary.rebeccaglover.groupprojectui2.objects.Book;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
 import javafx.fxml.FXML;
@@ -9,16 +8,15 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
 
 /**
  * @author Rebecca Glover
- *
+ * <p>
  * This is the controller for the window that arranges the full book lists.
- *
+ * <p>
  * Allows the user to view the data in alphabetical and numerical order
  */
 public class ArrangeBooksController {
@@ -46,11 +44,11 @@ public class ArrangeBooksController {
      * Displays both in ascending order and descending order.
      * If the list is empty, an error message is displayed.
      *
-     * @param books The list of books to be sorted
-     * @param comparator the comparator used for sorting the books
-     * @param ascendingTitle the title that is displayed above the ascending list
+     * @param books           The list of books to be sorted
+     * @param comparator      the comparator used for sorting the books
+     * @param ascendingTitle  the title that is displayed above the ascending list
      * @param descendingTitle the title that is displayed above the descending list
-     * @param <T> the type of Object in the books list
+     * @param <T>             the type of Object in the books list
      */
     private <T> void sortAndDisplayBooks(List<T> books, Comparator<T> comparator, String ascendingTitle, String descendingTitle) {
         if (books.isEmpty()) { //Error message displayed if the book list is empty
@@ -116,10 +114,9 @@ public class ArrangeBooksController {
     }
 
 
-
     /**
      * @author Rebecca
-     *
+     * <p>
      * Used for displaying the completed list in numerical order by rating
      */
     @FXML
@@ -132,7 +129,7 @@ public class ArrangeBooksController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * Used for displaying the completed list in numerical order by number of pages
      */
     @FXML
@@ -145,7 +142,7 @@ public class ArrangeBooksController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * Used for displaying the completed list in alphabetical order by author
      */
     @FXML
@@ -157,7 +154,7 @@ public class ArrangeBooksController {
 
     /**
      * @author Rebecca
-     *
+     * <p>
      * Used for displaying the completed list in alphabetical order by genre
      */
     @FXML
@@ -169,10 +166,9 @@ public class ArrangeBooksController {
 
     /**
      * @author: Rebecca
-     *
-     *  Used for displaying the TBR list in numerical order by rating
-     *
-     *  */
+     * <p>
+     * Used for displaying the TBR list in numerical order by rating
+     */
     @FXML
     void TBRRatingButton() {
         sortAndDisplayBooks(data.getTBRBooksList(), Comparator.comparingInt(TBRBook::getGoodReadsRating).reversed(),
@@ -182,8 +178,8 @@ public class ArrangeBooksController {
 
     /**
      * @author: Rebecca
-     *
-     *  Used for displaying the TBR list  in numerical order by number of pages
+     * <p>
+     * Used for displaying the TBR list  in numerical order by number of pages
      */
     @FXML
     void TBRPagesButton() {
@@ -194,8 +190,8 @@ public class ArrangeBooksController {
 
     /**
      * @author: Rebecca
-     *
-     *  Used for displaying the TBR list  in alphabetical order by author
+     * <p>
+     * Used for displaying the TBR list  in alphabetical order by author
      */
     @FXML
     void TBRAuthorButton() {
@@ -205,8 +201,8 @@ public class ArrangeBooksController {
 
     /**
      * @author: Rebecca
-     *
-     *  Used for displaying the TBR list  in alphabetical order by genre
+     * <p>
+     * Used for displaying the TBR list  in alphabetical order by genre
      */
     @FXML
     void TBRGenreButton() {

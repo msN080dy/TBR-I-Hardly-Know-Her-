@@ -3,27 +3,27 @@ package ca.ucalgary.rebeccaglover.groupprojectui2;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.CompletedBook;
 import ca.ucalgary.rebeccaglover.groupprojectui2.objects.TBRBook;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
 public class Data {
 
 
-    private   List<CompletedBook> completedBooks = new ArrayList<>();
-    private   List<TBRBook> TBRBooks = new ArrayList<>();
-
-
+    private final HashMap<String, Integer> completedNumPages;
+    private final HashMap<String, Integer> TBRNumPages;
+    private List<CompletedBook> completedBooks = new ArrayList<>();
+    private List<TBRBook> TBRBooks = new ArrayList<>();
     // HashMaps for sorting and recommendations
-    private  HashMap<String, Integer> completedRatings;
-    private  HashMap<String, Integer> TBRRatings;
-    private  final HashMap<String, Integer> completedNumPages;
-    private  final HashMap<String, Integer> TBRNumPages;
+    private HashMap<String, Integer> completedRatings;
+    private HashMap<String, Integer> TBRRatings;
 
 
     /**
      * @author Aanya
      * This is the constructor for Data
      */
-    public Data(){
+    public Data() {
         completedBooks = new ArrayList<>();
         TBRBooks = new ArrayList<>();
         // HashMaps for sorting and recommendations
@@ -33,7 +33,7 @@ public class Data {
         TBRNumPages = new HashMap<>();
     }
 
-    public  boolean storeNewCompletedBook(CompletedBook book) {
+    public boolean storeNewCompletedBook(CompletedBook book) {
         for (CompletedBook completedBook : completedBooks) {
             if (completedBook.equals(book)) {
                 return false;
@@ -46,7 +46,7 @@ public class Data {
         return true;
     }
 
-    public  boolean storeNewTBRBook(TBRBook book) {
+    public boolean storeNewTBRBook(TBRBook book) {
         for (TBRBook tbrBook : TBRBooks) {
             if (tbrBook.equals(book)) {
                 return false;
@@ -62,18 +62,18 @@ public class Data {
 
     /**
      * Author: Rebecca
-     *
+     * <p>
      * This function retrieves the book with the lowest page count from the user's TBR list.
-     *
+     * <p>
      * Step by step:
-     *  - Check if the TBR list is empty and returns "null" is it is
-     *  - iterates through the TBR list and finds the book with the smallest number of pages.
-     *  - We compare the page count of each book to track the one with the lowest number of pages.
-     *  - We return the book with the lowest page count.
+     * - Check if the TBR list is empty and returns "null" is it is
+     * - iterates through the TBR list and finds the book with the smallest number of pages.
+     * - We compare the page count of each book to track the one with the lowest number of pages.
+     * - We return the book with the lowest page count.
      *
      * @return the book with the lowest page count in the TBR list pr null if the TBR list is empty.
      */
-    public  TBRBook getBookWithLowestPageCount() {
+    public TBRBook getBookWithLowestPageCount() {
         if (TBRBooks.isEmpty())
             return null;
 
@@ -89,18 +89,18 @@ public class Data {
 
     /**
      * Author: Rebecca
-     *
+     * <p>
      * This function retrieves the book with the highest GoodReads rating from the user's TBR list..
-     *
+     * <p>
      * Step by step:
-     *  - Check if the TBR list is empty and returns "null" is it is
-     *  - iterates through the TBR list and finds the book with the highest GoodReads rating.
-     *  - We compare the rating of each book to track the one with the highest rating.
-     *  - We return the book with the highest rating.
+     * - Check if the TBR list is empty and returns "null" is it is
+     * - iterates through the TBR list and finds the book with the highest GoodReads rating.
+     * - We compare the rating of each book to track the one with the highest rating.
+     * - We return the book with the highest rating.
      *
      * @return the book with the highest rating or return "null" if the TBR list is empty.
      */
-    public  TBRBook getBookWithHighestGoodReadsRating() {
+    public TBRBook getBookWithHighestGoodReadsRating() {
         if (TBRBooks.isEmpty())
             return null; //If no books have been added to TBR the return value is "null"
 
@@ -115,7 +115,6 @@ public class Data {
     }
 
     /**
-     *
      * @param option
      * @return String that displays the genres and the percentages of the total list that they take up
      */
@@ -164,16 +163,15 @@ public class Data {
     }
 
     /**
-     * @author: Rebecca
-     *
-     * formats a list of books into a string to be displayed to the suer.
-     *
-     * the format is based on the users selection of TBR or Completed
-     *
      * @param books the list of books to format
      * @param title the heading displayed above the list of books
+     * @param <T>   the type of book objects (TBR or Completed
      * @return a formated string containing all the books information
-     * @param <T> the type of book objects (TBR or Completed
+     * @author: Rebecca
+     * <p>
+     * formats a list of books into a string to be displayed to the suer.
+     * <p>
+     * the format is based on the users selection of TBR or Completed
      */
     public <T> String formatBooksForDisplay(List<T> books, String title) {
         StringBuilder arrangeBooksSB = new StringBuilder(title + "\n\n");
@@ -227,15 +225,15 @@ public class Data {
         return TBRRatings;
     }
 
-    public HashMap<String,Integer> getCompletedRatings() {
+    public HashMap<String, Integer> getCompletedRatings() {
         return completedRatings;
     }
 
-    public HashMap<String,Integer> getTBRNumPages() {
+    public HashMap<String, Integer> getTBRNumPages() {
         return TBRNumPages;
     }
 
-    public HashMap<String,Integer> getCompletedNumPages() {
+    public HashMap<String, Integer> getCompletedNumPages() {
         return completedNumPages;
     }
 }

@@ -1,6 +1,6 @@
 package ca.ucalgary.rebeccaglover.groupprojectui2.objects;
 
-public class CompletedBook extends Book{
+public class CompletedBook extends Book {
     private int personalRating;
 
     public CompletedBook(String title, String author, String genre, String series, int numberOfPages, int personalRating) {
@@ -8,12 +8,12 @@ public class CompletedBook extends Book{
         this.personalRating = personalRating;
     }
 
-    public void setPersonalRating(int personalRating) {
-        this.personalRating = personalRating;
-    }
-
     public int getPersonalRating() {
         return personalRating;
+    }
+
+    public void setPersonalRating(int personalRating) {
+        this.personalRating = personalRating;
     }
 
     @Override
