@@ -7,6 +7,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.HashMap;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -444,98 +446,99 @@ class DataTest {
 
     }
 
-    //The following two tests don't work as they were created before we implemented the GUI. This method changed to return a HashMap instead of a string to work with our GUI.
+    @Test
+    public void genreAnalyticsString3DifGenre() {
+        String book1Title = "Lord of the Rings: Fellowship of the Ring";
+        String book1Author = "J.R.R. Tolkien";
+        String book1Genre = "Fantasy";
+        String book1Series = "Lord of the Rings";
+        int book1NumberOfPages = 336;
+        int book1GoodReadsRating = 5;
+        TBRBook book1 = new TBRBook(book1Title, book1Author, book1Genre, book1Series, book1NumberOfPages, book1GoodReadsRating); //Store the new book
+        data.storeNewTBRBook(book1);
 
-//    @Test
-//    public void genreAnalyticsString3DifGenre() {
-//        String book1Title = "Lord of the Rings: Fellowship of the Ring";
-//        String book1Author = "J.R.R. Tolkien";
-//        String book1Genre = "Fantasy";
-//        String book1Series = "Lord of the Rings";
-//        int book1NumberOfPages = 336;
-//        int book1GoodReadsRating = 5;
-//        TBRBook book1 = new TBRBook(book1Title, book1Author, book1Genre, book1Series, book1NumberOfPages, book1GoodReadsRating); //Store the new book
-//        data.storeNewTBRBook(book1);
-//
-//        String book2Title = "Fahrenheit 451";
-//        String book2Author = "Ray Bradbury";
-//        String book2Genre = "Sci-fi";
-//        String book2Series = "N/A";
-//        int book2NumberOfPages = 223;
-//        int book2GoodReadsRating = 4;
-//        TBRBook book2 = new TBRBook(book2Title, book2Author, book2Genre, book2Series, book2NumberOfPages, book2GoodReadsRating); //Store the new book
-//        data.storeNewTBRBook(book2);
-//
-//        String book3Title = "Norwegian Wood";
-//        String book3Author = "Haruki Murakami";
-//        String book3Genre = "Fiction";
-//        String book3Series = "N/A";
-//        int book3NumberOfPages = 158;
-//        int book3GoodReadsRating = 3;
-//
-//        TBRBook book3 = new TBRBook(book3Title, book3Author, book3Genre, book3Series, book3NumberOfPages, book3GoodReadsRating); //Store the new book
-//        data.storeNewTBRBook(book3);
-//
-//        int option = 2;
-//
-//        String expected = String.format("%-20s%s\n-----------------------------------\n", "GENRE", "% OF TOTAL") +
-//                String.format("%-20s%s","Sci-fi","33.33%\n") +
-//                String.format("%-20s%s","Fantasy","33.33%\n") +
-//                String.format("%-20s%s","Fiction","33.33%\n");
-//
-//        String actual = data.getGenreAnalytics(option);
-//
-//        assertEquals(expected,actual);
-//    }
-//
-//    @Test
-//    public void genreAnalyticsUnevenSplit() {
-//        String book1Title = "Lord of the Rings: Fellowship of the Ring";
-//        String book1Author = "J.R.R. Tolkien";
-//        String book1Genre = "Fantasy";
-//        String book1Series = "Lord of the Rings";
-//        int book1NumberOfPages = 336;
-//        int book1GoodReadsRating = 5;
-//        TBRBook book1 = new TBRBook(book1Title, book1Author, book1Genre, book1Series, book1NumberOfPages, book1GoodReadsRating); //Store the new book
-//        data.storeNewTBRBook(book1);
-//
-//        String book2Title = "Fahrenheit 451";
-//        String book2Author = "Ray Bradbury";
-//        String book2Genre = "Sci-fi";
-//        String book2Series = "N/A";
-//        int book2NumberOfPages = 223;
-//        int book2GoodReadsRating = 4;
-//        TBRBook book2 = new TBRBook(book2Title, book2Author, book2Genre, book2Series, book2NumberOfPages, book2GoodReadsRating); //Store the new book
-//        data.storeNewTBRBook(book2);
-//
-//        String book3Title = "Ender's Game";
-//        String book3Author = "Orson Scott Card";
-//        String book3Genre = "Sci-fi";
-//        String book3Series = "N/A";
-//        int book3NumberOfPages = 450;
-//        int book3GoodReadsRating = 3;
-//        TBRBook book3 = new TBRBook(book3Title, book3Author, book3Genre, book3Series, book3NumberOfPages, book3GoodReadsRating); //Store the new book
-//        data.storeNewTBRBook(book3);
-//
-//        String book4Title = "Norwegian Wood";
-//        String book4Author = "Haruki Murakami";
-//        String book4Genre = "Fiction";
-//        String book4Series = "N/A";
-//        int book4NumberOfPages = 158;
-//        int book4GoodReadsRating = 3;
-//
-//        TBRBook book4 = new TBRBook(book4Title, book4Author, book4Genre, book4Series, book4NumberOfPages, book4GoodReadsRating); //Store the new book
-//        data.storeNewTBRBook(book4);
-//
-//        int option = 2;
-//
-//        String expected = String.format("%-20s%s\n-----------------------------------\n", "GENRE", "% OF TOTAL") +
-//                String.format("%-20s%s","Sci-fi","50.00%\n") +
-//                String.format("%-20s%s","Fantasy","25.00%\n") +
-//                String.format("%-20s%s","Fiction","25.00%\n");
-//
-//        String actual = data.getGenreAnalytics(option);
-//
-//        assertEquals(expected,actual);
-//    }
+        String book2Title = "Fahrenheit 451";
+        String book2Author = "Ray Bradbury";
+        String book2Genre = "Sci-fi";
+        String book2Series = "N/A";
+        int book2NumberOfPages = 223;
+        int book2GoodReadsRating = 4;
+        TBRBook book2 = new TBRBook(book2Title, book2Author, book2Genre, book2Series, book2NumberOfPages, book2GoodReadsRating); //Store the new book
+        data.storeNewTBRBook(book2);
+
+        String book3Title = "Norwegian Wood";
+        String book3Author = "Haruki Murakami";
+        String book3Genre = "Fiction";
+        String book3Series = "N/A";
+        int book3NumberOfPages = 158;
+        int book3GoodReadsRating = 3;
+
+        TBRBook book3 = new TBRBook(book3Title, book3Author, book3Genre, book3Series, book3NumberOfPages, book3GoodReadsRating); //Store the new book
+        data.storeNewTBRBook(book3);
+
+        int option = 2;
+
+        HashMap<String, Integer> expected = new HashMap<>();
+
+        expected.put("Sci-fi",1);
+        expected.put("Fantasy",1);
+        expected.put("Fiction",1);
+
+
+        HashMap<String,Integer> actual = data.getGenreAnalytics(option);
+
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    public void genreAnalyticsUnevenSplit() {
+        String book1Title = "Lord of the Rings: Fellowship of the Ring";
+        String book1Author = "J.R.R. Tolkien";
+        String book1Genre = "Fantasy";
+        String book1Series = "Lord of the Rings";
+        int book1NumberOfPages = 336;
+        int book1GoodReadsRating = 5;
+        TBRBook book1 = new TBRBook(book1Title, book1Author, book1Genre, book1Series, book1NumberOfPages, book1GoodReadsRating); //Store the new book
+        data.storeNewTBRBook(book1);
+
+        String book2Title = "Fahrenheit 451";
+        String book2Author = "Ray Bradbury";
+        String book2Genre = "Sci-fi";
+        String book2Series = "N/A";
+        int book2NumberOfPages = 223;
+        int book2GoodReadsRating = 4;
+        TBRBook book2 = new TBRBook(book2Title, book2Author, book2Genre, book2Series, book2NumberOfPages, book2GoodReadsRating); //Store the new book
+        data.storeNewTBRBook(book2);
+
+        String book3Title = "Ender's Game";
+        String book3Author = "Orson Scott Card";
+        String book3Genre = "Sci-fi";
+        String book3Series = "N/A";
+        int book3NumberOfPages = 450;
+        int book3GoodReadsRating = 3;
+        TBRBook book3 = new TBRBook(book3Title, book3Author, book3Genre, book3Series, book3NumberOfPages, book3GoodReadsRating); //Store the new book
+        data.storeNewTBRBook(book3);
+
+        String book4Title = "Norwegian Wood";
+        String book4Author = "Haruki Murakami";
+        String book4Genre = "Fiction";
+        String book4Series = "N/A";
+        int book4NumberOfPages = 158;
+        int book4GoodReadsRating = 3;
+
+        TBRBook book4 = new TBRBook(book4Title, book4Author, book4Genre, book4Series, book4NumberOfPages, book4GoodReadsRating); //Store the new book
+        data.storeNewTBRBook(book4);
+
+        int option = 2;
+
+        HashMap<String, Integer> expected = new HashMap<>();
+
+        expected.put("Fantasy",1);
+        expected.put("Sci-fi",2);
+        expected.put("Fiction",1);
+
+        HashMap<String,Integer> actual = data.getGenreAnalytics(option);
+
+        assertEquals(expected,actual);
+    }
 }
